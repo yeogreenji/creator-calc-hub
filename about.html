@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About &amp; method — Studio Yeodan Tools</title>
+    <meta
+      name="description"
+      content="Who makes these calculators, where every default number comes from, how often they are checked, and how to report an error."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/about" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="About &amp; method — Studio Yeodan Tools" />
+    <meta property="og:description" content="Where every default number comes from, and how to report an error." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/about" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>About</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>About, and how the numbers are made</h1>
+          <p>
+            Studio Yeodan is an independent studio that builds small, fast tools for people who make things.
+            These five calculators are the first set.
+          </p>
+        </header>
+
+        <div class="prose" style="max-width: 74ch; padding: 36px 0 20px">
+          <h2>Why this exists</h2>
+          <p>
+            The money side of creative work is mostly arithmetic that nobody taught and every meeting assumes.
+            What a post is worth. What an AI feature costs per month. What a thousand views pays. What an hour
+            should cost once tax and fees are real. Each of those has a number, and most of the pages that offer
+            one want an email address first.
+          </p>
+          <p>
+            These do not. There is no account, no email capture and no server: every calculation runs in your
+            browser, and what you type stays on your device.
+          </p>
+
+          <h3>Where the numbers come from</h3>
+          <p>
+            Three kinds of number appear on this site, and each page says which kind it is using:
+          </p>
+          <ul>
+            <li>
+              <strong>Vendor list prices.</strong> The AI cost table is read directly from OpenAI, Anthropic and
+              Google pricing pages, with the verification date shown next to the table and the source links
+              below it. When a vendor has announced a future increase, the table says so.
+            </li>
+            <li>
+              <strong>Published industry ranges.</strong> Engagement rate by follower tier, niche CPMs and niche
+              RPMs are the midpoints of ranges that creator-industry benchmark reports and rate cards publish
+              each year. They describe a market, not your account, so every one is editable.
+            </li>
+            <li>
+              <strong>Arithmetic.</strong> The rest is a formula. Each page prints the formula it uses, so you can
+              check the result by hand.
+            </li>
+          </ul>
+
+          <h3>How to read a result</h3>
+          <p>
+            Treat an estimate as a starting position in a negotiation or a budget, not a fact. The most useful
+            thing you can do is replace the default with your own number — your RPM from YouTube Studio, your
+            last sponsorship CPM, your logged token counts — and watch how much the answer moves. If a 10% change
+            in one input swings the result by half, that input is the thing to get right before you commit.
+          </p>
+
+          <h3 id="corrections">Corrections</h3>
+          <p>
+            Prices change and benchmarks age. If a number here is out of date, or a formula is wrong, write to
+            <a href="mailto:hello@studioyeodan.com">hello@studioyeodan.com</a> with the page and the number. Vendor
+            prices are checked at least monthly; anything that is found wrong is corrected and the verification
+            date on the page is updated.
+          </p>
+
+          <h3>What this site is not</h3>
+          <p>
+            It is not financial, tax, legal or investment advice, and it is not affiliated with Instagram,
+            TikTok, YouTube, Google, OpenAI or Anthropic. Product and model names appear only to identify what is
+            being priced.
+          </p>
+
+          <h3>Contact</h3>
+          <p>
+            <a href="mailto:hello@studioyeodan.com">hello@studioyeodan.com</a> — corrections, partnership
+            questions, or a calculator you wish existed.
+          </p>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/static.ts"></script>
+  </body>
+</html>

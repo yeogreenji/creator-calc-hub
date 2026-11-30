@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI Token &amp; API Cost Calculator — GPT, Claude, Gemini price comparison (2026)</title>
+    <meta
+      name="description"
+      content="Estimate your monthly AI API bill per call, per 1,000 calls and per year, and compare 16 current GPT, Claude and Gemini models on your own token mix. List prices verified 30 Nov 2026."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/ai-api-cost" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="AI Token &amp; API Cost Calculator" />
+    <meta
+      property="og:description"
+      content="What your AI features will cost per month, and which model is cheapest for your actual token mix."
+    />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/ai-api-cost" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AI Token & API Cost Estimator",
+            "url": "https://creator-calc-hub.vercel.app/ai-api-cost",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript",
+            "description": "Estimates AI API cost per call, per thousand calls and per month, and compares 16 current OpenAI, Anthropic and Google models at published list prices.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Studio Yeodan" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://creator-calc-hub.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "AI API cost", "item": "https://creator-calc-hub.vercel.app/ai-api-cost" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why is output more expensive than input?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Generating text one token at a time is far more compute-intensive than reading a prompt in parallel. On most vendors output costs three to five times input. That single ratio is why trimming a long prompt saves little, while capping response length saves a lot."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is cached input and when does it help?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If the same long prefix — a system prompt, a policy document, a product catalogue — is sent on every call, most vendors let you cache it and charge a fraction of the input price on repeat calls. It is the largest single discount available for chat and agent workloads. This calculator takes the share of input tokens that hit the cache and applies the cached rate where a vendor publishes one."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many tokens is a typical call?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A short chat turn is roughly 300–800 input tokens and 150–400 output tokens. A document summary of a 10-page PDF is around 8,000–12,000 input tokens. One English word is roughly 1.3 tokens. Start with the defaults on this page and then replace them with a logged average from your own app, which is the only number that will be right."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do reasoning models cost more than the table shows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if the vendor bills internal reasoning tokens as output. Google, for instance, states that Gemini 4 output pricing includes thinking tokens. On long reasoning tasks output can be several times the visible answer, so model the output number generously — or run the same prompt on two models and compare the logged token counts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are these the prices I will actually pay?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "These are standard list prices per million tokens, read from the vendors' own pricing pages on the date shown. Batch APIs commonly halve them, long-context tiers can double them, and resellers add a margin. Always confirm against the vendor page before committing a budget."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>AI API cost</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>What your AI feature will cost per month</h1>
+          <p>
+            Put in your token mix and how often you call the API. Get the cost of one call, a thousand calls and
+            a month, then see every current model priced against the same workload. List prices read from
+            OpenAI, Anthropic and Google on 30 November 2026.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Your workload</h2>
+            <form id="ai-form" novalidate>
+              <div class="field">
+                <label for="model">Model</label>
+                <select id="model" name="model">
+                  <optgroup label="OpenAI">
+                    <option value="gpt-6.2-sol" selected>GPT-6.2 Sol</option>
+                    <option value="gpt-6.2-astra">GPT-6.2 Astra</option>
+                    <option value="gpt-5.6-terra">GPT-5.6 Terra</option>
+                    <option value="gpt-5.4-mini">GPT-5.4 mini</option>
+                    <option value="gpt-6-luna">GPT-6 Luna</option>
+                    <option value="gpt-5.4-nano">GPT-5.4 nano</option>
+                  </optgroup>
+                  <optgroup label="Anthropic">
+                    <option value="claude-fable-5.2">Claude Fable 5.2</option>
+                    <option value="claude-opus-5.5">Claude Opus 5.5</option>
+                    <option value="claude-sonnet-5.5">Claude Sonnet 5.5</option>
+                    <option value="claude-sonnet-4.6">Claude Sonnet 4.6</option>
+                    <option value="claude-haiku-5.5">Claude Haiku 5.5</option>
+                    <option value="claude-haiku-4.5">Claude Haiku 4.5</option>
+                  </optgroup>
+                  <optgroup label="Google">
+                    <option value="gemini-4-carbon">Gemini 4 Carbon</option>
+                    <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+                    <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+                    <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+                  </optgroup>
+                </select>
+                <p class="help" id="model-note"></p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="tokens-in">Input tokens <span class="hint">per call</span></label>
+                  <input id="tokens-in" name="tokensIn" type="text" inputmode="numeric" data-format="comma" value="1,200" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="tokens-out">Output tokens <span class="hint">per call</span></label>
+                  <input id="tokens-out" name="tokensOut" type="text" inputmode="numeric" data-format="comma" value="400" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="calls">Calls per month</label>
+                <input id="calls" name="calls" type="text" inputmode="numeric" data-format="comma" value="5,000" autocomplete="off" />
+                <p class="help">One API request is one call. 5,000 calls a month is roughly 160 a day — a small internal tool or an early beta.</p>
+              </div>
+
+              <div class="field">
+                <label for="cached">Cached input <span class="hint">% of input</span></label>
+                <input id="cached" name="cached" type="number" inputmode="numeric" min="0" max="100" step="5" value="0" />
+                <p class="help">Set this if the same long system prompt or document is sent every time. 70–90% is common for a fixed instruction plus a knowledge file.</p>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="ai-reset">Reset to example</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="ai-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+          <h2>How AI API pricing actually works</h2>
+          <p>
+            Every vendor here charges by the token, at two different rates: one for tokens you send in and one
+            for tokens the model writes back. Both are quoted per million tokens, which makes the headline
+            numbers look small. The bill comes from multiplying them by volume.
+          </p>
+          <div class="formula">
+            cost per call = (input tokens × input price + output tokens × output price) ÷ 1,000,000<br />
+            monthly cost = cost per call × calls per month
+          </div>
+
+          <h3>Output is the expensive half</h3>
+          <p>
+            On almost every model, output costs three to five times input. That changes what you optimise. A
+            2,000-token prompt feels wasteful, but it is usually a fraction of a cent; a model that rambles for
+            1,500 tokens instead of 400 can double a bill on its own. Cap the response length before you
+            shorten the prompt.
+          </p>
+
+          <h3>Cached input is the biggest lever</h3>
+          <p>
+            Chat and agent apps resend the same long prefix on every call: a system prompt, a policy document, a
+            product catalogue. Vendors let you cache that prefix and charge a small fraction of the input price
+            on repeat calls. For a fixed instruction set of 3,000 tokens called 20,000 times a month, caching
+            can cut the input side of the bill by 80–90%. Set the cached share above to model it.
+          </p>
+
+          <h3>What moves a real bill away from this estimate</h3>
+          <ul>
+            <li><strong>Reasoning tokens.</strong> Vendors that bill internal thinking as output can multiply the output side several times over on hard tasks.</li>
+            <li><strong>Batch pricing.</strong> Asynchronous batch endpoints commonly halve list price. If your workload tolerates a delay, check the batch rate before choosing a model.</li>
+            <li><strong>Long-context tiers.</strong> Prompts above a few hundred thousand tokens often move to a higher rate card.</li>
+            <li><strong>Retries and tool loops.</strong> An agent that retries twice is three calls, not one. Log real call counts, not user actions.</li>
+            <li><strong>Price changes.</strong> Two are already scheduled: Gemini 4 Carbon moves to $4 / $20 per million on 1 December 2026, and Gemini 3.8 Flash to $1.50 / $7.50 on 1 January 2027. The table carries the current numbers and notes the change.</li>
+          </ul>
+
+          <h3>Which model should you actually pick</h3>
+          <p>
+            Cheapest is rarely the answer. Sort by the workload cost, then read the result quality for your task
+            on a sample of 30 real inputs. The practical rule: use a small model for classification, extraction
+            and routing, a mid-tier model for anything a customer reads, and a frontier model only where a wrong
+            answer costs more than the tokens. Running one prompt through two models and comparing the logged
+            token counts is worth more than any price table, including this one.
+          </p>
+
+          <p style="font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px">
+            <strong>Prices:</strong> standard list rates per 1M tokens, verified 30 November 2026 against
+            <a href="https://platform.openai.com/docs/pricing" rel="nofollow noopener" target="_blank">OpenAI</a>,
+            <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener" target="_blank">Anthropic</a> and
+            <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">Google</a>.
+            Cached rates are applied where a vendor publishes one.
+          </p>
+
+          <h2>Frequently asked</h2>
+          <div class="faq">
+            <details open>
+              <summary>Why is output more expensive than input?</summary>
+              <p>
+                Generating text one token at a time is far more compute-intensive than reading a prompt. On most
+                vendors output costs three to five times input, which is why capping response length saves more
+                than trimming the prompt.
+              </p>
+            </details>
+            <details>
+              <summary>What is cached input and when does it help?</summary>
+              <p>
+                When the same long prefix — a system prompt, a document, a catalogue — is sent on every call,
+                most vendors charge a fraction of the input rate on repeat calls. It is the largest single
+                discount available for chat and agent workloads.
+              </p>
+            </details>
+            <details>
+              <summary>How many tokens is a typical call?</summary>
+              <p>
+                A short chat turn is roughly 300–800 input and 150–400 output tokens; summarising a 10-page
+                document is 8,000–12,000 input tokens; one English word is about 1.3 tokens. Replace the defaults
+                with a logged average from your app as soon as you have one.
+              </p>
+            </details>
+            <details>
+              <summary>Do reasoning models cost more than the table shows?</summary>
+              <p>
+                If the vendor bills internal reasoning tokens as output, yes — Google states that Gemini 4
+                output pricing includes thinking tokens. Model the output number generously on hard tasks.
+              </p>
+            </details>
+            <details>
+              <summary>Are these the prices I will actually pay?</summary>
+              <p>
+                They are standard list prices on the date shown. Batch APIs commonly halve them, long-context
+                tiers can double them, and resellers add margin. Confirm on the vendor page before you budget.
+              </p>
+            </details>
+          </div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Recommended tools and related calculators">
+          <div class="aside-block">
+            <h3>If you are shipping this</h3>
+            <div id="aff-ai"></div>
+            <p class="aff-disc">
+              Some links are affiliate links: if you sign up through one, this site may earn a commission at no
+              extra cost to you.
+            </p>
+          </div>
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/freelance-rate"><span>Price the build, not just the tokens</span><span>04</span></a>
+            <a href="/engagement-rate"><span>What a sponsored post should pay</span><span>01</span></a>
+            <a href="/utm-builder"><span>Track where the signups come from</span><span>05</span></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Prices are vendor list rates on the date shown and change without notice. Not affiliated
+          with, endorsed by, or sponsored by OpenAI, Anthropic or Google; model names identify what is being
+          priced.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/ai-cost.ts"></script>
+  </body>
+</html>

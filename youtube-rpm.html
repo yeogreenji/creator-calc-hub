@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>YouTube RPM &amp; Ad Revenue Calculator — what 1,000 views actually pays</title>
+    <meta
+      name="description"
+      content="Work out monthly and yearly YouTube ad revenue from views and RPM, split long-form and Shorts, see the views needed for a monthly target, and how much a 20% RPM move changes the number."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/youtube-rpm" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="YouTube RPM &amp; Ad Revenue Calculator" />
+    <meta property="og:description" content="Views × RPM, split between long-form and Shorts, plus the views you need to hit a monthly target." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/youtube-rpm" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "YouTube RPM & Ad Revenue Estimator",
+            "url": "https://creator-calc-hub.vercel.app/youtube-rpm",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript",
+            "description": "Estimates YouTube ad revenue per month and per year from views and RPM, separately for long-form and Shorts, with niche RPM defaults and sensitivity analysis.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Studio Yeodan" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://creator-calc-hub.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "YouTube RPM", "item": "https://creator-calc-hub.vercel.app/youtube-rpm" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the difference between RPM and CPM on YouTube?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CPM is what an advertiser pays per thousand ad impressions before YouTube takes its share. RPM is what actually reaches the creator per thousand total views, after the platform's cut and after non-monetised views are included. RPM is always the smaller number, and it is the only one worth planning with."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do Shorts pay so much less than long videos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Short sits in a feed where a viewer may see dozens of videos a minute, so the ad revenue per view is a few cents per thousand rather than a few dollars. Long-form video carries pre-roll and mid-roll ads against attentive viewers. Treat Shorts as a discovery channel that feeds subscribers to long-form, not as a revenue line."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a good RPM?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For English-speaking audiences, roughly $8–15 in personal finance, $6–10 in business and software, $3–7 in tech and education, and $1.5–4 in lifestyle, gaming and entertainment. Geography matters as much as topic: the same video earns several times more from a US audience than from many others. Financial topics peak in the fourth quarter, when advertisers spend their remaining budgets."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does video length change revenue?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, mostly through mid-roll ads. Videos over eight minutes can carry several mid-roll slots, which typically lifts total revenue per view well above a short pre-roll-only video. That is why so many explainer channels land at nine to twelve minutes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate is this estimate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "As accurate as the RPM you put in. RPM already accounts for the platform's cut, non-monetised views and the mix of ad rates, so views × RPM ÷ 1,000 is the same equation YouTube uses. Pull your own RPM from YouTube Studio and the answer is close to exact; keep the niche default and it is an order-of-magnitude planning figure."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>YouTube RPM</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>What 1,000 views pays, and what your channel earns</h1>
+          <p>
+            YouTube pays per thousand views, not per view, and the rate varies by topic, audience country and
+            video length. Put in your views and your real RPM to see monthly and yearly ad revenue, or start
+            from a niche default to get the order of magnitude.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Channel numbers</h2>
+            <form id="yt-form" novalidate>
+              <div class="field">
+                <label for="niche">Channel niche</label>
+                <select id="niche" name="niche">
+                  <option value="finance">Personal finance &amp; investing</option>
+                  <option value="b2b">B2B, software reviews, business</option>
+                  <option value="tech" selected>Tech &amp; gadgets</option>
+                  <option value="health">Health &amp; medical explainers</option>
+                  <option value="education">Education &amp; how-to</option>
+                  <option value="travel">Travel</option>
+                  <option value="beauty">Beauty &amp; fashion</option>
+                  <option value="food">Food &amp; cooking</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="vlog">Vlogs, lifestyle, family</option>
+                  <option value="kids">Kids &amp; animation</option>
+                </select>
+                <p class="help">Sets the RPM below. Overwrite it with your own number from YouTube Studio → Analytics → Revenue.</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="views">Long-form views <span class="hint">per month</span></label>
+                  <input id="views" name="views" type="text" inputmode="numeric" data-format="comma" value="120,000" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="rpm">Your RPM <span class="hint">$ /1,000</span></label>
+                  <input id="rpm" name="rpm" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="7.0" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="shorts">Shorts views <span class="hint">per month</span></label>
+                  <input id="shorts" name="shorts" type="text" inputmode="numeric" data-format="comma" value="400,000" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="shorts-rpm">Shorts RPM <span class="hint">$ /1,000</span></label>
+                  <input id="shorts-rpm" name="shortsRpm" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.05" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="uploads">Uploads <span class="hint">per month</span></label>
+                  <input id="uploads" name="uploads" type="number" inputmode="numeric" min="1" max="100" step="1" value="4" />
+                </div>
+                <div class="field">
+                  <label for="target">Monthly target <span class="hint">$</span></label>
+                  <input id="target" name="target" type="text" inputmode="numeric" data-format="comma" value="1,000" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="yt-reset">Reset to example</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="yt-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+          <h2>RPM, CPM, and why the number in your head is wrong</h2>
+          <p>
+            Advertisers buy impressions at a CPM — a price per thousand impressions, before the platform's cut.
+            Creators are paid on an RPM: revenue per thousand total views, after the platform takes its share
+            and after views that carried no ad at all are counted in the denominator. RPM is always the smaller
+            number and it is the only one worth planning with.
+          </p>
+          <div class="formula">
+            ad revenue = views ÷ 1,000 × RPM<br />
+            blended RPM = total revenue ÷ (all views ÷ 1,000)
+          </div>
+          <p>
+            A channel with a $14 CPM does not earn $14 per thousand views. After the platform's share and the
+            share of views that carried no ad, the RPM might be $6. That gap is the single most common mistake in
+            revenue projections, and it is why every estimate here starts from RPM.
+          </p>
+
+          <h3>Why Shorts are a different business</h3>
+          <p>
+            A Short lives in a feed where a viewer can see dozens of videos a minute. The ad revenue attached to
+            each view is therefore a few cents per thousand, not a few dollars. The honest way to treat Shorts
+            is as a discovery channel: they bring subscribers who later watch long-form, where the money is. A
+            channel earning $30 from a million Shorts views is normal, not a failure.
+          </p>
+
+          <h3>Four things that change your RPM</h3>
+          <ul>
+            <li><strong>Audience country.</strong> A US, UK, Canadian or Australian audience earns several times what many other markets do for the same topic.</li>
+            <li><strong>Topic.</strong> Finance and B2B software sit at the top; gaming, vlogs and kids' content at the bottom. It is about what advertisers will pay to reach that viewer.</li>
+            <li><strong>Video length.</strong> Over eight minutes, several mid-roll slots become possible, which is why explainer channels settle at nine to twelve minutes.</li>
+            <li><strong>Season.</strong> The fourth quarter lifts rates as advertisers spend remaining budgets; January drops.</li>
+          </ul>
+
+          <h3>What this page does not count</h3>
+          <p>
+            Ad revenue only: no memberships, Super Thanks, channel memberships, YouTube Premium revenue, licensing
+            or sponsorships. For most channels above a few tens of thousands of subscribers, a single brand deal
+            is worth more than a month of ads, which is why the sponsorship calculator sits one click away.
+          </p>
+
+          <h2>Frequently asked</h2>
+          <div class="faq">
+            <details open>
+              <summary>What is the difference between RPM and CPM?</summary>
+              <p>
+                CPM is what an advertiser pays per thousand impressions before the platform's share. RPM is what
+                reaches you per thousand total views, after that share and including views that carried no ad.
+                RPM is smaller and it is the number to plan with.
+              </p>
+            </details>
+            <details>
+              <summary>Why do Shorts pay so much less?</summary>
+              <p>
+                Because the feed shows dozens of videos a minute, so the ad revenue per view is a few cents per
+                thousand rather than a few dollars. Shorts are a discovery channel that feeds long-form viewers.
+              </p>
+            </details>
+            <details>
+              <summary>What is a good RPM?</summary>
+              <p>
+                For English-speaking audiences: roughly $8–15 in personal finance, $6–10 in business and
+                software, $3–7 in tech and education, $1.5–4 in lifestyle, gaming and entertainment. Geography
+                matters as much as topic.
+              </p>
+            </details>
+            <details>
+              <summary>Does video length change revenue?</summary>
+              <p>
+                Mostly through mid-roll ads. Eight minutes unlocks several mid-roll slots, which typically lifts
+                revenue per view well above a pre-roll-only video.
+              </p>
+            </details>
+            <details>
+              <summary>How accurate is the estimate?</summary>
+              <p>
+                As accurate as the RPM you enter. YouTube itself calculates views ÷ 1,000 × RPM, so your own
+                number from Studio makes this close to exact; the niche default is an order-of-magnitude guide.
+              </p>
+            </details>
+          </div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Recommended tools and related calculators">
+          <div class="aside-block">
+            <h3>If you are growing the channel</h3>
+            <div id="aff-yt"></div>
+            <p class="aff-disc">
+              Some links are affiliate links: if you sign up through one, this site may earn a commission at no
+              extra cost to you.
+            </p>
+          </div>
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/engagement-rate"><span>Price a sponsored video</span><span>01</span></a>
+            <a href="/ai-api-cost"><span>Cost of the tools that make it</span><span>02</span></a>
+            <a href="/utm-builder"><span>Send viewers somewhere trackable</span><span>05</span></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Not affiliated with, endorsed by, or sponsored by YouTube or Google.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/youtube-rpm.ts"></script>
+  </body>
+</html>

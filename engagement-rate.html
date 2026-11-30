@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Engagement Rate &amp; Sponsorship Price Calculator (2026) — Instagram, TikTok, YouTube</title>
+    <meta
+      name="description"
+      content="Calculate engagement rate from likes, comments, shares and saves, compare it to your follower tier, and get a suggested sponsorship price range from reach and niche CPM. Free, no sign-up."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/engagement-rate" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="Engagement Rate &amp; Sponsorship Price Calculator" />
+    <meta
+      property="og:description"
+      content="Your engagement rate, the benchmark for your tier, and a rate range you can defend to a brand manager."
+    />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/engagement-rate" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Engagement Rate & Sponsorship Price Calculator",
+            "url": "https://creator-calc-hub.vercel.app/engagement-rate",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript",
+            "description": "Calculates engagement rate from interactions and followers, benchmarks it against the creator's tier, and estimates a sponsorship price range from reach and niche CPM.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Studio Yeodan" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://creator-calc-hub.vercel.app/" },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Engagement rate & sponsorship price",
+                "item": "https://creator-calc-hub.vercel.app/engagement-rate"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What counts as a good engagement rate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the platform and the size of the account. Small accounts usually show higher rates because a larger share of followers are people who know them. Around 4–6% on Instagram, 8–10% on TikTok and 5% on YouTube is strong for an account under 10,000 followers; above 250,000 followers, 1.5–2% on Instagram and 3% on TikTok is normal. What matters is your position against accounts your size, which is what the benchmark row shows."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I use likes plus comments only, or include shares and saves?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Include them if you can see them. Shares and saves are the strongest signals a post did real work, and brands increasingly ask for them. Use the same definition every time you compare: a rate calculated with four interactions and a rate calculated with two are not the same number."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is the sponsorship price calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Estimated reach per post is multiplied by a niche CPM, then adjusted for account tier. Reach is followers times a typical reach rate for the format, and the CPM is the price an advertiser pays per thousand people reached. Both inputs are editable, because your own past deals are better evidence than any benchmark."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is the suggested price a range instead of a single number?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because rates are negotiated. The range shows where the market sits for your size and niche; where you land inside it depends on usage rights, exclusivity, how urgently the brand needs the slot, and whether you can show results from previous campaigns. Quote the top of the range when usage rights or exclusivity are requested."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the calculator store my numbers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only on your own device. Inputs are kept in your browser's local storage so the page is ready the next time you open it. Nothing is sent to a server, and clearing site data removes them."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>Engagement &amp; sponsorship</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>Engagement rate &amp; what a sponsored post should pay</h1>
+          <p>
+            Two numbers brand managers ask for in the first email: how engaged your audience is, and what you
+            charge. This works out both, using the interactions on a recent post and your niche.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" class="sr-only" style="position: absolute; left: -9999px">Your numbers</h2>
+            <form id="er-form" novalidate>
+              <div class="field">
+                <span class="label">Platform</span>
+                <div class="seg" role="radiogroup" aria-label="Platform">
+                  <label><input type="radio" name="platform" value="instagram" checked /><span>Instagram</span></label>
+                  <label><input type="radio" name="platform" value="tiktok" /><span>TikTok</span></label>
+                  <label><input type="radio" name="platform" value="youtube" /><span>YouTube</span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="followers">Followers <span class="hint">or subscribers</span></label>
+                <input id="followers" name="followers" type="text" inputmode="numeric" data-format="comma" value="18,400" autocomplete="off" />
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="likes">Avg. likes</label>
+                  <input id="likes" name="likes" type="text" inputmode="numeric" data-format="comma" value="820" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="comments">Avg. comments</label>
+                  <input id="comments" name="comments" type="text" inputmode="numeric" data-format="comma" value="46" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="shares">Avg. shares</label>
+                  <input id="shares" name="shares" type="text" inputmode="numeric" data-format="comma" value="31" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="saves">Avg. saves <span class="hint">optional</span></label>
+                  <input id="saves" name="saves" type="text" inputmode="numeric" data-format="comma" value="95" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="niche">Niche</label>
+                  <select id="niche" name="niche">
+                    <option value="b2b">B2B / SaaS</option>
+                    <option value="finance">Finance &amp; investing</option>
+                    <option value="tech">Tech &amp; software</option>
+                    <option value="education">Education &amp; careers</option>
+                    <option value="fitness">Fitness &amp; health</option>
+                    <option value="travel">Travel</option>
+                    <option value="beauty" selected>Beauty &amp; skincare</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="food">Food &amp; drink</option>
+                    <option value="parenting">Parenting &amp; family</option>
+                    <option value="lifestyle">Lifestyle &amp; home</option>
+                    <option value="gaming">Gaming</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="format">Format</label>
+                  <select id="format" name="format">
+                    <option value="post" selected>Feed post / photo</option>
+                    <option value="reel">Reel / short video</option>
+                    <option value="story">Story set (3 frames)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cpm">Your CPM <span class="hint">$/1,000 reached</span></label>
+                <input id="cpm" name="cpm" type="number" inputmode="decimal" min="1" max="200" step="1" value="16" />
+                <p class="help">Pre-filled from your niche. Replace it with the CPM a real deal worked out to and the range gets tighter.</p>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="er-reset">Reset to example</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="er-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+          <h2>How the two numbers are calculated</h2>
+
+          <h3>1. Engagement rate</h3>
+          <p>
+            The rate is every interaction on a post divided by follower count. It is a ratio, not a score, so
+            the denominator matters as much as the numerator: 900 likes on 18,000 followers is 4.9%, while the
+            same 900 likes on 180,000 followers is 0.5%.
+          </p>
+          <div class="formula">
+            engagement rate = (likes + comments + shares + saves) ÷ followers × 100
+          </div>
+          <p>
+            Use one recent post, or the average of your last nine. A single viral post will flatter the number
+            and a single sponsored post will depress it, so the median of the last nine is the honest figure to
+            quote.
+          </p>
+
+          <h3>2. The benchmark for your tier</h3>
+          <p>
+            Small accounts almost always show higher rates, because a bigger share of their followers actually
+            knows them. Comparing a 4,000-follower account at 6% to a 400,000-follower account at 1.2% says
+            nothing useful. The benchmark row compares you only to accounts in the same band: nano under 10K,
+            micro to 50K, mid to 250K, macro to 1M, mega above that. The percentages come from published
+            industry benchmark ranges, and the page tells you when you are above or below the middle of your
+            band rather than pretending there is one target for everybody.
+          </p>
+
+          <h3>3. Sponsorship price</h3>
+          <p>
+            Brands do not buy followers, they buy attention, so the estimate starts from reach instead:
+          </p>
+          <div class="formula">
+            reach = followers × reach rate for the format<br />
+            base = reach ÷ 1,000 × niche CPM × tier multiplier<br />
+            range = base × 0.70 to base × 1.35
+          </div>
+          <p>
+            The reach rate is the share of followers who typically see a post: roughly 30% for an Instagram
+            feed post, 40% for a Reel, 12% for a story frame, 55% for TikTok and 25% for YouTube. The CPM is
+            what an advertiser pays per thousand people reached, and it is the number that varies most between
+            niches: B2B and finance audiences cost several times what gaming audiences do. The tier multiplier
+            reflects the premium large accounts can charge for convenience and certainty.
+          </p>
+
+          <h3>What actually moves your rate</h3>
+          <ul>
+            <li><strong>Usage rights.</strong> A brand that wants to run your video as a paid ad for 30 days is buying media, not a post. Add 25–50%.</li>
+            <li><strong>Exclusivity.</strong> Promising not to work with a competitor has a price. 30 days is worth roughly 30% on top.</li>
+            <li><strong>Turnaround.</strong> A shoot inside 72 hours is a rush job. Say so, and charge for it.</li>
+            <li><strong>Proof.</strong> One screenshot of a previous campaign's click-through or promo-code redemptions is worth more than any rate card.</li>
+          </ul>
+          <p>
+            Quote the top of the range when a brief includes usage rights or exclusivity, and the bottom when it
+            is a simple post with no strings. If a brand's budget is below the bottom of the range, the honest
+            answer is a smaller deliverable, not a discount on the same one.
+          </p>
+
+          <h2>Frequently asked</h2>
+          <div class="faq">
+            <details open>
+              <summary>What counts as a good engagement rate?</summary>
+              <p>
+                It depends on the platform and the size of the account. Small accounts usually show higher
+                rates because a larger share of followers are people who know them. Around 4–6% on Instagram,
+                8–10% on TikTok and 5% on YouTube is strong for an account under 10,000 followers; above
+                250,000 followers, 1.5–2% on Instagram and 3% on TikTok is normal. What matters is your
+                position against accounts your size.
+              </p>
+            </details>
+            <details>
+              <summary>Likes and comments only, or shares and saves too?</summary>
+              <p>
+                Include them if you can see them. Shares and saves are the strongest signals that a post did
+                real work, and brands increasingly ask for them. Use the same definition every time you
+                compare — a rate calculated with four interactions and one calculated with two are not the
+                same number.
+              </p>
+            </details>
+            <details>
+              <summary>How is the suggested price calculated?</summary>
+              <p>
+                Estimated reach per post × niche CPM, adjusted for account tier. Both the reach and the CPM
+                are editable, because your own past deals are better evidence than any benchmark.
+              </p>
+            </details>
+            <details>
+              <summary>Why a range instead of one number?</summary>
+              <p>
+                Because rates are negotiated. The range shows where the market sits for your size and niche.
+                Where you land inside it depends on usage rights, exclusivity, urgency and proof of past
+                results.
+              </p>
+            </details>
+            <details>
+              <summary>Does this store my numbers?</summary>
+              <p>
+                Only on your device, in your browser's local storage, so the page is ready next time. Nothing
+                is sent to a server and clearing site data removes it.
+              </p>
+            </details>
+          </div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Recommended tools and related calculators">
+          <div class="aside-block">
+            <h3>If you are scaling this</h3>
+            <div id="aff-engagement"></div>
+            <p class="aff-disc">
+              Some links are affiliate links: if you sign up through one, this site may earn a commission at no
+              extra cost to you. It never changes what a calculator recommends.
+            </p>
+          </div>
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/youtube-rpm"><span>What YouTube pays per 1,000 views</span><span>03</span></a>
+            <a href="/freelance-rate"><span>What your hour should cost</span><span>04</span></a>
+            <a href="/utm-builder"><span>Track the campaign properly</span><span>05</span></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Benchmarks are published industry ranges, not measurements of your account. Not
+          affiliated with, endorsed by, or sponsored by Instagram, TikTok, YouTube, Google, OpenAI or Anthropic.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/engagement.ts"></script>
+  </body>
+</html>

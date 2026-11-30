@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>UTM Campaign Link Builder — clean, lowercase, copy-paste ready</title>
+    <meta
+      name="description"
+      content="Build a UTM link with correct parameter order, lower-case values and no silent typos. Includes presets for Meta, Google Ads, TikTok, email and LinkedIn, and warnings that stop a campaign report splitting in two."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/utm-builder" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="UTM Campaign Link Builder" />
+    <meta property="og:description" content="Five fields, one clean URL, and a warning before the link that quietly splits your report in two." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/utm-builder" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "UTM Campaign Link Builder",
+            "url": "https://creator-calc-hub.vercel.app/utm-builder",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript",
+            "description": "Builds UTM-tagged campaign URLs with normalised values, correct parameter order and validation warnings for analytics consistency.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Studio Yeodan" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://creator-calc-hub.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "UTM builder", "item": "https://creator-calc-hub.vercel.app/utm-builder" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which UTM parameters are required?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only three matter: utm_source, utm_medium and utm_campaign. Source identifies the platform (instagram, google, newsletter), medium the type of traffic (paid_social, cpc, email), and campaign the specific push (spring_launch_2026). utm_term is for paid keyword and utm_content for distinguishing two creative variants of the same campaign."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does capitalisation matter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Google Analytics treats Instagram, instagram and INSTAGRAM as three different sources, which is how one campaign ends up as three rows in a report. Use lower-case everywhere, always, and never change the spelling of a value once a campaign has started."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I use hyphens or underscores in campaign names?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Either, as long as you pick one and never mix them. Hyphens are safer because some analytics tools and ad platforms treat the underscore as a word separator, but the real rule is consistency: spring_launch and spring-launch are two campaigns to every reporting tool."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I add UTM parameters to internal links?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. A UTM on an internal link starts a new session and overwrites the original source, so the campaign that actually brought the visitor loses credit. Tag the inbound link only; use events or path analysis for what happens inside the site."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What breaks a UTM link most often?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Three things: an unencoded ampersand in a value, a missing utm_medium (so the visit lands in the unassigned bucket), and a redirect that strips the query string. Test the final link in a private window and check that the landing page keeps the full URL."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>UTM builder</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>A campaign link your analytics will actually read</h1>
+          <p>
+            One landing page, one set of parameters, one clean URL. Fill the fields, copy the result, and check
+            the warnings — they are the mistakes that split a single campaign into three rows in a report.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Campaign details</h2>
+            <form id="utm-form" novalidate>
+              <div class="field">
+                <label for="base">Landing page URL <span class="hint">required</span></label>
+                <input id="base" name="base" type="url" inputmode="url" value="https://example.com/pricing" autocomplete="off" spellcheck="false" />
+                <p class="help" id="base-help">The full address, including <code>https://</code>. Existing UTM parameters are replaced, not appended.</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="source">utm_source <span class="hint">where</span></label>
+                  <input id="source" name="source" type="text" value="instagram" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="medium">utm_medium <span class="hint">how</span></label>
+                  <input id="medium" name="medium" type="text" value="paid_social" autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="campaign">utm_campaign <span class="hint">which push</span></label>
+                <input id="campaign" name="campaign" type="text" value="spring_launch_2026" autocomplete="off" spellcheck="false" />
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="term">utm_term <span class="hint">optional</span></label>
+                  <input id="term" name="term" type="text" value="" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="content">utm_content <span class="hint">optional</span></label>
+                  <input id="content" name="content" type="text" value="carousel_v2" autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Presets</span>
+                <div class="actions" style="margin-top: 2px; gap: 6px">
+                  <button type="button" class="btn ghost small" data-preset="meta">Meta ads</button>
+                  <button type="button" class="btn ghost small" data-preset="google">Google Ads</button>
+                  <button type="button" class="btn ghost small" data-preset="tiktok">TikTok bio</button>
+                  <button type="button" class="btn ghost small" data-preset="email">Newsletter</button>
+                  <button type="button" class="btn ghost small" data-preset="linkedin">LinkedIn</button>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top: 18px">
+                <label style="text-transform: none; font-weight: 500; letter-spacing: 0; font-size: 13px">
+                  <input type="checkbox" id="normalise" name="normalise" checked style="width: auto; min-height: 0; margin-right: 7px; vertical-align: -2px" />
+                  Lower-case values and replace spaces with hyphens
+                </label>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="utm-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+          <h2>The three parameters that matter, and the two that don't</h2>
+          <p>
+            A UTM link is just a URL with five optional query parameters appended. Two of the five carry most of
+            the value, and one of them is almost always missing when a campaign lands in the "unassigned" bucket
+            of a report.
+          </p>
+          <div class="formula">
+            ?utm_source=<em>platform</em>&amp;utm_medium=<em>traffic type</em>&amp;utm_campaign=<em>push name</em><br />
+            &amp;utm_term=<em>keyword</em>&amp;utm_content=<em>creative variant</em>
+          </div>
+
+          <h3>Source, medium, campaign</h3>
+          <p>
+            <strong>utm_source</strong> is the platform: <code>instagram</code>, <code>google</code>,
+            <code>newsletter</code>, <code>linkedin</code>. <strong>utm_medium</strong> is the type of traffic:
+            <code>paid_social</code>, <code>cpc</code>, <code>email</code>, <code>organic_social</code>. Together
+            they form the source/medium pair every report groups by, so these two must follow one naming scheme
+            across the whole team. <strong>utm_campaign</strong> names the specific push:
+            <code>spring_launch_2026</code>, not <code>campaign1</code> or <code>test</code>.
+          </p>
+
+          <h3>Term and content</h3>
+          <p>
+            <strong>utm_term</strong> is for the paid keyword. <strong>utm_content</strong> distinguishes two
+            creatives inside the same campaign — <code>carousel_v2</code>, <code>video_15s</code>,
+            <code>text_a</code> — and is the cheapest A/B test you will ever run, because the report separates
+            them without any extra setup.
+          </p>
+
+          <h3>Five ways a UTM link quietly breaks</h3>
+          <ul>
+            <li><strong>Case.</strong> <code>Instagram</code> and <code>instagram</code> are different sources to every analytics tool. Lower-case everything.</li>
+            <li><strong>Missing medium.</strong> A visit with a source but no medium lands in an unassigned bucket, where nobody looks.</li>
+            <li><strong>Renaming mid-campaign.</strong> Changing one character starts a new row. If the name was wrong, live with it until the next campaign.</li>
+            <li><strong>Internal links.</strong> A UTM on an internal link restarts the session and overwrites the original source, stealing credit from the channel that paid for the visit.</li>
+            <li><strong>Redirects.</strong> A shortener or a login redirect that drops the query string delivers the visitor with no parameters at all. Test the final URL in a private window.</li>
+          </ul>
+
+          <h3>A naming scheme that survives a year</h3>
+          <p>
+            Write the scheme down once and put it where the team can see it:
+            <code>source</code> = platform, <code>medium</code> = paid_social | organic_social | email | cpc |
+            referral, <code>campaign</code> = <code>{season}_{objective}_{year}</code>,
+            <code>content</code> = <code>{format}_{version}</code>. Lower-case, hyphens inside words, no spaces, no
+            dates you will want to change later. It takes ten minutes and saves a year of "why are there four
+            instagram rows".
+          </p>
+
+          <h2>Frequently asked</h2>
+          <div class="faq">
+            <details open>
+              <summary>Which parameters are required?</summary>
+              <p>
+                Three: source, medium and campaign. Term and content are optional and used for paid keywords and
+                creative variants.
+              </p>
+            </details>
+            <details>
+              <summary>Does capitalisation matter?</summary>
+              <p>
+                Yes — every analytics tool treats different cases as different values. Use lower-case everywhere
+                and never change a value once a campaign has started.
+              </p>
+            </details>
+            <details>
+              <summary>Hyphens or underscores?</summary>
+              <p>
+                Either, but pick one and never mix. Hyphens are safer with ad platforms that treat underscores
+                as word separators.
+              </p>
+            </details>
+            <details>
+              <summary>Can I put UTMs on internal links?</summary>
+              <p>
+                No. It starts a new session and overwrites the original source, so the channel that actually
+                brought the visitor loses credit.
+              </p>
+            </details>
+            <details>
+              <summary>What breaks a UTM link most often?</summary>
+              <p>
+                An unencoded ampersand in a value, a missing medium, and a redirect that strips the query string.
+                Always test the final link in a private window.
+              </p>
+            </details>
+          </div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Recommended tools and related calculators">
+          <div class="aside-block">
+            <h3>If you are running the campaign</h3>
+            <div id="aff-utm"></div>
+            <p class="aff-disc">
+              Some links are affiliate links: if you sign up through one, this site may earn a commission at no
+              extra cost to you.
+            </p>
+          </div>
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/engagement-rate"><span>Check the account before you spend</span><span>01</span></a>
+            <a href="/youtube-rpm"><span>What the channel earns on its own</span><span>03</span></a>
+            <a href="/freelance-rate"><span>Price the campaign work</span><span>04</span></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Built links are yours; this site keeps no record of them.
+          Not affiliated with Google, Meta, TikTok or LinkedIn.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/utm.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Ad crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://creator-calc-hub.vercel.app/sitemap.xml

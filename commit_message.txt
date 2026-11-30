@@ -1,0 +1,13 @@
+Studio Yeodan Tools: five creator/marketing calculators, AdSense-ready, SEO-first
+
+- engagement rate + sponsorship pricing with follower-tier benchmarks
+- AI token/API cost estimator: 16 models, vendor list prices verified 2026-11-30
+- YouTube / Shorts RPM estimator with niche defaults and sensitivity table
+- freelance rate and take-home from tax, platform fees, expenses, billable hours
+- UTM builder with normalisation and the five warnings that break attribution
+
+Technical: Vite + TypeScript multi-page static build, no framework, no runtime deps,
+self-hosted fonts, calculations in the browser, inputs kept in localStorage only.
+Per-page FAQ structured data, sitemap, robots, OG image, ads.txt placeholder,
+one-switch AdSense config, affiliate config with swap-in URLs.
+MONETIZATION_ROADMAP.md carries the 30/60/90/365-day experiments and the AdSense checklist.

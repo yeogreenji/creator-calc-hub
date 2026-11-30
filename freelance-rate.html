@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Freelance Hourly Rate Calculator — take-home pay, taxes and platform fees</title>
+    <meta
+      name="description"
+      content="Work out the hourly, day and project rate that actually leaves you the income you want after income tax, self-employment tax, platform fees, business expenses and unpaid admin time."
+    />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/freelance-rate" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="Freelance Hourly Rate Calculator" />
+    <meta property="og:description" content="The rate that leaves you the income you actually want, after tax, fees and unpaid time." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/freelance-rate" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Freelance Hourly Rate & Take-Home Calculator",
+            "url": "https://creator-calc-hub.vercel.app/freelance-rate",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript",
+            "description": "Calculates the hourly, day and project rate a freelancer must charge to reach a target annual take-home income after income tax, self-employment tax, platform fees, business expenses and unpaid admin time.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Studio Yeodan" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://creator-calc-hub.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Freelance rate", "item": "https://creator-calc-hub.vercel.app/freelance-rate" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why can't I just divide a salary by 2,080 hours?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because an employee's salary buys about 2,080 hours of work while paying none of the overhead. A freelancer pays their own holidays, sick days, equipment, software, insurance, accounting and the employer half of social contributions, and spends 30–40% of the week on admin and sales that nobody bills. Dividing a salary by 2,080 typically produces a rate that is 40–60% too low."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many billable hours a week is realistic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a solo freelancer working a 40-hour week, 20–26 billable hours is a healthy, sustainable figure once admin, proposals, invoicing and marketing are subtracted. Planning more than 30 assumes near-perfect sales and almost no unbilled work, and it is the most common reason freelancers under-charge."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should the tax rate include pension and health insurance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if nobody else pays them. For a US sole trader, income tax plus self-employment tax commonly lands between 25% and 35% of net profit at modest incomes. In Germany or the Netherlands, income tax plus health insurance plus pension can exceed 45%. Put in the effective percentage you actually see, not the headline top rate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do platform fees work in the calculation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Marketplaces typically take their cut of the amount the client pays, so the fee is applied to gross revenue before tax is calculated on what remains. A 10% platform fee on a rate that nets you the target is not a 10% price increase: it is about 11% on top once tax is applied to the remainder."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I quote hourly or by the project?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Quote by the project whenever the scope is clear. The hourly rate is your internal cost of doing business; the project price is what the client buys. Calculate the project price from your hourly rate times estimated hours, then add 15–25% for scope risk and revision rounds. Clients approve fixed numbers faster, and you keep the benefit when you get faster."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/">All tools</a>
+          <a href="/engagement-rate">Engagement</a>
+          <a href="/ai-api-cost">AI costs</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/freelance-rate">Freelance rate</a>
+          <a href="/utm-builder">UTM builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>Freelance rate</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>The rate that leaves you the income you actually want</h1>
+          <p>
+            Start from take-home pay, not from what other people charge. Add the tax you owe, the fees a
+            platform takes, the costs of running a business and the hours nobody pays you for, and the number
+            that comes out is the one to put in a proposal.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Your target and costs</h2>
+            <form id="fl-form" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="currency">Currency</label>
+                  <select id="currency" name="currency">
+                    <option value="USD" selected>USD — US dollar</option>
+                    <option value="EUR">EUR — euro</option>
+                    <option value="GBP">GBP — pound</option>
+                    <option value="AUD">AUD — Australian dollar</option>
+                    <option value="CAD">CAD — Canadian dollar</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="takehome">Take-home target <span class="hint">per year</span></label>
+                  <input id="takehome" name="takehome" type="text" inputmode="numeric" data-format="comma" value="72,000" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="hours">Billable hours <span class="hint">per week</span></label>
+                  <input id="hours" name="hours" type="number" inputmode="numeric" min="1" max="70" step="1" value="24" />
+                </div>
+                <div class="field">
+                  <label for="weeks">Weeks worked <span class="hint">per year</span></label>
+                  <input id="weeks" name="weeks" type="number" inputmode="numeric" min="1" max="52" step="1" value="46" />
+                </div>
+              </div>
+              <p class="help" style="margin: -10px 0 18px">
+                24 billable hours across a 40-hour week is normal: the rest goes to proposals, admin, invoicing and
+                finding the next client. 46 weeks leaves six for holidays, illness and the gap between contracts.
+              </p>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="expenses">Business expenses <span class="hint">per year</span></label>
+                  <input id="expenses" name="expenses" type="text" inputmode="numeric" data-format="comma" value="9,000" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="tax">Tax + social <span class="hint">% of profit</span></label>
+                  <input id="tax" name="tax" type="number" inputmode="numeric" min="0" max="70" step="1" value="28" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fee">Platform / agency fee <span class="hint">%</span></label>
+                  <input id="fee" name="fee" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="project">Typical project <span class="hint">hours</span></label>
+                  <input id="project" name="project" type="number" inputmode="numeric" min="1" max="500" step="1" value="20" />
+                </div>
+              </div>
+              <p class="help" style="margin: -10px 0 18px">
+                Marketplaces such as Upwork take around 10%; agencies that resell your work often take 15–30%.
+                Leave it at 0 for direct clients.
+              </p>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="fl-reset">Reset to example</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="fl-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+          <h2>The formula, and why the obvious one is wrong</h2>
+          <p>
+            The obvious calculation is a salary divided by 2,080 working hours. It is wrong in one direction
+            only: it always produces a rate that is too low, usually by 40–60%. A salary is not the cost of an
+            hour of work. It is the cost of an hour of work plus paid leave, sick pay, the employer's share of
+            social contributions, a desk, a laptop, software, insurance, an accountant, and the fact that
+            somebody else spends their week selling your time.
+          </p>
+          <div class="formula">
+            gross revenue = (take-home + business expenses) ÷ (1 − tax rate) ÷ (1 − platform fee)<br />
+            hourly rate&nbsp;&nbsp; = gross revenue ÷ (billable hours per week × weeks worked)
+          </div>
+          <p>
+            The order matters. Take-home and expenses are what you must end up with. Divide by the share of
+            revenue you keep after tax, then by the share you keep after the platform's cut. What is left is what
+            you have to invoice. Dividing by billable hours turns it into a rate.
+          </p>
+
+          <h3>The number that is doing the most work</h3>
+          <p>
+            Billable hours. Going from 24 to 32 billable hours a week cuts the required rate by a quarter, which
+            is why freelancers talk themselves into impossible numbers and then blame the market when nobody
+            books. Realistically, a solo operator bills 55–70% of working time in a good month and far less in
+            the first year, when selling takes most of the week. Plan the sustainable figure, not the best week
+            you ever had.
+          </p>
+
+          <h3>Sanity-checking against the market</h3>
+          <p>
+            Once you have a number, compare it to what your market pays and to what an employer would charge a
+            client for your equivalent. If the calculated rate is far above both, the assumptions are the
+            problem: either the take-home target is beyond the market you serve, or the billable hours are
+            unrealistic, or the expenses belong to a bigger business than the one you have. If it is far below
+            both, you have room to raise it — and the quickest test is to quote 15% more on the next three
+            proposals and see whether anything changes but the reply time.
+          </p>
+
+          <h3>From hourly rate to project price</h3>
+          <p>
+            Quote projects, not hours. Price = hourly rate × estimated hours, then add 15–25% for scope risk and
+            revision rounds. That buffer is not padding; it is the difference between a project that ends on
+            Friday and one that drags into a second month for the same money. Keep the hourly rate as your
+            internal cost of doing business, and use it to price change requests the client asks for later.
+          </p>
+
+          <h2>Frequently asked</h2>
+          <div class="faq">
+            <details open>
+              <summary>Why can't I just divide a salary by 2,080 hours?</summary>
+              <p>
+                Because an employee's salary pays none of the overhead: no paid leave, no sick days, no employer
+                contributions, no equipment, no accounting, and no unpaid sales time. Dividing a salary by 2,080
+                typically produces a rate 40–60% below what the work actually costs to deliver.
+              </p>
+            </details>
+            <details>
+              <summary>How many billable hours a week is realistic?</summary>
+              <p>
+                20–26 in a 40-hour week is healthy once admin, proposals, invoicing and marketing are subtracted.
+                More than 30 assumes near-perfect sales and almost no unbilled work.
+              </p>
+            </details>
+            <details>
+              <summary>Should the tax rate include pension and health insurance?</summary>
+              <p>
+                Yes, if nobody else pays them. US sole traders commonly land at 25–35% of net profit; in parts
+                of Europe income tax plus health plus pension can exceed 45%. Use the effective percentage you
+                actually pay.
+              </p>
+            </details>
+            <details>
+              <summary>How do platform fees work in the calculation?</summary>
+              <p>
+                They come off gross revenue before tax is calculated on what remains, so a 10% fee needs roughly
+                11% more invoiced once tax is applied to the remainder.
+              </p>
+            </details>
+            <details>
+              <summary>Should I quote hourly or by the project?</summary>
+              <p>
+                By the project, whenever the scope is clear. The hourly rate is your internal cost; the project
+                price is what the client buys. Add 15–25% to the hours estimate for scope risk.
+              </p>
+            </details>
+          </div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Recommended tools and related calculators">
+          <div class="aside-block">
+            <h3>If you are going independent</h3>
+            <div id="aff-fl"></div>
+            <p class="aff-disc">
+              Some links are affiliate links: if you sign up through one, this site may earn a commission at no
+              extra cost to you.
+            </p>
+          </div>
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/ai-api-cost"><span>Cost the tools before you quote</span><span>02</span></a>
+            <a href="/utm-builder"><span>Find out which pitch brought them</span><span>05</span></a>
+            <a href="/engagement-rate"><span>Price work that lives on social</span><span>01</span></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/engagement-rate">Engagement rate</a>
+            <a href="/ai-api-cost">AI API cost</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/utm-builder">UTM builder</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Tax rules differ by country and change; confirm your own with a qualified accountant.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/freelance.ts"></script>
+  </body>
+</html>
