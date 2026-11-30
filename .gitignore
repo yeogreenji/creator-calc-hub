@@ -3,3 +3,7 @@ dist
 .vite
 *.log
 .DS_Store
+
+commit_message.txt
+.inter.css
+.interurl
