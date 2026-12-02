@@ -130,8 +130,8 @@ function render(): void {
   const summary = [
     `Rate for one ${label}: ${fmtMoney(floor, 'USD', 0)} – ${fmtMoney(stretch, 'USD', 0)} (open at ${fmtMoney(target, 'USD', 0)})`,
     `Median reach: ${fmtNum(r.reach)} · CPM $${fmtNum(r.cpm)} · niche ×${r.niche.toFixed(2)} · country ×${r.country.toFixed(2)}`,
-    `Organic only: ${fmtMoney(organic, 'USD', 0)} · with requested rights: ${fmtMoney(r.rightsValue, 'USD', 0)}`,
-    r.days > 0 ? `Category exclusivity ${r.days} days: +${fmtMoney(r.exclusivity, 'USD', 0)}` : 'No exclusivity priced',
+    `Organic only: ${fmtMoney(organic, 'USD', 0)} · with requested rights: ${fmtMoney(rateRound(r.rightsValue), 'USD', 0)}`,
+    r.days > 0 ? `Category exclusivity ${r.days} days: +${fmtMoney(rateRound(r.exclusivity), 'USD', 0)}` : 'No exclusivity priced',
     '— calculated at creator-calc-hub.vercel.app',
   ].join('\n');
 
@@ -142,8 +142,8 @@ function render(): void {
     <div class="kv">
       ${kvRow('Median reach', fmtNum(r.reach))}
       ${kvRow('Organic placement', fmtMoney(organic, 'USD', 0))}
-      ${kvRow('With requested rights', fmtMoney(r.rightsValue, 'USD', 0))}
-      ${r.days > 0 ? kvRow(`Exclusivity ${r.days} days`, '+' + fmtMoney(r.exclusivity, 'USD', 0)) : ''}
+      ${kvRow('With requested rights', fmtMoney(rateRound(r.rightsValue), 'USD', 0))}
+      ${r.days > 0 ? kvRow(`Exclusivity ${r.days} days`, '+' + fmtMoney(rateRound(r.exclusivity), 'USD', 0)) : ''}
       ${kvRow('Niche ×', r.niche.toFixed(2))}
       ${kvRow('Country ×', r.country.toFixed(2), 'sub')}
     </div>
@@ -152,7 +152,7 @@ function render(): void {
       <thead><tr><th>Version of the deal</th><th class="n">Rate</th></tr></thead>
       <tbody>
         <tr><td>Organic only</td><td class="n">${fmtMoney(organic, 'USD', 0)}</td></tr>
-        <tr><td>+ paid usage as selected</td><td class="n">${fmtMoney(r.rightsValue, 'USD', 0)}</td></tr>
+        <tr><td>+ paid usage as selected</td><td class="n">${fmtMoney(rateRound(r.rightsValue), 'USD', 0)}</td></tr>
         <tr class="best"><td>${r.days > 0 ? '+ category exclusivity ' + r.days + ' days' : 'Total with the terms above'}</td><td class="n">${fmtMoney(headline, 'USD', 0)}</td></tr>
         <tr><td>Floor — below this, say no</td><td class="n">${fmtMoney(floor, 'USD', 0)}</td></tr>
       </tbody>
