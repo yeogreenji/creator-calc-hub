@@ -1151,10 +1151,10 @@ def home_page():
             <div class="hero-demo-top"><span>Example output</span><span>Quote sheet</span></div>
             <div class="hero-demo-body">
               <p class="hd-firm">Your name · @yourchannel</p>
-              <p class="hd-row"><span>One 60-second integration</span><b>$910</b></p>
-              <p class="hd-row"><span>+ 30 days paid usage</span><b>$273</b></p>
-              <p class="hd-row total"><span>Quote total</span><b>$1,183</b></p>
-              <p class="hd-row floor"><span>Floor — below this, say no</span><b>$410</b></p>
+              <p class="hd-row"><span>One 60-second integration</span><b>$1,010</b></p>
+              <p class="hd-row"><span>+ 30 days paid usage</span><b>$310</b></p>
+              <p class="hd-row total"><span>Quote total</span><b>$1,320</b></p>
+              <p class="hd-row floor"><span>Floor — below this, say no</span><b>$1,050</b></p>
             </div>
             <p class="hero-demo-foot">→ plus the pitch email, written around the same numbers</p>
           </aside>
