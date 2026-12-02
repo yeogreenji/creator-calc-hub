@@ -577,6 +577,7 @@ def chrome(*, slug, title, desc, body, scripts=(), extra_head="", ld=None, page_
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google-site-verification" content="XMh4a9mSH_ScJj0icTegVUNID3DnPBm8YnWfv6VaetM" />
     <title>{title}</title>
     <meta name="description" content="{desc}" />
     <link rel="canonical" href="{canonical}" />

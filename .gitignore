@@ -7,3 +7,6 @@ dist
 commit_message.txt
 .inter.css
 .interurl
+
+__pycache__/
+*.pyc
