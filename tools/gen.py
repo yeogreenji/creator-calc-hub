@@ -156,7 +156,7 @@ TOOLS = [
             ("Should I price by followers or by views?",
              "Views. Followers are a distribution asset, not a deliverable; the brand is buying impressions on a specific placement. Median views over your last 15–20 posts of the same format is the number that repeats."),
             ("What is a normal CPM for a sponsored YouTube video?",
-             "Roughly $10–16 for a 60-second integration and $15–45 for a dedicated video, per 1,000 median views, with finance and B2B at the top and entertainment at the bottom. Treat any single figure as a starting band, not a fact."),
+             "Published 2026 ranges put a 30–90 second integration at roughly $15–40 per 1,000 median views, and a dedicated video at two to three times an integration (sources above). This calculator's own presets sit lower, at $7–$25 depending on placement: they are planning estimates, not the published range, because a first quote is easier to defend from below."),
             ("How much should paid usage add?",
              "About 25–40% for 30 days of paid media on named channels, 50–80% for 90 days, and another 30–50% for whitelisting. Perpetual, all-media rights should be priced at three times the organic fee or refused."),
             ("Do I charge extra for exclusivity?",

@@ -67,8 +67,8 @@ GUIDES = [
 
           <h2>Where these numbers come from</h2>
           <p>
-            The ad-revenue RPM bands above are our own planning estimates. The sponsorship figures on this
-            site sit inside the published ranges below; each link was opened on 3 December 2026.
+            The ad-revenue RPM bands above are our own planning estimates. The sponsorship CPM figures on
+            this site are placed against the published ranges below, which were opened on 3 December 2026.
           </p>
           <ol>
             <li><a href="https://sponsorradar.com/state-of-youtube-sponsorships" rel="nofollow noopener" target="_blank">SponsorRadar, “The State of YouTube Sponsorships 2026”</a>
