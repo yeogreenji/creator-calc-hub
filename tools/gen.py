@@ -83,9 +83,9 @@ TOOLS = [
                   <label for="rights">Rights requested</label>
                   <select id="rights" name="rights">
                     <option value="1">Organic only</option>
-                    <option value="1.3" selected>+30 days paid usage</option>
-                    <option value="1.6">+90 days paid usage</option>
-                    <option value="1.75">+90 days and whitelisting</option>
+                    <option value="1.3" selected>+30 days usage</option>
+                    <option value="1.6">+90 days usage</option>
+                    <option value="1.75">+90 days + whitelist</option>
                   </select>
                 </div>
                 <div class="field">

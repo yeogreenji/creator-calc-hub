@@ -649,6 +649,11 @@ footer.site {
   .cta-top { margin-left: auto; }
   .field > label { font-size: 11px; line-height: 1.3; }
   .field .hint { display: none; }
+  .tool-head { padding: 8px 0 16px; }
+  .tool-head h1 { font-size: 27px; letter-spacing: -0.035em; margin-bottom: 8px; }
+  .tool-head p { font-size: 14px; line-height: 1.55; }
+  .crumbs { padding-top: 12px; font-size: 11.5px; }
+  .panel { padding: 18px 0 22px; }
   .hero { padding-block: 22px 6px; }
   h1.display { font-size: 30px; letter-spacing: -0.035em; }
   .lede { font-size: 14.5px; margin-bottom: 20px; }
