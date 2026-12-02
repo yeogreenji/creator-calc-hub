@@ -10,3 +10,5 @@ commit_message.txt
 
 __pycache__/
 *.pyc
+shots/
+.og-render.html
