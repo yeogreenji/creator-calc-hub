@@ -915,6 +915,7 @@ footer.site {
   gap: clamp(20px, 3vw, 44px);
   align-items: start;
 }
+.doc-main { min-width: 0; }
 .doc-stage { padding: 22px 0 0; min-width: 0; }
 .doc-rail {
   padding-top: 26px;

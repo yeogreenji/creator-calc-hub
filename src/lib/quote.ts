@@ -296,9 +296,17 @@ export function renderDeliverable(host: HTMLElement | null, spec: QuoteSpec): vo
       </div>
 
       <div class="doc-layout">
-        <div class="doc-stage">
-          <div id="pane-quote" role="tabpanel" aria-labelledby="tab-quote" data-pane="quote"></div>
-          <div id="pane-email" role="tabpanel" aria-labelledby="tab-email" data-pane="email" hidden></div>
+        <div class="doc-main">
+          <div class="doc-stage">
+            <div id="pane-quote" role="tabpanel" aria-labelledby="tab-quote" data-pane="quote"></div>
+            <div id="pane-email" role="tabpanel" aria-labelledby="tab-email" data-pane="email" hidden></div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn" type="button" data-copy-doc="quote">Copy the quote</button>
+            <button class="btn ghost" type="button" data-copy-doc="email">Copy the email</button>
+            <button class="btn ghost" type="button" data-print-doc>Print / save as PDF</button>
+            <span class="copy-note" role="status" aria-live="polite"></span>
+          </div>
         </div>
         <aside class="doc-rail" aria-label="How to send it">
           <h3>How to send it</h3>
@@ -312,12 +320,6 @@ export function renderDeliverable(host: HTMLElement | null, spec: QuoteSpec): vo
         </aside>
       </div>
 
-      <div class="doc-actions">
-        <button class="btn" type="button" data-copy-doc="quote">Copy the quote</button>
-        <button class="btn ghost" type="button" data-copy-doc="email">Copy the email</button>
-        <button class="btn ghost" type="button" data-print-doc>Print / save as PDF</button>
-        <span class="copy-note" role="status" aria-live="polite"></span>
-      </div>
       <p class="deliverable-foot">${spec.footnote ?? ''}<span class="doc-privacy">Nothing you type here leaves your browser: no upload, no account, no email list.</span></p>
 
     `;
