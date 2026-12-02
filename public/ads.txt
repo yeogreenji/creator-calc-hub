@@ -1,3 +1,1 @@
-# Google AdSense — replace pub-0000000000000000 with the publisher ID from the AdSense account,
-# then remove this comment line. Until then the file is a valid placeholder and asks no one to buy.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-3460345178700798, DIRECT, f08c47fec0942fa0

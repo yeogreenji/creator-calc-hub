@@ -601,6 +601,8 @@ def chrome(*, slug, title, desc, body, scripts=(), extra_head="", ld=None, page_
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="google-site-verification" content="XMh4a9mSH_ScJj0icTegVUNID3DnPBm8YnWfv6VaetM" />
+    <meta name="google-adsense-account" content="ca-pub-3460345178700798" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
     <title>{title}</title>
     <meta name="description" content="{desc}" />
     <link rel="canonical" href="{canonical}" />
