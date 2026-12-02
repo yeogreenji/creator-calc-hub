@@ -26,6 +26,7 @@ export default defineConfig({
         aiapicostguide: resolve(__dirname, 'guides/ai-api-cost-guide.html'),
         utmparametersguide: resolve(__dirname, 'guides/utm-parameters-guide.html'),
         guides: resolve(__dirname, 'guides.html'),
+        freetemplates: resolve(__dirname, 'free-templates.html'),
         about: resolve(__dirname, 'about.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         terms: resolve(__dirname, 'terms.html'),

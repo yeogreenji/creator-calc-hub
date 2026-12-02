@@ -516,6 +516,26 @@ TOOLS = [
     ),
 ]
 
+
+KIT_URL = "https://gumroad.com/l/sponsorship-kit-2027"
+KIT_FREE_URL = "/free-templates"
+
+
+def kit_cta():
+    return f"""
+          <aside class="kit-cta" aria-label="Creator Sponsorship Kit">
+            <p class="eyebrow" style="margin:0">From the studio</p>
+            <h3>Creator Sponsorship Kit — $12</h3>
+            <p>
+              Rate workbook with live formulas, a 26-page pitch playbook, 42 prompts, and the media kit and rate
+              card templates. Seven files, instant download, 30-day refund.
+            </p>
+            <a class="btn" href="{KIT_URL}" target="_blank" rel="sponsored noopener">See the kit →</a>
+            <p class="small">Want the templates first? <a href="{KIT_FREE_URL}">Download them free</a>.</p>
+          </aside>
+"""
+
+
 NAV = [
     ("/", "All tools"),
     ("/sponsorship-rate", "Sponsor rate"),
@@ -693,6 +713,7 @@ def tool_page(t):
             <h3>Next</h3>
             {related_html}
           </div>
+          {kit_cta()}
         </aside>
       </div>
 """
@@ -777,6 +798,7 @@ def guide_page(g):
             <h3>Put a number on it</h3>
             {related_html}
           </div>
+          {kit_cta()}
           <div class="aside-block related">
             <h3>More guides</h3>
             {''.join(f'<a href="/guides/{x["slug"]}"><span>{x["nav"]}</span><span>→</span></a>' for x in GUIDES if x["slug"] != g["slug"])}
@@ -974,6 +996,7 @@ def home_page():
               a dataset scraped off the internet. No client data is anywhere near them.
             </p>
           </div>
+          {kit_cta()}
           <div class="aside-block related">
             <h3>Guides</h3>
             {guide_rows}
@@ -1000,6 +1023,7 @@ def sitemap():
     urls.append(("/guides", "0.8", "monthly"))
     for g in GUIDES:
         urls.append((f"/guides/{g['slug']}", "0.7", "monthly"))
+    urls.append(("/free-templates", "0.8", "monthly"))
     urls += [("/about", "0.4", "yearly"), ("/privacy", "0.3", "yearly"), ("/terms", "0.3", "yearly"), ("/contact", "0.3", "yearly")]
     items = "\n".join(
         f"""  <url>
@@ -1023,7 +1047,7 @@ def vite_config():
         entries.append((t["slug"].replace("-", ""), t["slug"] + ".html"))
     for g in GUIDES:
         entries.append((g["slug"].replace("-", ""), f"guides/{g['slug']}.html"))
-    entries += [("guides", "guides.html"), ("about", "about.html"), ("privacy", "privacy.html"),
+    entries += [("guides", "guides.html"), ("freetemplates", "free-templates.html"), ("about", "about.html"), ("privacy", "privacy.html"),
                 ("terms", "terms.html"), ("contact", "contact.html"), ("notFound", "404.html")]
     lines = "\n".join(
         f"        {key}: resolve(__dirname, '{file}')," for key, file in entries
@@ -1070,6 +1094,99 @@ def sync_chrome():
             print("synced chrome:", path.name)
 
 
+def free_templates_page():
+    body = f"""
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>Free templates</span>
+        </nav>
+
+        <header class="tool-head">
+          <p class="eyebrow" style="margin-bottom:10px">Free download · no email</p>
+          <h1>The media kit and rate card, free</h1>
+          <p>
+            Two designed templates you can fill in and print to PDF in ten minutes. No sign-up, no email wall,
+            no watermark — the same files that ship inside the paid kit.
+          </p>
+        </header>
+      </div>
+
+      <div class="wrap" style="margin-top:26px">
+        <a class="btn" href="/downloads/free-media-kit-templates.zip" download>Download both templates (.zip, 7 KB) →</a>
+        <p class="small" style="margin-top:10px">Three files: media kit, rate card, five starter prompts.</p>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <article class="prose">
+          <h2>Why a media kit, and why now</h2>
+          <p>
+            A brand does not ask for your follower count; it asks what a placement costs. If the answer is
+            "contact me for rates", most buyers move on — a price on the page filters for the people who have a
+            budget and a deadline. The media kit is the page that lets them decide without a meeting.
+          </p>
+
+          <h2>The ten-minute method</h2>
+          <ol>
+            <li>Open the template in Chrome, Safari, Edge or Firefox — double-clicking the file is enough.</li>
+            <li>Replace the highlighted fields with real analytics: median views over your last 20 posts (not
+              your best video), engagement rate, the share of your audience in the US, UK, Canada and Australia,
+              and your subscriber or list size.</li>
+            <li>Delete any proof row you cannot fill honestly. One real result beats four logos.</li>
+            <li>Print → Save as PDF, and name it <span class="mono">YourName-Media-Kit-2027.pdf</span>.</li>
+            <li>Attach it to the next pitch, with the price visible.</li>
+          </ol>
+
+          <h2>What the templates contain</h2>
+          <table>
+            <thead><tr><th>File</th><th>What is in it</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Media kit</strong></td><td>Six blocks in the order a buyer reads them: who this reaches, four numbers, proof, formats, three packages with prices, and how to start.</td></tr>
+              <tr><td><strong>Rate card</strong></td><td>Formats, prices, add-ons (paid usage, whitelisting, exclusivity, rush, raw footage) and terms, on one page.</td></tr>
+              <tr><td><strong>Starter prompts</strong></td><td>Five prompts from the 42-prompt pack: research a prospect, write the kit copy, write the first email, answer "that's too expensive", raise your rate.</td></tr>
+            </tbody>
+          </table>
+
+          <h2>What is not in the free download</h2>
+          <p>
+            The templates are the easy half. The hard half is the arithmetic behind the prices and the emails
+            that get a reply — that is the paid kit: a rate workbook with live formulas (median views and
+            audience country in, floor/target/stretch rates out, plus a deal tracker and payment log), the
+            26-page pitch playbook with the five-email sequence and eight objection replies, and the full
+            42-prompt pack.
+          </p>
+          {kit_cta()}
+
+          <p class="small" style="margin-top:26px">
+            The templates are free to use in your own business. Please do not resell or redistribute them.
+          </p>
+        </article>
+
+        <aside class="aside" aria-label="Related">
+          <div class="aside-block related">
+            <h3>Put a number on it</h3>
+            <a href="/sponsorship-rate"><span>Sponsored video rate</span><span>→</span></a>
+            <a href="/newsletter-rate"><span>Newsletter slot rate</span><span>→</span></a>
+            <a href="/guides/brand-deal-contract-terms"><span>Contract clauses</span><span>→</span></a>
+          </div>
+        </aside>
+      </div>
+"""
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Free media kit and rate card templates",
+        "url": f"{ORIGIN}/free-templates",
+        "description": "Download a designed media kit template and rate card, fill them in and print to PDF. Free, no email required.",
+    }
+    return chrome(
+        slug="/free-templates",
+        title="Free Media Kit & Rate Card Templates (edit and print to PDF) | Studio Yeodan",
+        desc="Download a designed one-page media kit and rate card template. Fill in the highlighted fields, print to PDF, attach to your next pitch. Free, no email required.",
+        body=body,
+        ld=ld,
+    )
+
+
 def main():
     # tool pages
     for t in TOOLS:
@@ -1083,6 +1200,8 @@ def main():
         print("wrote guides/" + g["slug"] + ".html")
     (ROOT / "guides.html").write_text(guides_index(), encoding="utf-8")
     print("wrote guides.html")
+    (ROOT / "free-templates.html").write_text(free_templates_page(), encoding="utf-8")
+    print("wrote free-templates.html")
     # home, sitemap, vite config
     (ROOT / "index.html").write_text(home_page(), encoding="utf-8")
     print("wrote index.html")

@@ -65,8 +65,7 @@ function render(): void {
       ${kvRow('Cost per click', fmtMoney(r.costPerClick))}
     </div>
 
-    <p class="result-title" style="margin-top:26px"><span>Placements</span><span>per issue</span></p>
-    <table class="cmp">
+    <table class="cmp" style="margin-top:22px">
       <thead><tr><th>Placement</th><th class="n">Rate</th></tr></thead>
       <tbody>
         <tr><td>Primary, above the fold</td><td class="n">${fmtMoney(r.base, 'USD', 0)}</td></tr>

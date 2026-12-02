@@ -91,8 +91,7 @@ function render(): void {
       ${kvRow('Country ×', r.country.toFixed(2), 'sub')}
     </div>
 
-    <p class="result-title" style="margin-top:26px"><span>Version of the deal</span><span>What moves it</span></p>
-    <table class="cmp">
+    <table class="cmp" style="margin-top:22px">
       <thead><tr><th>Version of the deal</th><th class="n">Rate</th></tr></thead>
       <tbody>
         <tr><td>Organic only</td><td class="n">${fmtMoney(organic, 'USD', 0)}</td></tr>

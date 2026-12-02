@@ -509,3 +509,24 @@ footer.site {
   .topbar, .aside, .actions, .ad-slot, footer.site .foot-links { display: none; }
   body::before { display: none; }
 }
+
+/* ---------------------------------------------------------------- kit CTA */
+.kit-cta {
+  border: 1px solid var(--rule, #d8cfbf);
+  background: #f1ebde;
+  padding: 22px 24px;
+  margin: 26px 0 0;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.kit-cta h3 {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.kit-cta p { margin: 0; font-size: 13.5px; color: var(--ink-2, #4a443c); line-height: 1.5; max-width: 60ch; }
+.kit-cta .btn { margin-top: 6px; }
+.kit-cta .small { font-size: 12px; color: var(--muted, #7a7267); }
+.kit-cta .small a { color: inherit; text-decoration: underline; }
