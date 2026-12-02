@@ -312,8 +312,34 @@ async function downloadPng(): Promise<void> {
     y += 24;
   });
 
+  // what every placement includes
+  y += 26;
+  ctx.fillStyle = '#8b95a4';
+  ctx.font = sans(19, 600);
+  ctx.fillText('EVERY PLACEMENT INCLUDES', 84, y);
+  y += 46;
+  const includes = [
+    'Script approval before filming, one revision round',
+    'Pinned comment with your link for 30 days',
+    'Report at day 7 and day 30, paid disclosure',
+  ];
+  includes.forEach((item) => {
+    ctx.fillStyle = '#283140';
+    ctx.font = sans(23, 400);
+    ctx.fillText(item, 84, y);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = blue;
+    ctx.font = sans(23, 700);
+    ctx.fillText('✓', W - 84, y);
+    ctx.textAlign = 'left';
+    y += 40;
+    ctx.fillStyle = line;
+    ctx.fillRect(84, y - 26, W - 168, 1.5);
+    y += 8;
+  });
+
   // audience + terms
-  y += 10;
+  y += 34;
   ctx.fillStyle = '#8b95a4';
   ctx.font = sans(19, 600);
   ctx.fillText('AUDIENCE', 84, y);
