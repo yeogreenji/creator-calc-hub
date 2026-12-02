@@ -61,9 +61,12 @@ function buildSpec(r: ReturnType<typeof compute>, label: string, nicheLabel: str
   const money = (n: number) => fmtMoney(n, 'USD', 0);
   const floor = Math.round((r.rate * 0.8) / 10) * 10;
   const stretch = Math.round((r.rate * 1.25) / 10) * 10;
+  // Round once, on the headline: the line items must add up to the number the
+  // result panel shows, or the quote looks like it was assembled by two people.
+  const headline = Math.round(r.rate / 10) * 10;
   const organic = Math.round(r.base / 10) * 10;
-  const usage = Math.max(Math.round((r.rightsValue - r.base) / 10) * 10, 0);
   const exclusivity = r.days > 0 ? Math.round(r.exclusivity / 10) * 10 : 0;
+  const usage = r.rights > 1 ? Math.max(headline - organic - exclusivity, 0) : 0;
   const rightsLabel = r.rights === 1 ? 'organic only' : r.rights === 1.3 ? '30 days paid usage' : r.rights === 1.6 ? '90 days paid usage' : '90 days paid usage + whitelisting';
 
   const lines = [
@@ -75,7 +78,7 @@ function buildSpec(r: ReturnType<typeof compute>, label: string, nicheLabel: str
   if (exclusivity > 0) {
     lines.push({ name: `Category exclusivity — ${r.days} days`, detail: 'Named competitors listed in the contract; the definition cannot grow later', amount: money(exclusivity) });
   }
-  const total = organic + usage + exclusivity;
+  const total = organic + usage + exclusivity || headline;
 
   return {
     tool: 'sponsorship',
@@ -122,6 +125,7 @@ function render(): void {
 
   const floor = Math.round((r.rate * 0.8) / 10) * 10;
   const target = Math.round(r.rate / 10) * 10;
+  const headline = target;
   const stretch = Math.round((r.rate * 1.25) / 10) * 10;
   const label = LABEL[r.platform];
   const organic = Math.round(r.base / 10) * 10;
@@ -152,7 +156,7 @@ function render(): void {
       <tbody>
         <tr><td>Organic only</td><td class="n">${fmtMoney(organic, 'USD', 0)}</td></tr>
         <tr><td>+ paid usage as selected</td><td class="n">${fmtMoney(r.rightsValue, 'USD', 0)}</td></tr>
-        <tr class="best"><td>+ category exclusivity ${r.days > 0 ? r.days + ' days' : '—'}</td><td class="n">${fmtMoney(r.rate, 'USD', 0)}</td></tr>
+        <tr class="best"><td>${r.days > 0 ? '+ category exclusivity ' + r.days + ' days' : 'Total with the terms above'}</td><td class="n">${fmtMoney(headline, 'USD', 0)}</td></tr>
         <tr><td>Floor — below this, say no</td><td class="n">${fmtMoney(floor, 'USD', 0)}</td></tr>
       </tbody>
     </table>

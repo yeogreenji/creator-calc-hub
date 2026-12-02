@@ -231,7 +231,7 @@ function quoteText(spec: QuoteSpec, id: Identity, date: Date): string {
   out.push(spec.subtitle);
   out.push('');
   spec.groups.forEach((g) => {
-    out.push(g.label.toUpperCase());
+    if (g.label) out.push(g.label.toUpperCase());
     g.lines.forEach((l) => {
       out.push(`  ${l.name}${l.detail ? ' — ' + l.detail : ''}  ${l.amount}`);
     });
