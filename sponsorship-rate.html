@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sponsored Video Rate Calculator — what to charge a brand in 2027</title>
+    <meta name="description" content="Work out a defensible sponsorship rate from median views, niche and audience country, then see the same number with 30-day or 90-day paid usage and whitelisting." />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/sponsorship-rate" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="Sponsored Video Rate Calculator — what to charge a brand in 2027" />
+    <meta property="og:description" content="Work out a defensible sponsorship rate from median views, niche and audience country, then see the same number with 30-day or 90-day paid usage and whitelisting." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/sponsorship-rate" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Sponsored Video Rate Calculator",
+      "url": "https://creator-calc-hub.vercel.app/sponsorship-rate",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "description": "Work out a defensible sponsorship rate from median views, niche and audience country, then see the same number with 30-day or 90-day paid usage and whitelisting.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://creator-calc-hub.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sponsor rate",
+          "item": "https://creator-calc-hub.vercel.app/sponsorship-rate"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I price by followers or by views?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Views. Followers are a distribution asset, not a deliverable; the brand is buying impressions on a specific placement. Median views over your last 15–20 posts of the same format is the number that repeats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a normal CPM for a sponsored YouTube video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly $10–16 for a 60-second integration and $15–45 for a dedicated video, per 1,000 median views, with finance and B2B at the top and entertainment at the bottom. Treat any single figure as a starting band, not a fact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should paid usage add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 25–40% for 30 days of paid media on named channels, 50–80% for 90 days, and another 30–50% for whitelisting. Perpetual, all-media rights should be priced at three times the organic fee or refused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I charge extra for exclusivity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Category exclusivity for 30 days typically adds 30–40% because it takes other deals off your calendar. Name the competitors in the contract so the definition cannot grow later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my figure lower than what I was offered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The bands assume a mid-tier CPM. If a brand offered more, take it — then raise your CPM input for the next quote. The calculator is a floor for your reasoning, not a ceiling on your pricing."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools"><a href="/">All tools</a><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/freelance-rate">Freelance rate</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>Sponsor rate</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>What to charge for a sponsored video</h1>
+          <p>A brand deal is priced on reach, audience quality, format and rights — not on follower count. Put in your median views and the two things that move a rate most, and you get a floor, a target and a stretch number for one placement.</p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Inputs</h2>
+            <form id="sponsorship-rate-form" novalidate>
+              <div class="field">
+                <label for="platform">Placement</label>
+                <select id="platform" name="platform">
+                  <option value="yt-dedicated">YouTube — dedicated video</option>
+                  <option value="yt-integration" selected>YouTube — 60s integration</option>
+                  <option value="shorts">YouTube Shorts / Reels</option>
+                  <option value="tiktok">TikTok video</option>
+                  <option value="newsletter">Newsletter slot</option>
+                  <option value="podcast">Podcast host-read</option>
+                </select>
+                <p class="help">Each placement has its own CPM band; a Short and a dedicated video are not the same product.</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="reach">Median reach <span class="hint">views / opens</span></label>
+                  <input id="reach" name="reach" type="text" inputmode="numeric" data-format="comma" value="42,000" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cpm">Base CPM <span class="hint">$ /1,000</span></label>
+                  <input id="cpm" name="cpm" type="number" inputmode="decimal" min="1" max="200" step="1" value="16" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="niche">Audience niche</label>
+                  <select id="niche" name="niche">
+                    <option value="1.40">Personal finance &amp; investing</option>
+                    <option value="1.30">B2B, software, business</option>
+                    <option value="1.10" selected>Tech &amp; gadgets</option>
+                    <option value="1.05">Beauty, fashion, fitness</option>
+                    <option value="1.00">Education &amp; how-to</option>
+                    <option value="0.95">Travel</option>
+                    <option value="0.90">Food &amp; cooking</option>
+                    <option value="0.85">Gaming, vlog, lifestyle</option>
+                    <option value="0.80">Kids &amp; animation</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="us">US / UK / CA / AU share <span class="hint">%</span></label>
+                  <input id="us" name="us" type="number" inputmode="numeric" min="0" max="100" step="1" value="61" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="rights">Rights requested</label>
+                  <select id="rights" name="rights">
+                    <option value="1">Organic only</option>
+                    <option value="1.3" selected>+30 days paid usage</option>
+                    <option value="1.6">+90 days paid usage</option>
+                    <option value="1.75">+90 days and whitelisting</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exclusive">Category exclusivity <span class="hint">days</span></label>
+                  <input id="exclusive" name="exclusive" type="number" inputmode="numeric" min="0" max="180" step="30" value="0" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="sr-reset">Reset to example</button>
+              </div>
+        </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="sponsorship-rate-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+
+          <h2>Why the rate is built on median reach</h2>
+          <p>
+            A media buyer plans a campaign against a number that will repeat. Your best video is not that
+            number; your last twenty posts are. If you quote the outlier, the campaign report arrives with a
+            lower figure than the plan, and the second deal never happens. Median reach is also the number a
+            buyer can check themselves, which makes your quote verifiable rather than hopeful.
+          </p>
+          <div class="formula">
+            rate = (reach ÷ 1,000) × CPM × niche factor × country factor × rights factor
+          </div>
+
+          <h3>The two factors people forget</h3>
+          <p>
+            <strong>Country.</strong> The same 50,000 views are worth two to three times more from a US, UK,
+            Canadian or Australian audience, because the advertiser's cost per acquisition differs by that
+            much. This is the single largest lever a creator controls, and it is invisible in a follower count.
+          </p>
+          <p>
+            <strong>Rights.</strong> A 60-second integration with 90 days of paid usage is not the same product
+            as an organic mention. Most creators negotiate hard on the fee and then hand over perpetual,
+            worldwide, all-media rights for nothing — which is a 50% discount they never noticed they gave.
+          </p>
+
+          <h3>What the number is not</h3>
+          <p>
+            It is a starting position, not a market price. The CPM bands behind it are published planning
+            ranges, wide on purpose because two similar channels often differ threefold. After three closed
+            deals, replace the CPM with your own — your data beats any published band, including this one.
+          </p>
+        
+
+          <h2>Frequently asked</h2>
+          <div class="faq"><details open><summary>Should I price by followers or by views?</summary><p>Views. Followers are a distribution asset, not a deliverable; the brand is buying impressions on a specific placement. Median views over your last 15–20 posts of the same format is the number that repeats.</p></details><details><summary>What is a normal CPM for a sponsored YouTube video?</summary><p>Roughly $10–16 for a 60-second integration and $15–45 for a dedicated video, per 1,000 median views, with finance and B2B at the top and entertainment at the bottom. Treat any single figure as a starting band, not a fact.</p></details><details><summary>How much should paid usage add?</summary><p>About 25–40% for 30 days of paid media on named channels, 50–80% for 90 days, and another 30–50% for whitelisting. Perpetual, all-media rights should be priced at three times the organic fee or refused.</p></details><details><summary>Do I charge extra for exclusivity?</summary><p>Yes. Category exclusivity for 30 days typically adds 30–40% because it takes other deals off your calendar. Name the competitors in the contract so the definition cannot grow later.</p></details><details><summary>Why is my figure lower than what I was offered?</summary><p>The bands assume a mid-tier CPM. If a brand offered more, take it — then raise your CPM input for the next quote. The calculator is a floor for your reasoning, not a ceiling on your pricing.</p></details></div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Related">
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/engagement-rate"><span>Engagement rate first</span><span>→</span></a><a href="/newsletter-rate"><span>Newsletter pricing</span><span>→</span></a><a href="/guides/brand-deal-contract-terms"><span>Contract terms that cost you</span><span>→</span></a>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/sponsorship-rate">Sponsor rate</a>
+            <a href="/newsletter-rate">Newsletter rate</a>
+            <a href="/campaign-roi">Campaign ROI</a>
+            <a href="/payout-fees">Fees</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Benchmarks are published industry ranges, not measurements of your account. Not
+          affiliated with, endorsed by, or sponsored by any platform named here; product names identify only what
+          is being priced.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/sponsorship-rate.ts"></script>
+  </body>
+</html>

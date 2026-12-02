@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>How to estimate an AI API bill before you build</title>
+    <meta name="description" content="Token maths, the four multipliers that decide the bill, and why the price per million tokens is the least important number on the page." />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/guides/ai-api-cost-guide" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="How to estimate an AI API bill before you build" />
+    <meta property="og:description" content="Token maths, the four multipliers that decide the bill, and why the price per million tokens is the least important number on the page." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/guides/ai-api-cost-guide" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to estimate an AI bill before you build",
+      "description": "Token maths, the four multipliers that decide the bill, and why the price per million tokens is the least important number on the page.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      },
+      "mainEntityOfPage": "https://creator-calc-hub.vercel.app/guides/ai-api-cost-guide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://creator-calc-hub.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://creator-calc-hub.vercel.app/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI API costs",
+          "item": "https://creator-calc-hub.vercel.app/guides/ai-api-cost-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are token prices likely to fall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They have fallen consistently for two years, and you should not build a business that only works if they fall further. Model for today's price and treat the drop as margin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between input and output tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Input is what you send; output is what the model writes. Output is usually 3–5× the price because generating is more expensive than reading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do cached tokens really save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, where the provider supports prompt caching — often 50–90% off the cached portion. It only helps if the same prefix is reused, which is exactly what a system prompt is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is an estimate like this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within a few tens of percent if your request volume is known, and wildly wrong if it is a guess. Estimate, then measure the first week."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools"><a href="/">All tools</a><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/freelance-rate">Freelance rate</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>AI API costs</span>
+        </nav>
+
+        <header class="tool-head">
+          <p class="eyebrow" style="margin-bottom: 10px">Costs · 6 min read</p>
+          <h1>How to estimate an AI bill before you build</h1>
+          <p>Almost every AI project that runs out of budget did so because someone multiplied a price per million tokens by a guess about usage. Four multipliers decide the real bill.</p>
+        </header>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <article class="prose">
+
+          <h2>The arithmetic</h2>
+          <p>
+            Cost = input tokens × input price + output tokens × output price, per request, times requests.
+            Output tokens cost several times more than input tokens on every major provider, which is why a
+            feature that generates long answers is not the same cost as one that classifies short ones.
+          </p>
+          <div class="formula">
+            monthly = requests × (in × p_in + out × p_out) ÷ 1,000,000
+          </div>
+
+          <h3>Four multipliers people leave out</h3>
+          <ol>
+            <li><strong>Prompt overhead.</strong> A system prompt, examples and retrieved context add up. A
+                200-token question sent with 3,000 tokens of instructions costs fifteen times what the question
+                alone would.</li>
+            <li><strong>Retries and agents.</strong> One user action can become five model calls: a router, a
+                retrieval step, a draft, a critic, a formatter. Multiply by the number of calls, not the number
+                of users.</li>
+            <li><strong>Context windows that grow.</strong> Chat features resend the whole conversation each
+                turn. The tenth message costs ten times the first.</li>
+            <li><strong>Cached input.</strong> Most providers discount repeated prompt prefixes heavily (often
+                50–90%). Using it is a bigger saving than switching models in many cases.</li>
+          </ol>
+
+          <h2>Why the headline price is the least useful number</h2>
+          <p>
+            A model at half the price per token that needs two attempts to get it right costs the same as the
+            expensive one. A cheaper model that needs a longer prompt costs the same. The number to compare is
+            cost per <em>successful task</em>, which is price × attempts × tokens per attempt — and the middle
+            term is where the quality difference shows up.
+          </p>
+
+          <h3>A worked check</h3>
+          <p>
+            Suppose a feature runs 20,000 times a month, sends 1,500 input tokens and receives 300 output
+            tokens. At $3 per million input and $15 per million output that is $90 of input and $90 of output —
+            $180 a month, before retries. Add a 1.3 retry factor and a 3,000-token system prompt and the bill
+            roughly triples. That is the entire reason to model it before you ship.
+          </p>
+
+          <h2>What to do about it</h2>
+          <ul>
+            <li>Cache the system prompt and the static examples; it is usually the single largest saving.</li>
+            <li>Route: a small model for classification, a larger one only for generation.</li>
+            <li>Cap output length. Every token you do not generate is a token you do not pay for.</li>
+            <li>Set a per-user or per-day spend limit before launch, not after the first surprise invoice.</li>
+          </ul>
+        
+
+          <h2>Frequently asked</h2>
+          <div class="faq"><details open><summary>Are token prices likely to fall?</summary><p>They have fallen consistently for two years, and you should not build a business that only works if they fall further. Model for today's price and treat the drop as margin.</p></details><details><summary>What is the difference between input and output tokens?</summary><p>Input is what you send; output is what the model writes. Output is usually 3–5× the price because generating is more expensive than reading.</p></details><details><summary>Do cached tokens really save money?</summary><p>Yes, where the provider supports prompt caching — often 50–90% off the cached portion. It only helps if the same prefix is reused, which is exactly what a system prompt is.</p></details><details><summary>How accurate is an estimate like this?</summary><p>Within a few tens of percent if your request volume is known, and wildly wrong if it is a guess. Estimate, then measure the first week.</p></details></div>
+
+          <p class="small" style="margin-top: 28px">
+            Written 2026-12-02 · Studio Yeodan. Figures are planning ranges, not measurements of any particular
+            account. Nothing here is legal, tax or financial advice.
+          </p>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 24px"></div>
+        </article>
+
+        <aside class="aside" aria-label="Related">
+          <div class="aside-block related">
+            <h3>Put a number on it</h3>
+            <a href="/ai-api-cost"><span>AI cost estimator</span><span>→</span></a><a href="/break-even"><span>Break-even</span><span>→</span></a><a href="/campaign-roi"><span>Campaign ROI</span><span>→</span></a>
+          </div>
+          <div class="aside-block related">
+            <h3>More guides</h3>
+            <a href="/guides/how-much-do-youtubers-make"><span>YouTube earnings</span><span>→</span></a><a href="/guides/brand-deal-contract-terms"><span>Brand deal terms</span><span>→</span></a><a href="/guides/good-engagement-rate"><span>Engagement rate</span><span>→</span></a><a href="/guides/newsletter-sponsorship-pricing"><span>Newsletter pricing</span><span>→</span></a><a href="/guides/utm-parameters-guide"><span>UTM guide</span><span>→</span></a>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/sponsorship-rate">Sponsor rate</a>
+            <a href="/newsletter-rate">Newsletter rate</a>
+            <a href="/campaign-roi">Campaign ROI</a>
+            <a href="/payout-fees">Fees</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Benchmarks are published industry ranges, not measurements of your account. Not
+          affiliated with, endorsed by, or sponsored by any platform named here; product names identify only what
+          is being priced.
+        </p>
+      </div>
+    </footer>
+
+()
+  </body>
+</html>

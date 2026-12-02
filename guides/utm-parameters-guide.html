@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>UTM parameters that don't lie: a naming system for creator campaigns</title>
+    <meta name="description" content="The five parameters, the order that survives analytics tools, the naming rules that stop one campaign appearing as four, and the mistakes that split your reports." />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/guides/utm-parameters-guide" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="UTM parameters that don't lie: a naming system for creator campaigns" />
+    <meta property="og:description" content="The five parameters, the order that survives analytics tools, the naming rules that stop one campaign appearing as four, and the mistakes that split your reports." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/guides/utm-parameters-guide" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "UTM parameters that don't lie",
+      "description": "The five parameters, the order that survives analytics tools, the naming rules that stop one campaign appearing as four, and the mistakes that split your reports.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      },
+      "mainEntityOfPage": "https://creator-calc-hub.vercel.app/guides/utm-parameters-guide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://creator-calc-hub.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://creator-calc-hub.vercel.app/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "UTM guide",
+          "item": "https://creator-calc-hub.vercel.app/guides/utm-parameters-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are UTMs case sensitive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Analytics tools treat them as case sensitive strings, so yes in practice. Always lower case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use utm_term?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only for paid search keywords. For creator campaigns, utm_content carries the placement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do UTMs affect SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They can create duplicate URLs in some crawlers' eyes, so keep tagged links out of your sitemap and canonical tags."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the platform strips my parameters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the platform's own click report plus a discount code, and treat the two together as the measurement."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools"><a href="/">All tools</a><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/freelance-rate">Freelance rate</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>UTM guide</span>
+        </nav>
+
+        <header class="tool-head">
+          <p class="eyebrow" style="margin-bottom: 10px">Analytics · 6 min read</p>
+          <h1>UTM parameters that don't lie</h1>
+          <p>A UTM link is the only reason you will ever know which post paid. Most creator campaigns are measured with links that break the report in a way nobody notices for a month.</p>
+        </header>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <article class="prose">
+
+          <h2>The five parameters</h2>
+          <table>
+            <thead><tr><th>Parameter</th><th>What it answers</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>utm_source</strong></td><td>Where the traffic came from</td><td class="mono">youtube</td></tr>
+              <tr><td><strong>utm_medium</strong></td><td>What kind of thing it was</td><td class="mono">video</td></tr>
+              <tr><td><strong>utm_campaign</strong></td><td>Which campaign</td><td class="mono">spring-launch</td></tr>
+              <tr><td><strong>utm_content</strong></td><td>Which creative or placement</td><td class="mono">integration-60s</td></tr>
+              <tr><td><strong>utm_term</strong></td><td>Paid keyword (rarely used outside search)</td><td class="mono">running-shoes</td></tr>
+            </tbody>
+          </table>
+
+          <h3>The naming rules that matter</h3>
+          <ul>
+            <li><strong>Lower case only.</strong> <span class="mono">YouTube</span> and <span class="mono">youtube</span> are two different sources in every analytics tool.</li>
+            <li><strong>Hyphens, not spaces or underscores.</strong> Spaces become %20 and underscores are read as different characters.</li>
+            <li><strong>No dates or versions in the source.</strong> Put the month in the campaign, not the source, or your channel report splits into twelve rows.</li>
+            <li><strong>One spelling of each concept.</strong> Pick <span class="mono">ig</span> or <span class="mono">instagram</span> and never use the other.</li>
+            <li><strong>Give the brand the exact string.</strong> If they build the link, they will capitalise something.</li>
+          </ul>
+
+          <h2>What breaks a report</h2>
+          <p>
+            Three things, in order of frequency. First, a link that already has a query string: adding
+            <span class="mono">?utm_source=</span> to a URL that ends in <span class="mono">?ref=abc</span>
+            produces a broken or duplicated parameter, so the traffic lands as direct. Second, redirects that
+            strip parameters — a shortener or a link-in-bio tool that does not forward the query string. Third,
+            the same campaign tagged two ways by two people.
+          </p>
+
+          <h3>A system that survives a year</h3>
+          <p>
+            Write the taxonomy down before the first campaign: the allowed sources, the mediums, the campaign
+            pattern (<span class="mono">[year]-[month]-[product]</span>), and who is allowed to create links.
+            Keep the list in one document, and build links only from it. This is the unglamorous half of
+            attribution, and it is the half that makes the other half true.
+          </p>
+
+          <h3>When not to use UTMs</h3>
+          <p>
+            On some platforms an external link in the bio is followed by a redirect that strips the query
+            string; on others, adding parameters breaks the platform's own click counting. Test one link before
+            a campaign begins, and if the platform strips parameters, use its own click report and a discount
+            code instead — two imperfect measures beat one broken one.
+          </p>
+        
+
+          <h2>Frequently asked</h2>
+          <div class="faq"><details open><summary>Are UTMs case sensitive?</summary><p>Analytics tools treat them as case sensitive strings, so yes in practice. Always lower case.</p></details><details><summary>Should I use utm_term?</summary><p>Only for paid search keywords. For creator campaigns, utm_content carries the placement.</p></details><details><summary>Do UTMs affect SEO?</summary><p>No. They can create duplicate URLs in some crawlers' eyes, so keep tagged links out of your sitemap and canonical tags.</p></details><details><summary>What if the platform strips my parameters?</summary><p>Use the platform's own click report plus a discount code, and treat the two together as the measurement.</p></details></div>
+
+          <p class="small" style="margin-top: 28px">
+            Written 2026-12-02 · Studio Yeodan. Figures are planning ranges, not measurements of any particular
+            account. Nothing here is legal, tax or financial advice.
+          </p>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 24px"></div>
+        </article>
+
+        <aside class="aside" aria-label="Related">
+          <div class="aside-block related">
+            <h3>Put a number on it</h3>
+            <a href="/utm-builder"><span>UTM builder</span><span>→</span></a><a href="/campaign-roi"><span>Campaign ROI</span><span>→</span></a><a href="/guides/newsletter-sponsorship-pricing"><span>Newsletter pricing</span><span>→</span></a>
+          </div>
+          <div class="aside-block related">
+            <h3>More guides</h3>
+            <a href="/guides/how-much-do-youtubers-make"><span>YouTube earnings</span><span>→</span></a><a href="/guides/brand-deal-contract-terms"><span>Brand deal terms</span><span>→</span></a><a href="/guides/good-engagement-rate"><span>Engagement rate</span><span>→</span></a><a href="/guides/newsletter-sponsorship-pricing"><span>Newsletter pricing</span><span>→</span></a><a href="/guides/ai-api-cost-guide"><span>AI API costs</span><span>→</span></a>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/sponsorship-rate">Sponsor rate</a>
+            <a href="/newsletter-rate">Newsletter rate</a>
+            <a href="/campaign-roi">Campaign ROI</a>
+            <a href="/payout-fees">Fees</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Benchmarks are published industry ranges, not measurements of your account. Not
+          affiliated with, endorsed by, or sponsored by any platform named here; product names identify only what
+          is being priced.
+        </p>
+      </div>
+    </footer>
+
+()
+  </body>
+</html>

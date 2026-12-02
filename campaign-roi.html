@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Campaign ROI Calculator — revenue, spend, ROAS and break-even CPA</title>
+    <meta name="description" content="Enter spend, revenue and margin to get ROI, ROAS, break-even CPA and the number of sales you need before a campaign pays for itself." />
+    <link rel="canonical" href="https://creator-calc-hub.vercel.app/campaign-roi" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Yeodan Tools" />
+    <meta property="og:title" content="Campaign ROI Calculator — revenue, spend, ROAS and break-even CPA" />
+    <meta property="og:description" content="Enter spend, revenue and margin to get ROI, ROAS, break-even CPA and the number of sales you need before a campaign pays for itself." />
+    <meta property="og:url" content="https://creator-calc-hub.vercel.app/campaign-roi" />
+    <meta property="og:image" content="https://creator-calc-hub.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Campaign ROI Calculator",
+      "url": "https://creator-calc-hub.vercel.app/campaign-roi",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "description": "Enter spend, revenue and margin to get ROI, ROAS, break-even CPA and the number of sales you need before a campaign pays for itself.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Studio Yeodan"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://creator-calc-hub.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Campaign ROI",
+          "item": "https://creator-calc-hub.vercel.app/campaign-roi"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good ROAS for a creator campaign?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For e-commerce with healthy margins, 2–4× tracked revenue is a solid result and 1.5× can still be profitable if the margin is high. Anything under 1× needs a reason to run again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use ROI or ROAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Decide with ROI (it accounts for margin) and report ROAS (it is the common language). If the two disagree, the margin is the reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know which sales came from the campaign?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A discount code, a UTM-tagged link and a post-purchase survey question are the three practical methods. Use two of them; each misses a different group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a break-even CPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revenue per order multiplied by gross margin: the most you can pay to acquire one order without losing money on it."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Tools</small></a>
+        <nav class="nav" aria-label="Tools"><a href="/">All tools</a><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/freelance-rate">Freelance rate</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Tools</a><span aria-hidden="true">/</span><span>Campaign ROI</span>
+        </nav>
+
+        <header class="tool-head">
+          <h1>Did the campaign pay for itself</h1>
+          <p>ROI and ROAS are not the same number, and neither one is the number that matters if you do not know your margin. This works out all three, plus the cost per acquisition you can afford.</p>
+        </header>
+      </div>
+
+      <div class="wrap">
+        <div class="workspace">
+          <section class="panel form" aria-labelledby="inputs-heading">
+            <h2 id="inputs-heading" style="position: absolute; left: -9999px">Inputs</h2>
+            <form id="campaign-roi-form" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="spend">Campaign spend <span class="hint">$</span></label>
+                  <input id="spend" name="spend" type="text" inputmode="numeric" data-format="comma" value="1,450" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="revenue">Attributed revenue <span class="hint">$</span></label>
+                  <input id="revenue" name="revenue" type="text" inputmode="numeric" data-format="comma" value="4,200" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="margin">Gross margin <span class="hint">%</span></label>
+                  <input id="margin" name="margin" type="number" inputmode="numeric" min="0" max="100" step="1" value="65" />
+                </div>
+                <div class="field">
+                  <label for="orders">Orders</label>
+                  <input id="orders" name="orders" type="number" inputmode="numeric" min="0" step="1" value="60" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn ghost small" id="roi-reset">Reset to example</button>
+              </div>
+        </form>
+          </section>
+
+          <section class="panel result" aria-label="Results">
+            <div id="campaign-roi-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="wrap prose-wrap">
+        <div class="prose">
+
+          <h2>ROAS is not profit</h2>
+          <p>
+            ROAS divides revenue by spend, so it ignores what the product costs to make. A 3× ROAS on a 30%
+            margin campaign loses money; a 1.8× ROAS on an 80% margin campaign does not. ROI uses profit, which
+            is why it is the number to make decisions on and ROAS is the number to report internally.
+          </p>
+          <div class="formula">
+            ROAS = revenue ÷ spend<br />
+            profit = revenue × margin − spend<br />
+            ROI = profit ÷ spend × 100<br />
+            break-even CPA = revenue per order × margin
+          </div>
+
+          <h3>Break-even CPA is the number to negotiate against</h3>
+          <p>
+            If an order is worth $70 and your margin is 65%, you can spend up to $45.50 to acquire one customer
+            before the campaign stops paying for itself. That figure is what you compare against a creator's
+            quoted CPM: divide the fee by the clicks or orders you expect and you have a cost per acquisition to
+            set beside it.
+          </p>
+
+          <h3>Attribution will be approximate</h3>
+          <p>
+            Creator campaigns are usually measured with a code, a UTM link or a post-purchase survey, and each
+            undercounts in a different way. Treat the number as a direction: a campaign that returns 2.5× on
+            tracked revenue is strong, one that returns 0.8× on tracked revenue rarely turns out to be a winner
+            once you dig.
+          </p>
+        
+
+          <h2>Frequently asked</h2>
+          <div class="faq"><details open><summary>What is a good ROAS for a creator campaign?</summary><p>For e-commerce with healthy margins, 2–4× tracked revenue is a solid result and 1.5× can still be profitable if the margin is high. Anything under 1× needs a reason to run again.</p></details><details><summary>Should I use ROI or ROAS?</summary><p>Decide with ROI (it accounts for margin) and report ROAS (it is the common language). If the two disagree, the margin is the reason.</p></details><details><summary>How do I know which sales came from the campaign?</summary><p>A discount code, a UTM-tagged link and a post-purchase survey question are the three practical methods. Use two of them; each misses a different group.</p></details><details><summary>What is a break-even CPA?</summary><p>Revenue per order multiplied by gross margin: the most you can pay to acquire one order without losing money on it.</p></details></div>
+
+          <div class="ad-slot" data-slot="bottom" style="margin-top: 32px"></div>
+        </div>
+
+        <aside class="aside" aria-label="Related">
+          <div class="aside-block related">
+            <h3>Next</h3>
+            <a href="/sponsorship-rate"><span>Price the placement</span><span>→</span></a><a href="/break-even"><span>Break-even units</span><span>→</span></a><a href="/utm-builder"><span>Tag the campaign</span><span>→</span></a>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Studio Yeodan</div>
+            <div>Small tools for people who make things.</div>
+          </div>
+          <div class="foot-links">
+            <a href="/sponsorship-rate">Sponsor rate</a>
+            <a href="/newsletter-rate">Newsletter rate</a>
+            <a href="/campaign-roi">Campaign ROI</a>
+            <a href="/payout-fees">Fees</a>
+            <a href="/youtube-rpm">YouTube RPM</a>
+            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <p class="legal">
+          © <span data-year>2026</span> Studio Yeodan. Results are estimates for planning, not financial, tax or
+          legal advice. Benchmarks are published industry ranges, not measurements of your account. Not
+          affiliated with, endorsed by, or sponsored by any platform named here; product names identify only what
+          is being priced.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/campaign-roi.ts"></script>
+  </body>
+</html>
