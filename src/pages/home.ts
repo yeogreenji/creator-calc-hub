@@ -1,5 +1,6 @@
 import '../styles.css';
 import { $, $$, fmtMoney, fmtNum, initChrome, toNum } from '../lib/ui';
+import { rateRound, sponsorshipRate } from '../lib/rate';
 
 /* --------------------------------------------------------------- the model */
 
@@ -50,22 +51,21 @@ const state: State = {
 };
 
 function compute() {
-  const country = 0.7 + (Math.min(state.us, 100) / 100) * 1.1;
-  const base = (state.reach / 1000) * state.cpm * state.niche * country;
-  const rightsValue = base * state.rights;
-  const exclusivity = state.days > 0 ? rightsValue * 0.35 : 0;
-  const rate = rightsValue + exclusivity;
-  const round10 = (n: number) => Math.round(n / 10) * 10;
+  // The same function the rate table and /sponsorship-rate call.
+  const r = sponsorshipRate({
+    reach: state.reach,
+    cpm: state.cpm,
+    niche: state.niche,
+    us: state.us,
+    rights: state.rights,
+    exclusiveDays: state.days,
+  });
   return {
-    country,
-    base,
-    rightsValue,
-    exclusivity,
-    rate,
-    organic: round10(base),
-    target: round10(rate),
-    floor: round10(rate * 0.8),
-    stretch: round10(rate * 1.25),
+    ...r,
+    organic: rateRound(r.base),
+    target: rateRound(r.rate),
+    floor: rateRound(r.rate * 0.8),
+    stretch: rateRound(r.rate * 1.25),
   };
 }
 
@@ -90,7 +90,7 @@ function render(): void {
   outNum.textContent = fmtMoney(r.target, 'USD', 0);
   outNote.textContent = `Open here · floor ${fmtMoney(r.floor, 'USD', 0)} · stretch ${fmtMoney(r.stretch, 'USD', 0)}`;
 
-  const usage = Math.max(r.target - r.organic - Math.round(r.exclusivity / 10) * 10, 0);
+  const usage = Math.max(r.target - r.organic - rateRound(r.exclusivity), 0);
   const rows: [string, string, string][] = [
     ['Organic placement', fmtMoney(r.organic, 'USD', 0), ''],
     [state.rights > 1 ? 'Paid usage, as selected' : 'Paid usage', usage > 0 ? fmtMoney(usage, 'USD', 0) : '—', ''],
@@ -189,8 +189,8 @@ function cardData() {
     us: `${state.us}%`,
     niche: nicheText,
     r1: fmtMoney(r.organic, 'USD', 0),
-    r2: fmtMoney(Math.round((r.target * 1.2) / 10) * 10, 'USD', 0),
-    r3: fmtMoney(Math.round((r.target * 2.9) / 10) * 10, 'USD', 0),
+    r2: fmtMoney(rateRound(r.target * 1.2), 'USD', 0),
+    r3: fmtMoney(rateRound(r.target * 2.9), 'USD', 0),
     target: r.target,
   };
 }

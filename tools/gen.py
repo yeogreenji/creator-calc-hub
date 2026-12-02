@@ -125,9 +125,31 @@ TOOLS = [
 
           <h3>What the number is not</h3>
           <p>
-            It is a starting position, not a market price. The CPM bands behind it are published planning
-            ranges, wide on purpose because two similar channels often differ threefold. After three closed
-            deals, replace the CPM with your own — your data beats any published band, including this one.
+            It is a starting position, not a market price. The CPM bands behind it are planning ranges drawn
+            from the published sources below, wide on purpose because two similar channels often differ
+            threefold. After three closed deals, replace the CPM with your own — your data beats any published
+            band, including this one.
+          </p>
+
+          <h3>Where the bands come from</h3>
+          <p class="src-intro">Each link was opened on 3 December 2026.</p>
+          <ol class="src-list">
+            <li><a href="https://sponsorradar.com/state-of-youtube-sponsorships" rel="nofollow noopener" target="_blank">SponsorRadar, “The State of YouTube Sponsorships 2026”</a>
+              (6 Aug 2026) — niche sponsorship CPM ranges: Finance &amp; Business $40–$80, Technology $30–$60,
+              Beauty &amp; Fashion $20–$40, Education $20–$40, Travel $20–$40, Lifestyle $15–$30, Gaming
+              $10–$25 per 1,000 views.</li>
+            <li><a href="https://getcreatorcomps.com/tools/sponsorship-rates/youtube" rel="nofollow noopener" target="_blank">ThoughtLeaders data via GetCreatorComps, “YouTube sponsorship rates (2026)”</a>
+              — 9,002 booked integrations priced on projected day-30 views; median $36 per 1,000 views under
+              100K subscribers, $17 over 5M.</li>
+            <li><a href="https://pitchkinetic.com/blog/youtuber-sponsorship-rates" rel="nofollow noopener" target="_blank">Pitchkinetic, “YouTuber Sponsorship Rates 2026”</a>
+              (21 Nov 2026) — integrations commonly quoted at $15–$40 CPM; a dedicated video at two to three
+              times an integration.</li>
+          </ol>
+          <p>
+            <strong>Estimated by this tool, not from a published source:</strong> the six placement CPM
+            presets, the niche factors (×0.80–×1.40), the audience-country factor (×0.70 at 0% US/UK/CA/AU to
+            ×1.80 at 100%), the usage multipliers (×1.30 / ×1.60 / ×1.75), the 35% exclusivity premium, and the
+            floor and stretch margins (80% / 125%).
           </p>
         """,
         faq=[
@@ -1163,11 +1185,44 @@ def vite_config():
     lines = "\n".join(
         f"        {key}: resolve(__dirname, '{file}')," for key, file in entries
     )
-    return f"""import {{ defineConfig }} from 'vite';
+    return f"""import {{ defineConfig, type Plugin }} from 'vite';
 import {{ resolve }} from 'node:path';
+import {{ rateRound, sponsorshipRate }} from './src/lib/rate';
+
+/**
+ * The home page's "Deal value by reach" table is written at build time from the
+ * same function the calculators run, so a table cell can never drift from the
+ * number the calculator shows for the same input.
+ */
+function rateTableRows(): string {{
+  const views = [5000, 10000, 25000, 50000, 100000, 250000, 1000000];
+  const money = (n: number) => '$' + n.toLocaleString('en-US');
+  const cell = (reach: number, us: number) => {{
+    const lo = rateRound(sponsorshipRate({{ reach, cpm: 12, niche: 1, us, rights: 1 }}).rate);
+    const hi = rateRound(sponsorshipRate({{ reach, cpm: 22, niche: 1, us, rights: 1 }}).rate);
+    return `${{money(lo)}} – ${{money(hi)}}`;
+  }};
+  return views
+    .map(
+      (v) =>
+        `<tr><td>${{v.toLocaleString('en-US')}}</td><td>${{cell(v, 20)}}</td><td class="us">${{cell(v, 70)}}</td></tr>`,
+    )
+    .join('\\n                ');
+}}
+
+function rateTablePlugin(): Plugin {{
+  return {{
+    name: 'creator-calc-hub-rate-table',
+    transformIndexHtml(html) {{
+      if (!html.includes('<!--rate-table-rows-->')) return html;
+      return html.replace('<!--rate-table-rows-->', rateTableRows());
+    }},
+  }};
+}}
 
 /** Multi-page static build: one HTML entry per tool so each is indexed on its own URL. */
 export default defineConfig({{
+  plugins: [rateTablePlugin()],
   build: {{
     target: 'es2020',
 

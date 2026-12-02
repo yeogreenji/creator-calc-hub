@@ -14,6 +14,7 @@ import {
   toNum,
 } from '../lib/ui';
 import { renderDeliverable, type QuoteSpec } from '../lib/quote';
+import { rateRound, sponsorshipRate } from '../lib/rate';
 
 /** Planning bands per placement, per 1,000 views (or opens). See /guides for the caveats. */
 const PRICE_CPM: Record<string, number> = {
@@ -40,32 +41,28 @@ const output = $('#sponsorship-rate-result');
 function compute() {
   const f = readForm(form);
   const platform = f.platform || 'yt-integration';
-  const reach = Math.max(toNum(f.reach), 0);
-  const cpm = Math.max(toNum(f.cpm), 0);
-  const niche = toNum(f.niche, 1);
-  const us = Math.max(toNum(f.us), 0);
-  const rights = toNum(f.rights, 1);
-  const days = Math.max(toNum(f.exclusive), 0);
+  const r = sponsorshipRate({
+    reach: Math.max(toNum(f.reach), 0),
+    cpm: Math.max(toNum(f.cpm), 0),
+    niche: toNum(f.niche, 1),
+    us: Math.max(toNum(f.us), 0),
+    rights: toNum(f.rights, 1),
+    exclusiveDays: Math.max(toNum(f.exclusive), 0),
+  });
 
-  const country = 0.7 + (Math.min(us, 100) / 100) * 1.1;
-  const base = (reach / 1000) * cpm * niche * country;
-  const rightsValue = base * rights;
-  const exclusivity = rightsValue * (days > 0 ? 0.35 : 0);
-  const rate = rightsValue + exclusivity;
-
-  return { platform, reach, cpm, niche, us, rights, days, country, base, rightsValue, exclusivity, rate };
+  return { platform, ...r };
 }
 
 
 function buildSpec(r: ReturnType<typeof compute>, label: string, nicheLabel: string): QuoteSpec {
   const money = (n: number) => fmtMoney(n, 'USD', 0);
-  const floor = Math.round((r.rate * 0.8) / 10) * 10;
-  const stretch = Math.round((r.rate * 1.25) / 10) * 10;
+  const floor = rateRound(r.rate * 0.8);
+  const stretch = rateRound(r.rate * 1.25);
   // Round once, on the headline: the line items must add up to the number the
   // result panel shows, or the quote looks like it was assembled by two people.
-  const headline = Math.round(r.rate / 10) * 10;
-  const organic = Math.round(r.base / 10) * 10;
-  const exclusivity = r.days > 0 ? Math.round(r.exclusivity / 10) * 10 : 0;
+  const headline = rateRound(r.rate);
+  const organic = rateRound(r.base);
+  const exclusivity = r.days > 0 ? rateRound(r.exclusivity) : 0;
   const usage = r.rights > 1 ? Math.max(headline - organic - exclusivity, 0) : 0;
   const rightsLabel = r.rights === 1 ? 'organic only' : r.rights === 1.3 ? '30 days paid usage' : r.rights === 1.6 ? '90 days paid usage' : '90 days paid usage + whitelisting';
 
@@ -123,12 +120,12 @@ function render(): void {
     return;
   }
 
-  const floor = Math.round((r.rate * 0.8) / 10) * 10;
-  const target = Math.round(r.rate / 10) * 10;
+  const floor = rateRound(r.rate * 0.8);
+  const target = rateRound(r.rate);
   const headline = target;
-  const stretch = Math.round((r.rate * 1.25) / 10) * 10;
+  const stretch = rateRound(r.rate * 1.25);
   const label = LABEL[r.platform];
-  const organic = Math.round(r.base / 10) * 10;
+  const organic = rateRound(r.base);
 
   const summary = [
     `Rate for one ${label}: ${fmtMoney(floor, 'USD', 0)} – ${fmtMoney(stretch, 'USD', 0)} (open at ${fmtMoney(target, 'USD', 0)})`,
