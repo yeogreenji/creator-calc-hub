@@ -521,7 +521,9 @@ KIT_URL = "https://gumroad.com/l/sponsorship-kit-2027"
 KIT_FREE_URL = "/free-templates"
 
 
-def kit_cta():
+def kit_cta(show_free=True):
+    free_line = (f'<p class="small">Want the templates first? <a href="{KIT_FREE_URL}">Download them free</a>.</p>'
+                 if show_free else "")
     return f"""
           <aside class="kit-cta" aria-label="Creator Sponsorship Kit">
             <p class="eyebrow" style="margin:0">From the studio</p>
@@ -531,7 +533,7 @@ def kit_cta():
               card templates. Seven files, instant download, 30-day refund.
             </p>
             <a class="btn" href="{KIT_URL}" target="_blank" rel="sponsored noopener">See the kit →</a>
-            <p class="small">Want the templates first? <a href="{KIT_FREE_URL}">Download them free</a>.</p>
+            {free_line}
           </aside>
 """
 
@@ -580,7 +582,8 @@ def esc(s):
 
 
 def chrome(*, slug, title, desc, body, scripts=(), extra_head="", ld=None, page_class=""):
-    depth_prefix = ""
+    if not isinstance(scripts, str):
+        scripts = "".join(scripts)
     nav = "".join(
         f'<a href="{href}">{label}</a>' for href, label in NAV
     )
@@ -1154,7 +1157,7 @@ def free_templates_page():
             26-page pitch playbook with the five-email sequence and eight objection replies, and the full
             42-prompt pack.
           </p>
-          {kit_cta()}
+          {kit_cta(show_free=False)}
 
           <p class="small" style="margin-top:26px">
             The templates are free to use in your own business. Please do not resell or redistribute them.
