@@ -16,6 +16,7 @@ import {
 } from '../lib/ui';
 import { ENGAGEMENT_MEDIAN, NICHE_CPM, REACH_RATE, tierFor, type Platform } from '../config/benchmarks';
 import { renderAffiliates } from '../lib/affiliates';
+import { renderDeliverable, type QuoteSpec } from '../lib/quote';
 
 const FALLBACK_CPM = Object.fromEntries(NICHE_CPM.map((n) => [n.id, n.cpm])) as Record<string, number>;
 const TIER_MULT: Record<string, number> = { nano: 0.8, micro: 1, mid: 1.15, macro: 1.3, mega: 1.5 };
@@ -47,6 +48,58 @@ function compute() {
   const high = base * 1.35;
 
   return { platform, followers, interactions, tier, median, rate, reach, reachRate, cpm, mult, base, low, high, niche, format };
+}
+
+
+function buildSpec(r: ReturnType<typeof compute>, formatLabel: string, nicheLabel: string): QuoteSpec {
+  const money = (n: number) => fmtMoney(n, 'USD', 0);
+  const post = Math.round(r.base);
+  const storyBase = Math.round(r.base * 0.35);
+  const usageUplift = Math.round(r.base * 0.25);
+  const bundle = post + storyBase + usageUplift;
+  const platformName = r.platform === 'youtube' ? 'YouTube' : r.platform === 'tiktok' ? 'TikTok' : 'Instagram';
+  const formatLower = formatLabel.toLowerCase();
+
+  return {
+    tool: 'engagement',
+    title: `Sponsored ${formatLower} — ${platformName}`,
+    subtitle: `${fmtNum(r.followers)} followers · ${fmtPct(r.rate)} engagement rate · about ${fmtNum(Math.round(r.reach))} estimated reach per ${formatLower}`,
+    groups: [
+      {
+        label: '',
+        lines: [
+          { name: `1 × ${platformName} ${formatLower}`, detail: 'Caption and frame order approved before posting', amount: money(post) },
+          { name: '3-frame story set', detail: 'Posted the same week as the main post', amount: money(storyBase) },
+          { name: '30 days of paid usage', detail: 'The brand may run the post as a paid ad on named channels', amount: money(usageUplift) },
+        ],
+      },
+    ],
+    total: {
+      label: 'Quote total',
+      amount: money(bundle),
+      note: `One ${formatLower} alone prices between ${money(r.low)} and ${money(r.high)} (CPM $${fmtNum(r.cpm, 0)}, ${nicheLabel}). Floor — below ${money(r.low)}, decline or drop the usage rights.`,
+    },
+    includes: [
+      'One revision round on caption and frame order',
+      'Post stays live for at least 30 days',
+      'Screenshot report at day 7 and day 30',
+      'Paid-partnership label and spoken disclosure where required',
+    ],
+    terms: [
+      'Payment: 50% on signature, 50% net 15 after the post goes live',
+      'Paid usage is 30 days on named channels only; renewal at 50% of the usage fee',
+      'No category exclusivity unless it is priced as a separate line',
+      'Quote valid 14 days from the date above',
+    ],
+    emailSubject: `[Product] on my ${platformName} — ${fmtNum(Math.round(r.reach))} reach, ${fmtPct(r.rate, 1)} engagement`,
+    emailBody: [
+      `I make [what you make] for [who it is for]. My last nine ${formatLower}s average **${fmtNum(Math.round(r.reach))} reach** and a **${fmtPct(r.rate)}** engagement rate on ${fmtNum(r.followers)} followers — the numbers the rate is built on, not the follower count.`,
+      `I would like to make one ${formatLower} about [product]. The angle: [one sentence — a real reason it is interesting to your audience this month, not a compliment].`,
+      `The package is **${money(bundle)}**: one ${formatLower}, a three-frame story set, and 30 days of paid usage on named channels. Media kit attached — one page.`,
+      'Worth a 15-minute call, or shall I send the concept in full?',
+    ],
+    footnote: `Built from the engagement rate above, ${fmtPct(r.rate)} against a ${r.tier.label.split(' ')[0]} tier median of ${fmtPct(r.median, 1)}.`,
+  };
 }
 
 function render(): void {
@@ -117,6 +170,10 @@ function render(): void {
   countUp($('#er-big'), r.rate, (n) => fmtNum(n, 2));
 
   bindCopyButtons(output);
+
+  const nicheSelect = $<HTMLSelectElement>('#niche');
+  const nicheLabel = nicheSelect.options[nicheSelect.selectedIndex]?.textContent ?? '';
+  renderDeliverable(document.getElementById('deliverable-engagement-rate'), buildSpec(r, formatLabel, nicheLabel));
 }
 
 function syncCpm(): void {

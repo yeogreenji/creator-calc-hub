@@ -16,6 +16,7 @@ import {
   toNum,
 } from '../lib/ui';
 import { renderAffiliates } from '../lib/affiliates';
+import { renderDeliverable, type QuoteSpec } from '../lib/quote';
 
 const form = $<HTMLFormElement>('#fl-form');
 const output = $('#fl-result');
@@ -50,6 +51,63 @@ function compute() {
     currency, takeHome, hours, weeks, expenses, taxPct, feePct, projectHours,
     tax, fee, grossRevenue, billableTotal, rate, dayRate, projectPrice, projectPriceBuffered,
     feeAmount, taxAmount, check,
+  };
+}
+
+
+function buildSpec(r: ReturnType<typeof compute>): QuoteSpec {
+  const c = r.currency;
+  const m = (n: number, d?: number) => fmtMoney(n, c, d);
+  const project = Math.round(r.projectPrice);
+  const buffer = Math.round(r.projectPrice * 0.2);
+
+  return {
+    tool: 'freelance',
+    title: `${r.projectHours}-hour project — fixed price`,
+    subtitle: `Priced at ${m(r.rate, r.rate >= 100 ? 0 : 2)} an hour, from ${r.hours} billable hours a week across ${r.weeks} weeks`,
+    groups: [
+      {
+        label: '',
+        lines: [
+          {
+            name: r.projectHours + ' hours of [project name]',
+            detail: '[What is delivered, and what is explicitly not in scope]',
+            amount: m(project, 0),
+          },
+          {
+            name: 'Scope buffer',
+            detail: 'The extra rounds and small changes every real project grows; unused, it is not invoiced',
+            amount: m(buffer, 0),
+          },
+        ],
+      },
+    ],
+    total: {
+      label: 'Quote total',
+      amount: m(project + buffer, 0),
+      note: `If the work lands inside ${r.projectHours} hours the invoice is ${m(project, 0)} — the buffer is only charged when the scope uses it.`,
+    },
+    includes: [
+      'Kick-off call and a written brief within three business days',
+      'One revision round on the delivered work',
+      'Working files handed over on final payment',
+      'A short handover note so someone else can pick it up',
+    ],
+    terms: [
+      'Payment: 50% deposit to start, balance on delivery',
+      'Net 15 from the invoice date; late fee 1.5% a month after that',
+      'Hours past the agreed scope are billed at ' + m(r.rate, r.rate >= 100 ? 0 : 2) + ' an hour, agreed before they are worked',
+      'Cancellation after the brief is billed at the hours worked',
+      'Quote valid 14 days from the date above',
+    ],
+    emailSubject: '[Project] — proposal and price',
+    emailBody: [
+      'Thanks for the brief — here is the number up front: **' + m(project + buffer, 0) + '** for ' + r.projectHours + ' hours of [project], including one revision round.',
+      'That works out at ' + m(r.rate, r.rate >= 100 ? 0 : 2) + ' an hour. It covers [what the work includes], the files, and the handover note.',
+      'To hold that price I need a kick-off call, a written brief, and feedback in one round. Anything past that is billed at the hourly rate, agreed before I start.',
+      'I can start [month]. Say the word and I will send the schedule and the deposit invoice.',
+    ],
+    footnote: 'The rate above comes from the income you want to keep, the hours you can actually bill, and the weeks you work — not from a market average.',
   };
 }
 
@@ -116,6 +174,7 @@ function render(): void {
 
   countUp($('#fl-big'), r.rate, (n) => fmtMoney(n, c, r.rate >= 100 ? 0 : 2));
   bindCopyButtons(output);
+  renderDeliverable(document.getElementById('deliverable-freelance-rate'), buildSpec(r));
 }
 
 function init(): void {

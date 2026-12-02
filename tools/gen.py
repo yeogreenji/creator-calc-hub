@@ -529,13 +529,195 @@ def kit_cta(show_free=True):
             <p class="eyebrow" style="margin:0">From the studio</p>
             <h3>Creator Sponsorship Kit — $12</h3>
             <p>
-              Rate workbook with live formulas, a 26-page pitch playbook, 42 prompts, and the media kit and rate
+              Rate workbook with live formulas, a 17-page pitch playbook, 42 prompts, and the media kit and rate
               card templates. Seven files, instant download, 30-day refund.
             </p>
             <a class="btn" href="{KIT_URL}" target="_blank" rel="sponsored noopener">See the kit →</a>
             {free_line}
           </aside>
 """
+
+
+# ---------------------------------------------------------------- kit preview
+# Everything shown here is taken from the delivered kit: the workbook's own
+# example channel, the playbook's clause table (p.13) and objection replies
+# (p.11–12), and the package ladder with the workbook's prices.
+
+def _sheet_card():
+    return """
+      <article class="kit-card">
+        <div class="kit-card-head">
+          <span class="kit-file">02 · Sponsorship-Rate-Workbook.xlsx</span>
+          <span class="kit-tab">tab 2_Rate_Calculator</span>
+        </div>
+        <table class="sheet">
+          <thead>
+            <tr><th>Format</th><th>Reach</th><th>CPM</th><th>Floor</th><th class="rate-h">Rate</th><th>Stretch</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dedicated video</td><td class="in">42,000</td><td>25</td><td>710</td><td class="rate">1,580</td><td>1,980</td></tr>
+            <tr><td>60s integration</td><td>37,800</td><td>16</td><td>410</td><td class="rate">910</td><td>1,140</td></tr>
+            <tr><td>Newsletter primary</td><td>4,512</td><td>35</td><td>107</td><td class="rate">240</td><td>300</td></tr>
+          </tbody>
+        </table>
+        <p class="kit-cap">Nine placements, live formulas, and a floor column so a deal below it is flagged before you say yes.
+          The cream cell is the only thing you type: the workbook's own example channel, 42,000 median views and 61% US/UK/CA.</p>
+      </article>"""
+
+
+def _clause_card():
+    return """
+      <article class="kit-card">
+        <div class="kit-card-head">
+          <span class="kit-file">03 · Brand-Pitch-Playbook.pdf</span>
+          <span class="kit-tab">page 13</span>
+        </div>
+        <p class="kit-h4">The six clauses that cost creators money</p>
+        <dl class="clause">
+          <div class="clause-row">
+            <dt>Usage rights</dt>
+            <dd><span>They write</span> “perpetual, worldwide, all media”</dd>
+            <dd><span>You counter with</span> A fixed term: 30 or 90 days, paid media only, named channels, renewal at a stated fee</dd>
+          </div>
+          <div class="clause-row">
+            <dt>Exclusivity</dt>
+            <dd><span>They write</span> “no competing brands during the term”</dd>
+            <dd><span>You counter with</span> Named competitor list, 30 days, windows around the post, priced as a line item</dd>
+          </div>
+          <div class="clause-row">
+            <dt>Kill fee</dt>
+            <dd><span>They write</span> nothing, or “Client may cancel”</dd>
+            <dd><span>You counter with</span> 50% once the script is approved, 100% after filming, cancellation window stated</dd>
+          </div>
+        </dl>
+        <p class="kit-cap">Three of the six. The page also has the disclosure rule that makes a brand's compliance team relax,
+          and the eight fields an invoice needs before anyone pays it.</p>
+      </article>"""
+
+
+def _objection_card():
+    return """
+      <article class="kit-card">
+        <div class="kit-card-head">
+          <span class="kit-file">03 · Brand-Pitch-Playbook.pdf</span>
+          <span class="kit-tab">pages 11–12</span>
+        </div>
+        <p class="kit-h4">Eight sentences you will hear, and the answer</p>
+        <div class="reply">
+          <p class="reply-q">“That is above our budget.”</p>
+          <p class="reply-bad"><span>The reply most people send</span>“No problem — I can do 20% off for a first deal.”</p>
+          <p class="reply-good"><span>The reply in the kit</span>“Understood — what is the number you can sign this month? I can build the scope to fit it: at $X I would do the 60-second integration without the story set or paid usage.”</p>
+        </div>
+        <div class="reply">
+          <p class="reply-q">“We need it in three days.”</p>
+          <p class="reply-bad"><span>The reply most people send</span>“Sure, I'll make it work.”</p>
+          <p class="reply-good"><span>The reply in the kit</span>“I can do [date] at the standard rate, or three days at +25% rush — it displaces a scheduled piece and I have to pay for that.”</p>
+        </div>
+        <div class="reply">
+          <p class="reply-q">“We want exclusivity for the category.”</p>
+          <p class="reply-bad"><span>The reply most people send</span>“Of course, happy to keep it exclusive.”</p>
+          <p class="reply-good"><span>The reply in the kit</span>“Happy to. Category exclusivity for 30 days is +$X, because it takes two other deals off my calendar. Longer, or the whole category, costs proportionally more.”</p>
+        </div>
+        <p class="kit-cap">Same objection, same length, three different outcomes — the difference is scope, not discount.</p>
+      </article>"""
+
+
+def _ladder_card():
+    return """
+      <article class="kit-card">
+        <div class="kit-card-head">
+          <span class="kit-file">02 · Sponsorship-Rate-Workbook.xlsx</span>
+          <span class="kit-tab">tab 3_Packages</span>
+        </div>
+        <p class="kit-h4">Three prices, one anchor</p>
+        <div class="ladder">
+          <div class="ladder-col">
+            <p class="ladder-name">Starter</p>
+            <p class="ladder-price">$710</p>
+            <p class="ladder-what">60-second integration in one video, organic only, one revision round.</p>
+          </div>
+          <div class="ladder-col mid">
+            <p class="ladder-name">Standard</p>
+            <p class="ladder-price">$1,580</p>
+            <p class="ladder-what">Dedicated 90-second segment, pinned comment, one story set, 30-day paid usage.</p>
+          </div>
+          <div class="ladder-col">
+            <p class="ladder-name">Flagship</p>
+            <p class="ladder-price">$3,790</p>
+            <p class="ladder-what">Dedicated video, three cutdowns, 90-day paid usage, whitelisting, one slot held.</p>
+          </div>
+        </div>
+        <p class="kit-cap">The middle is the one you want sold. When it is “too expensive”, the ladder answers with scope:
+          <em>“I can do the integration alone at the Starter rate — it just does not include usage or the story set.”</em></p>
+      </article>"""
+
+
+def _buy_bar(compact=False):
+    if compact:
+        return f"""
+      <div class="kit-buy">
+        <div class="kit-buy-main">
+          <p class="kit-price">$12 <span>one-off</span></p>
+          <p class="kit-what">The whole kit: 7 files, a 17-page playbook, 42 prompts, the rate workbook, the media kit and rate card templates, the deal-terms checklist.</p>
+        </div>
+        <div class="kit-buy-act">
+          <a class="btn" href="{KIT_URL}" target="_blank" rel="sponsored noopener">Get the kit →</a>
+          <a class="btn ghost" href="{KIT_FREE_URL}">Free templates</a>
+        </div>
+      </div>"""
+    return f"""
+      <div class="kit-buy">
+        <div class="kit-buy-main">
+          <p class="kit-price">$12 <span>one-off · instant download</span></p>
+          <p class="kit-what">7 files: rate workbook with live formulas · 17-page pitch playbook · 42 AI prompts ·
+            media kit and rate card templates · deal-terms checklist · start-here guide. Excel, Google Sheets and Numbers; HTML printed to PDF.
+            30-day refund if it does not get a pitch out of you.</p>
+        </div>
+        <div class="kit-buy-act">
+          <a class="btn" href="{KIT_URL}" target="_blank" rel="sponsored noopener">Get the kit — $12 →</a>
+          <a class="btn ghost" href="{KIT_FREE_URL}">Try the free templates first</a>
+        </div>
+      </div>"""
+
+
+def kit_preview(compact=False):
+    """The $12 kit shown rather than described. `compact` is for tool pages."""
+    if compact:
+        return f"""
+      <section class="kit-sec compact" id="kit" aria-labelledby="kit-title">
+        <div class="wrap">
+          <div class="kit-head">
+            <p class="eyebrow">From the studio · $12</p>
+            <h2 id="kit-title" class="kit-title">The kit behind these numbers</h2>
+            <p class="kit-lede">Two pages of it, unedited: the workbook tab that holds nine placements at once, and the paragraph
+              that keeps a rate where you set it after the brand says “that is above our budget”.</p>
+          </div>
+          <div class="kit-grid">
+            {_sheet_card()}
+            {_objection_card()}
+          </div>
+          {_buy_bar(compact=True)}
+        </div>
+      </section>"""
+    return f"""
+      <section class="kit-sec" id="kit" aria-labelledby="kit-title">
+        <div class="wrap">
+          <div class="kit-head">
+            <p class="eyebrow">The paid part, opened up</p>
+            <h2 id="kit-title" class="kit-title">What $12 actually buys</h2>
+            <p class="kit-lede">The calculators are free and stay free. The kit is the same arithmetic plus the paperwork around it:
+              the workbook that holds every placement at once, the contract clauses that decide whether you get paid, and the
+              sentences that keep a rate where you set it. Four pages of it, exactly as they ship — no mock-ups.</p>
+          </div>
+          <div class="kit-grid">
+            {_sheet_card()}
+            {_ladder_card()}
+            {_clause_card()}
+            {_objection_card()}
+          </div>
+          {_buy_bar()}
+        </div>
+      </section>"""
 
 
 NAV = [
@@ -546,6 +728,8 @@ NAV = [
     ("/guides", "Guides"),
     ("/about", "About"),
 ]
+
+DELIVERABLE = {"/engagement-rate", "/sponsorship-rate", "/newsletter-rate", "/freelance-rate"}
 
 from content_guides import GUIDES
 
@@ -671,6 +855,13 @@ def chrome(*, slug, title, desc, body, scripts=(), extra_head="", ld=None, page_
 
 
 def tool_page(t):
+    deliverable = ""
+    if f"/{t['slug']}" in DELIVERABLE:
+        deliverable = (
+            '<div class="wrap"><section class="deliverable" id="deliverable-'
+            + t["slug"]
+            + '" aria-label="Quote and pitch email"></section></div>'
+        )
     faq_html = "".join(
         f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>"
         for i, (q, a) in enumerate(t["faq"])
@@ -703,6 +894,8 @@ def tool_page(t):
         </div>
       </div>
 
+      {deliverable}
+
       <div class="wrap prose-wrap">
         <div class="prose">
 {t['prose']}
@@ -721,6 +914,8 @@ def tool_page(t):
           {kit_cta()}
         </aside>
       </div>
+
+      {kit_preview(compact=True)}
 """
     ld = {
         "@context": "https://schema.org",
@@ -921,7 +1116,7 @@ def home_page():
           <a class="tool-row" href="{href}">
             <span class="num">{num}</span>
             <div>
-              <h3>{name}</h3>
+              <h3>{name}{'<span class="tag">quote + email</span>' if href in DELIVERABLE else ''}</h3>
               <p>{blurb}</p>
             </div>
             <span class="go">Open →</span>
@@ -937,31 +1132,52 @@ def home_page():
     )
     body = f"""
       <section class="wrap hero">
-        <p class="eyebrow">Free tools · no account</p>
-        <h1 class="display">Do the math <em>before</em> you quote.</h1>
-        <p class="lede">
-          {n_tools} calculators for the money side of creative work: what a post or a newsletter slot is worth,
-          what a campaign returned, what your AI bill will be, what YouTube actually pays, what your hour should
-          cost, and what really reaches your bank. Everything runs in your browser. Nothing is uploaded, nothing
-          asks you to sign up.
-        </p>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Free tools · no account</p>
+            <h1 class="display">Do the math <em>before</em> you quote.</h1>
+            <p class="lede">
+              {n_tools} calculators for the money side of creative work. Each one ends the same way: a one-page
+              quote and the pitch email, filled with your own numbers, ready to copy or print. Free, no sign-up,
+              nothing uploaded.
+            </p>
+            <div class="hero-actions">
+              <a class="btn large" href="/sponsorship-rate">Price a sponsored video →</a>
+              <a class="btn ghost large" href="#kit">What the $12 kit adds</a>
+            </div>
+          </div>
+
+          <aside class="hero-demo" aria-label="Example of the quote sheet a calculator produces">
+            <div class="hero-demo-top"><span>Example output</span><span>Quote sheet</span></div>
+            <div class="hero-demo-body">
+              <p class="hd-firm">Your name · @yourchannel</p>
+              <p class="hd-row"><span>One 60-second integration</span><b>$910</b></p>
+              <p class="hd-row"><span>+ 30 days paid usage</span><b>$273</b></p>
+              <p class="hd-row total"><span>Quote total</span><b>$1,183</b></p>
+              <p class="hd-row floor"><span>Floor — below this, say no</span><b>$410</b></p>
+            </div>
+            <p class="hero-demo-foot">→ plus the pitch email, written around the same numbers</p>
+          </aside>
+        </div>
 
         <div class="factstrip" role="list">
-          <div role="listitem"><b>{n_tools}</b> calculators, one purpose</div>
+          <div role="listitem"><b>{n_tools}</b> calculators</div>
+          <div role="listitem"><b>4</b> end in a quote + pitch email</div>
           <div role="listitem"><b>0</b> sign-ups, emails or uploads</div>
-          <div role="listitem"><b>{len(GUIDES)}</b> guides to the reasoning</div>
           <div role="listitem"><b>{TODAY}</b> prices and bands checked</div>
         </div>
       </section>
 
       <section class="wrap" aria-labelledby="tool-index">
         <div class="section-label">
-          <h2 id="tool-index">The set</h2>
+          <h2 id="tool-index">Pick the number you need</h2>
           <span>01—{n_tools:02d}</span>
         </div>
         <div class="tool-list">{rows}
         </div>
       </section>
+
+      {kit_preview()}
 
       <section class="wrap prose-wrap">
         <div class="prose">
@@ -972,24 +1188,24 @@ def home_page():
             to show the result, it is not a calculator, it is a lead form.
           </p>
           <p>
-            They are built for the way this work actually happens. A rate gets answered on a phone between
-            meetings. An AI bill gets checked on a laptop at midnight. So each page is one screen of inputs, one
-            screen of results, and nothing in between.
+            The quote and the email are the part most calculators leave out. A rate is not the deliverable — a
+            brand does not reply to a number, it replies to a document it can send to its finance team. So the
+            four rate tools end with both, written in the same order a media buyer reads them, and printable as
+            one clean page.
           </p>
 
           <h3>How the site pays for itself</h3>
           <p>
-            Advertising and, where marked, affiliate links. There is no paid tier and no email list, and your
-            inputs are not sent anywhere: the calculations run in your browser and are remembered on your own
-            device. Where a number is an industry range rather than a fact, the page says so and lets you
-            replace it with your own.
+            Advertising, the paid kit above, and, where marked, affiliate links. There is no subscription and no
+            email list. Your inputs and the documents built from them stay in your browser and are remembered on
+            your own device; nothing is uploaded and nothing is emailed on your behalf.
           </p>
 
           <h3>What is deliberately missing</h3>
           <p>
             Logins, dashboards, “AI-powered” suggestions and a chat bubble. If you want a model to explain a
-            result, copy it into whichever assistant you already pay for. These pages do one small thing and get
-            out of the way.
+            result, copy the document into whichever assistant you already pay for. These pages do one small
+            thing and get out of the way.
           </p>
         </div>
 
@@ -1012,7 +1228,7 @@ def home_page():
     return chrome(
         slug="/",
         title=f"Studio Yeodan Tools — {n_tools} free calculators for creators, marketers and freelancers",
-        desc=f"{n_tools} free calculators for the money side of creative work: sponsorship and newsletter rates, campaign ROI, AI API cost, YouTube RPM, freelance rates, payout fees. No sign-up.",
+        desc=f"{n_tools} free calculators for the money side of creative work — sponsorship and newsletter rates, campaign ROI, AI API cost, YouTube RPM, freelance rates — each ending in a copy-ready quote and pitch email. No sign-up.",
         body=body,
         scripts='    <script type="module" src="/src/pages/home.ts"></script>',
         ld=None,
@@ -1078,6 +1294,23 @@ export default defineConfig({{
 OLD_NAV_RE = re.compile(r'<nav class="nav" aria-label="Tools">.*?</nav>', re.S)
 
 
+def sync_blocks(text, slug):
+    """Fill the marker blocks the hand-written pages share with generated ones."""
+    if f"/{slug}" in DELIVERABLE:
+        mount = (
+            '\n      <!-- deliverable:start -->\n'
+            f'      <div class="wrap"><section class="deliverable" id="deliverable-{slug}" '
+            'aria-label="Quote and pitch email"></section></div>\n'
+            "      <!-- deliverable:end -->\n"
+        )
+    else:
+        mount = "\n      <!-- deliverable:start -->\n      <!-- deliverable:end -->\n"
+    kit = "\n      <!-- kit:start -->\n" + kit_preview(compact=True) + "\n      <!-- kit:end -->\n"
+    text = re.sub(r"\n      <!-- deliverable:start -->.*?<!-- deliverable:end -->\n", mount, text, flags=re.S)
+    text = re.sub(r"\n      <!-- kit:start -->.*?<!-- kit:end -->\n", kit, text, flags=re.S)
+    return text
+
+
 def sync_chrome():
     """Rewrite the nav and footer link row on the hand-written pages to match NAV."""
     nav = '<nav class="nav" aria-label="Tools">' + "".join(f'<a href="{h}">{l}</a>' for h, l in NAV) + "</nav>"
@@ -1093,7 +1326,8 @@ def sync_chrome():
             continue
         text = path.read_text(encoding="utf-8")
         new = OLD_NAV_RE.sub(nav, text, count=1)
-        new = re.sub(r'<div class="foot-links">.*?</div>', foot, new, count=1, flags=re.S)
+        new = re.sub(r'[ \t]*<div class="foot-links">.*?</div>', foot, new, count=1, flags=re.S)
+        new = sync_blocks(new, path.stem)
         if new != text:
             path.write_text(new, encoding="utf-8")
             print("synced chrome:", path.name)
@@ -1156,7 +1390,7 @@ def free_templates_page():
             The templates are the easy half. The hard half is the arithmetic behind the prices and the emails
             that get a reply — that is the paid kit: a rate workbook with live formulas (median views and
             audience country in, floor/target/stretch rates out, plus a deal tracker and payment log), the
-            26-page pitch playbook with the five-email sequence and eight objection replies, and the full
+            17-page pitch playbook with the five-email sequence and eight objection replies, and the full
             42-prompt pack.
           </p>
           {kit_cta(show_free=False)}

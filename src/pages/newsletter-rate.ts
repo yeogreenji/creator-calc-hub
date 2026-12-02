@@ -13,6 +13,7 @@ import {
   restoreForm,
   toNum,
 } from '../lib/ui';
+import { renderDeliverable, type QuoteSpec } from '../lib/quote';
 
 const form = $<HTMLFormElement>('#newsletter-rate-form');
 const output = $('#newsletter-rate-result');
@@ -33,6 +34,83 @@ function compute() {
   const costPerClick = clicks > 0 ? rate / clicks : 0;
 
   return { list, open, opens, placement, click, cpm, niche, base, rate, clicks, costPerClick };
+}
+
+
+function buildSpec(r: ReturnType<typeof compute>, placementLabel: string, nicheLabel: string): QuoteSpec {
+  const money = (n: number) => fmtMoney(n, 'USD', 0);
+  const target = Math.max(Math.round(r.rate / 5) * 5, 5);
+  const floor = Math.round((r.rate * 0.75) / 5) * 5;
+  const fourPack = Math.round((r.base * 3.6) / 5) * 5;
+  const opens = Math.round(r.opens);
+  const placementName =
+    placementLabel === 'Primary' ? 'Primary slot, above the fold'
+      : placementLabel === 'Secondary' ? 'Secondary section'
+      : 'Classified text line';
+  const placementShort =
+    placementLabel === 'Primary' ? 'primary slot'
+      : placementLabel === 'Secondary' ? 'secondary section'
+      : 'classified line';
+
+  return {
+    tool: 'newsletter',
+    title: `Newsletter sponsorship — ${placementShort}`,
+    subtitle: `${fmtNum(r.list)} subscribers · ${r.open}% open rate · about ${fmtNum(opens)} readers per issue`,
+    groups: [
+      {
+        label: '',
+        lines: [
+          {
+            name: `${placementName} — one send`,
+            detail: `${fmtNum(opens)} opens · CPM $${fmtNum(r.cpm)} · ${nicheLabel}`,
+            amount: money(target),
+          },
+        ],
+      },
+      {
+        label: 'Also available',
+        lines: [
+          {
+            name: 'Four issues, same slot',
+            detail: 'Four consecutive issues, 10% below four single sends',
+            amount: money(fourPack),
+            muted: true,
+          },
+          {
+            name: 'Secondary section — one send',
+            detail: 'Below the main story, same terms',
+            amount: money(Math.round((r.base * 0.45) / 5) * 5),
+            muted: true,
+          },
+        ],
+      },
+    ],
+    total: {
+      label: 'Quote total — one send',
+      amount: money(target),
+      note: `Floor ${money(floor)} — below that the slot costs more in reader trust than it pays.`,
+    },
+    includes: [
+      'One slot in the agreed position, above or below the main story',
+      'A 60–90 word blurb written by me, approved by you before send',
+      'One tracked link with UTM tags set up for you',
+      'Open and click numbers for that issue within 48 hours of sending',
+    ],
+    terms: [
+      'Payment: 100% upfront on a first campaign, net 15 after that',
+      'Send date is held once payment clears; one reschedule allowed',
+      'No category exclusivity unless it is priced as a separate line',
+      'Quote valid 14 days from the date above',
+    ],
+    emailSubject: `[Product] in front of ${fmtNum(opens)} readers — ${money(target)} a send`,
+    emailBody: [
+      `I write [newsletter name] for [who reads it]. ${fmtNum(r.list)} subscribers at a ${r.open}% open rate — about **${fmtNum(opens)} people read each issue**, and that is the number I price on rather than the list size.`,
+      `I would like to put [product] in the ${placementName.toLowerCase()} of one issue. The angle: [one sentence on why your readers would act on it this month].`,
+      `One send is **${money(target)}**; four consecutive issues are ${money(fourPack)}. The last sponsor link clicked through at [X]% among ${fmtNum(opens)} readers.`,
+      'Shall I hold [month] for you?',
+    ],
+    footnote: `${fmtNum(opens)} opens × CPM $${fmtNum(r.cpm)} × ${r.niche.toFixed(2)} audience factor — every figure here moves when the inputs above do.`,
+  };
 }
 
 function render(): void {
@@ -83,6 +161,12 @@ function render(): void {
 
   countUp($('#nr-big'), target, (n) => fmtMoney(n, 'USD', 0));
   bindCopyButtons(output);
+
+  const placementSelect = $<HTMLSelectElement>('#placement');
+  const placementLabel = placementSelect.options[placementSelect.selectedIndex]?.textContent?.split(' — ')[0] ?? 'Primary slot';
+  const nicheSelect = $<HTMLSelectElement>('#niche');
+  const nicheLabel = nicheSelect.options[nicheSelect.selectedIndex]?.textContent ?? '';
+  renderDeliverable(document.getElementById('deliverable-newsletter-rate'), buildSpec(r, placementLabel, nicheLabel));
 }
 
 function init(): void {

@@ -194,11 +194,22 @@ export function flashNote(near: HTMLElement, message: string): void {
 export function initChrome(): void {
   // Mark the current tool in the nav.
   const path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  let current: HTMLAnchorElement | null = null;
   $$<HTMLAnchorElement>('.nav a').forEach((a) => {
     const href = a.getAttribute('href') ?? '';
     const clean = href.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-    if (clean !== '/' && path.endsWith(clean.replace(/^\//, ''))) a.setAttribute('aria-current', 'page');
+    if (clean !== '/' && path.endsWith(clean.replace(/^\//, ''))) {
+      a.setAttribute('aria-current', 'page');
+      current = a;
+    }
   });
+
+  // On a phone the nav is one scroll row: open it with the current tool in view.
+  const nav = $('.nav');
+  if (current && nav && nav.scrollWidth > nav.clientWidth + 4) {
+    const link = current as HTMLAnchorElement;
+    nav.scrollLeft = Math.max(link.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2, 0);
+  }
 
   // Year in the footer.
   $$<HTMLElement>('[data-year]').forEach((el) => {
