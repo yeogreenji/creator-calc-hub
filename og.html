@@ -1,43 +1,51 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="google-site-verification" content="XMh4a9mSH_ScJj0icTegVUNID3DnPBm8YnWfv6VaetM" />
-    <meta name="google-adsense-account" content="ca-pub-3460345178700798" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
-
-    <style>
-      @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-400.woff2') format('woff2'); }
-      @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2'); font-style: italic; }
-      @font-face { font-family: 'Inter'; src: url('/fonts/inter-var.woff2') format('woff2'); font-weight: 300 700; }
-      * { box-sizing: border-box; margin: 0; }
-      body {
-        width: 1200px; height: 630px; background: #f5f2ea; color: #16150f;
-        font-family: 'Inter', sans-serif; position: relative; overflow: hidden;
-        padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between;
-      }
-      .rule { position: absolute; left: 0; right: 0; height: 1px; background: #d7d0bf; }
-      .brand { display: flex; align-items: baseline; gap: 14px; font-family: 'Instrument Serif', serif; font-size: 30px; }
-      .mark { width: 13px; height: 13px; background: #b23a1f; transform: rotate(45deg); display: inline-block; }
-      .brand small { font-family: 'Inter'; font-size: 12px; letter-spacing: 0.22em; color: #726c5e; text-transform: uppercase; }
-      h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 76px; line-height: 0.98; letter-spacing: -0.02em; max-width: 15ch; }
-      h1 em { font-style: italic; color: #b23a1f; }
-      .tools { display: flex; gap: 26px; font-size: 15px; color: #3a3730; border-top: 1px solid #d7d0bf; padding-top: 18px; }
-      .tools span { position: relative; padding-left: 26px; }
-      .tools span::before { content: attr(data-n); position: absolute; left: 0; font-family: ui-monospace, monospace; font-size: 11px; color: #b23a1f; top: 2px; }
-      .kicker { white-space: nowrap; position: absolute; right: 72px; top: 70px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #726c5e; text-align: right; line-height: 1.7; }
-    </style>
-  </head>
-  <body>
-    <div class="brand"><span class="mark"></span>Studio Yeodan <small>Tools</small></div>
-    <div class="kicker">Free · no sign-up<br />runs in your browser</div>
-    <h1>Do the math <em>before</em> you quote.</h1>
-    <div class="tools">
-      <span data-n="01">Engagement &amp; sponsorship</span>
-      <span data-n="02">AI API cost</span>
-      <span data-n="03">YouTube RPM</span>
-      <span data-n="04">Freelance rate</span>
-      <span data-n="05">UTM builder</span>
-    </div>
-  </body>
-</html>
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'PJS';src:url('public/fonts/plus-jakarta-sans-var.woff2') format('woff2');font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;background:#fff;font-family:'PJS',Arial,sans-serif;color:#0f172a;overflow:hidden;position:relative}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(900px 420px at 88% -8%, #eef4ff 0%, rgba(238,244,255,0) 62%),
+ linear-gradient(180deg,#ffffff 0%,#ffffff 70%,#f8fafc 100%)}
+.top{position:absolute;left:72px;top:58px;display:flex;align-items:center;gap:14px}
+.mark{width:44px;height:44px;border-radius:13px;background:#0f172a;display:flex;align-items:center;justify-content:center}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.eyebrow{position:absolute;left:72px;top:150px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d4ed8;display:flex;align-items:center;gap:9px}
+.eyebrow i{width:8px;height:8px;border-radius:2px;background:#1d4ed8;display:block}
+h1{position:absolute;left:72px;top:184px;width:640px;font-size:60px;line-height:1.04;letter-spacing:-.045em;font-weight:800}
+h1 span{color:#1d4ed8}
+.sub{position:absolute;left:72px;top:376px;width:560px;font-size:21px;line-height:1.5;color:#64748b;font-weight:500}
+.chips{position:absolute;left:72px;top:492px;display:flex;gap:10px}
+.chip{font-size:14px;font-weight:700;color:#334155;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:8px 14px}
+.card{position:absolute;right:64px;top:104px;width:388px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 30px 60px -34px rgba(15,23,42,.4);padding:26px}
+.card .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+.amount{font-size:58px;font-weight:800;letter-spacing:-.05em;margin-top:8px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#64748b;margin-top:4px;word-spacing:.18em}
+.track{position:relative;height:10px;border-radius:999px;background:#e6ebf2;margin-top:26px}
+.fill{position:absolute;left:4%;width:92%;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#93a4bd,#1e3a8a 55%,#0f172a)}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #94a3b8;top:50%;transform:translate(-50%,-50%)}
+.dot.t{width:18px;height:18px;background:#0f172a;border:3px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.18)}
+.legend{display:flex;justify-content:space-between;margin-top:12px}
+.legend div{display:flex;flex-direction:column;gap:1px}
+.legend div:nth-child(2){align-items:center}.legend div:last-child{align-items:flex-end}
+.legend span{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.legend b{font-size:14px;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;margin-top:24px}
+.b1{background:#0f172a;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:9px;flex:1;text-align:center}
+.b2{background:#fff;border:1px solid #cbd5e1;color:#0f172a;font-size:13px;font-weight:700;padding:11px 16px;border-radius:9px;flex:1;text-align:center}
+.foot{position:absolute;left:72px;bottom:44px;font-size:14px;color:#94a3b8;font-weight:500}
+</style></head><body>
+<div class="bg"></div>
+<div class="top"><div class="mark"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M3.4 4.2 8 8.4l4.6-4.2M8 8.4V13" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand">Studio Yeodan</div></div>
+<div class="eyebrow"><i></i>2027 rate benchmarks</div>
+<h1>Price a sponsorship in <span>30 seconds.</span></h1>
+<p class="sub">Median views in, a defensible rate out — with the media kit and quote ready to send.</p>
+<div class="chips"><div class="chip">10 free calculators</div><div class="chip">No account</div><div class="chip">5 sources</div></div>
+<div class="card">
+  <div class="k">Rate for one 60-second integration</div>
+  <div class="amount">$1,320</div>
+  <div class="note">Open here · floor $1,050 · stretch $1,650</div>
+  <div class="track"><div class="fill"></div><div class="dot" style="left:4%"></div><div class="dot t" style="left:45%"></div><div class="dot" style="left:96%"></div></div>
+  <div class="legend"><div><span>Floor</span><b>$1,050</b></div><div><span>Target</span><b>$1,320</b></div><div><span>Stretch</span><b>$1,650</b></div></div>
+  <div class="btns"><div class="b1">Build Media Kit</div><div class="b2">Quote + Email</div></div>
+</div>
+<div class="foot">creator-calc-hub.vercel.app</div>
+</body></html>

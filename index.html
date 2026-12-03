@@ -9,11 +9,9 @@
     <title>Creator rate desk — price a sponsorship, build the media kit, get paid</title>
     <meta name="description" content="Work out what a sponsored placement is worth from your own median views, then generate a one-page media kit, the quote and the pitch email. Free, no sign-up. The $12 kit adds the contract, invoices, W-8BEN guide and a 10-tab workbook." />
     <link rel="canonical" href="https://creator-calc-hub.vercel.app/" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
 
     <meta property="og:type" content="website" />
@@ -41,9 +39,19 @@
 
     <header class="topbar">
       <div class="wrap topbar-in">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Rate desk</small></a>
-        <nav class="nav" aria-label="Tools"><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/newsletter-rate">Newsletter</a><a href="/freelance-rate">Freelance</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
-        <a class="btn cta-top" href="#kit">Kit — $12</a>
+        <a class="brand" href="/" aria-label="Studio Yeodan — home">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.4 4.2 8 8.4l4.6-4.2M8 8.4V13" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Studio Yeodan
+        </a>
+        <nav class="nav" aria-label="Tools">
+          <a href="/sponsorship-rate">Sponsor Rate</a>
+          <a href="/youtube-rpm">YouTube RPM</a>
+          <a href="/newsletter-rate">Newsletter</a>
+          <a href="/freelance-rate">Freelance</a>
+          <a href="/guides">Guides</a>
+          <a href="/about">About</a>
+        </nav>
+        <a class="btn cta-top" href="/#kit">Get $12 Kit</a>
       </div>
     </header>
 
@@ -52,17 +60,15 @@
       <!-- ============================ HERO + DESK ============================ -->
       <section class="wrap hero">
         <div class="hero-head">
-          <div>
-            <p class="eyebrow">Rate desk · 2027 benchmarks</p>
-            <h1 class="display">Price the deal.<br /><em>Send the media kit.</em></h1>
-          </div>
-          <p class="lede">Median views in; floor, target and stretch out. One page to attach.</p>
+          <p class="eyebrow">2027 rate benchmarks · checked 3 Dec</p>
+          <h1 class="display">Price a sponsorship in 30 seconds.</h1>
+          <p class="lede">Median views in, a defensible rate out — with the media kit and quote ready to send.</p>
         </div>
 
         <div class="desk" id="desk">
           <div class="desk-head">
             <div class="desk-title">
-              <strong>Sponsored placement</strong>
+              <span class="live-dot" aria-hidden="true"></span>
               <span id="desk-sub">60-second integration · tech &amp; gadgets · 61% US/UK/CA</span>
             </div>
             <div class="desk-tabs" role="tablist" aria-label="Placement type">
@@ -128,29 +134,29 @@
                 <span class="verdict mid" id="band-verdict">Your $16 is below the band</span>
               </div>
               <div class="actions">
-                <button class="btn ghost small" type="button" id="reset">Reset to the example</button>
+                <button class="btn ghost small" type="button" id="reset">Reset example</button>
                 <span class="small" id="rate-run">Reach ÷ 1,000 × CPM × niche × country × rights</span>
               </div>
             </form>
 
             <section class="desk-out" id="out" aria-label="Your rate">
               <div>
-                <p class="result-title"><span id="out-label">Rate for one integration</span><span>USD</span></p>
+                <p class="result-title"><span id="out-label">Rate for one 60-second integration</span><span>USD</span></p>
                 <div class="big-num"><span id="out-num">$1,320</span></div>
                 <p class="big-label" id="out-note">Open here · floor $1,050 · stretch $1,650</p>
               </div>
 
               <div class="range" aria-hidden="true">
                 <div class="range-track">
-                  <div class="range-fill" id="rg-fill" style="width:50%"></div>
+                  <div class="range-fill" id="rg-fill" style="left:4%; width:92%"></div>
                   <div class="range-mark floor" id="rg-mfloor" style="left:4%"></div>
-                  <div class="range-mark" id="rg-target" style="left:50%"></div>
+                  <div class="range-mark" id="rg-target" style="left:45%"></div>
                   <div class="range-mark stretch" id="rg-mstretch" style="left:96%"></div>
                 </div>
-                <div class="range-ticks">
-                  <span class="tick" id="rg-floor" style="left:4%">$1,050<small>floor</small></span>
-                  <span class="tick open" id="rg-open" style="left:50%">$1,320</span>
-                  <span class="tick" id="rg-stretch" style="left:96%">$1,650<small>stretch</small></span>
+                <div class="range-legend">
+                  <div><span>Floor</span><b id="rg-floor">$1,050</b></div>
+                  <div><span>Target</span><b id="rg-open">$1,320</b></div>
+                  <div><span>Stretch</span><b id="rg-stretch">$1,650</b></div>
                 </div>
               </div>
 
@@ -165,8 +171,8 @@
               </details>
 
               <div class="actions" style="margin-top:0">
-                <button class="btn accent" type="button" id="open-kitcard">Build the media kit</button>
-                <a class="btn ghost" href="/sponsorship-rate">Quote + pitch email →</a>
+                <button class="btn" type="button" id="open-kitcard">Build Media Kit</button>
+                <a class="btn ghost" href="/sponsorship-rate">Quote + Email</a>
               </div>
             </section>
           </div>
@@ -185,7 +191,7 @@
         <div class="wrap block">
           <div class="block-head">
             <div>
-              <p class="kicker">01 — Benchmarks</p>
+              <p class="kicker">Benchmarks</p>
               <h2>What brands pay per 1,000 views</h2>
             </div>
             <p>Planning ranges from published rate cards — not a measurement of your account.
@@ -209,8 +215,8 @@
                 <div class="nbar"><span class="k">Gaming</span><span class="track"><span class="fill" style="width:23%"></span></span><span class="v">$11</span></div>
               </div>
               <div class="chart-legend">
-                <span><i style="background:#e8451e"></i>Your niche</span>
-                <span><i style="background:#e9e3d6"></i>Other niches</span>
+                <span><i style="background:#1d4ed8"></i>Your niche</span>
+                <span><i style="background:#c3cddd"></i>Other niches</span>
               </div>
             </div>
 
@@ -265,7 +271,7 @@
       <section class="wrap block" id="next">
         <div class="block-head">
           <div>
-            <p class="kicker">02 — After the number</p>
+            <p class="kicker">After the number</p>
             <h2>Three things happen before the money</h2>
           </div>
           <a class="small" href="/guides">All guides →</a>
@@ -306,162 +312,123 @@
 
       <!-- ============================ THE KIT ============================ -->
       <section class="wrap kit-sec" id="kit">
-        <div class="kit-head">
-          <p class="eyebrow">The paid part, opened up</p>
-          <h2 class="kit-title">Everything after the number.</h2>
-          <p class="kit-lede">A ten-tab workbook, a contract you can send, the invoice, the tax form and the chase.
-            Eighteen files, 76 pages.</p>
-        </div>
-
-        <div class="kit-grid">
-          <article class="kit-card">
-            <div class="kit-card-head"><span class="kit-file">01 · Rate-Workbook-2027.xlsx</span><span class="kit-tab">tab Pipeline</span></div>
-            <table class="sheet">
-              <thead><tr><th>Brand</th><th>Status</th><th>Gross</th><th>Net</th><th class="rate-h">Days</th></tr></thead>
-              <tbody>
-                <tr><td>Northwind</td><td>Paid</td><td>1,320</td><td>1,261</td><td class="rate">19</td></tr>
-                <tr><td>Lumen</td><td>Invoiced</td><td>1,580</td><td>1,504</td><td>—</td></tr>
-                <tr><td>Cadence</td><td>Signed</td><td>3,830</td><td>3,610</td><td>—</td></tr>
-                <tr><td>Orbit</td><td>Pitched</td><td>1,010</td><td>—</td><td>—</td></tr>
-              </tbody>
-            </table>
-            <p class="kit-cap">Rate calculator, packages, pipeline, payout net, tax reserve, expenses,
-              invoice log, benchmarks, dashboard. Formulas live; floor breaches turn red.</p>
-          </article>
-
-          <article class="kit-card">
-            <div class="kit-card-head"><span class="kit-file">04 · Contract-Red-Flags.pdf</span><span class="kit-tab">flag 01</span></div>
-            <dl class="clause">
-              <div class="clause-row">
-                <dt>Usage rights</dt>
-                <dd><span>They write</span>“Perpetual, worldwide, all media”</dd>
-                <dd><span>You send back</span>“90 days, named channels, renewal at 50%”</dd>
-              </div>
-              <div class="clause-row">
-                <dt>Exclusivity</dt>
-                <dd><span>They write</span>“No competing brands during the term”</dd>
-                <dd><span>You send back</span>“30 days, two named competitors, +35%”</dd>
-              </div>
-              <div class="clause-row">
-                <dt>Kill fee</dt>
-                <dd><span>They write</span>nothing, or “Client may cancel”</dd>
-                <dd><span>You send back</span>“50% after script, 100% after filming”</dd>
-              </div>
-            </dl>
-            <p class="kit-cap">Fifteen clauses, what each costs in dollars, and the counter-sentence
-              you paste into a tracked change.</p>
-          </article>
-
-          <article class="kit-card">
-            <div class="kit-card-head"><span class="kit-file">02 · Media-Kit-One-Pager</span><span class="kit-tab">A4 · editable</span></div>
-            <div class="ladder">
-              <div class="ladder-col"><p class="ladder-name">Starter</p><p class="ladder-price">$1,010</p><p class="ladder-what">Integration, organic, one revision</p></div>
-              <div class="ladder-col mid"><p class="ladder-name">Standard</p><p class="ladder-price">$1,580</p><p class="ladder-what">Dedicated, story set, 30-day usage</p></div>
-              <div class="ladder-col"><p class="ladder-name">Flagship</p><p class="ladder-price">$3,830</p><p class="ladder-what">Cutdowns, 90-day usage, whitelisting</p></div>
+        <div class="kit-panel">
+          <div class="kit-product">
+            <div class="kit-gallery">
+              <button class="kit-shot main" type="button" data-kit-shot="/kit/kit-media-kit.webp" aria-label="Preview the media kit page">
+                <img src="/kit/kit-media-kit.webp" alt="The one-page media kit from the kit, filled in for an example channel" loading="lazy" width="827" height="1170" />
+                <span class="shot-label">02 · Media kit, page 1</span>
+              </button>
+              <button class="kit-shot" type="button" data-kit-shot="/kit/kit-workbook.webp" aria-label="Preview the rate workbook">
+                <img src="/kit/kit-workbook.webp" alt="Rate calculator sheet in the 10-tab sponsorship workbook" loading="lazy" width="827" height="1170" />
+                <span class="shot-label">01 · Workbook, rate tab</span>
+              </button>
+              <button class="kit-shot" type="button" data-kit-shot="/kit/kit-contract.webp" aria-label="Preview the contract red flags guide">
+                <img src="/kit/kit-contract.webp" alt="Contract red flags page with the clause, what it costs and the counter-sentence" loading="lazy" width="827" height="1170" />
+                <span class="shot-label">04 · Contract red flags</span>
+              </button>
+              <button class="kit-shot" type="button" data-kit-shot="/kit/kit-invoice.webp" aria-label="Preview the invoice template">
+                <img src="/kit/kit-invoice.webp" alt="Invoice template with production fee, usage licence and net 15 terms" loading="lazy" width="827" height="1170" />
+                <span class="shot-label">05 · Invoice template</span>
+              </button>
             </div>
-            <p class="kit-cap">Edit in the browser, print to PDF. The file you attach instead of a
-              Canva link nobody opens.</p>
-          </article>
 
-          <article class="kit-card">
-            <div class="kit-card-head"><span class="kit-file">05 · Invoice · 06 · W-8BEN</span><span class="kit-tab">paid, properly</span></div>
-            <table class="sheet">
-              <thead><tr><th>Invoice INV-2027-014</th><th>Qty</th><th class="rate-h">Amount</th></tr></thead>
-              <tbody>
-                <tr><td>Production fee</td><td>1</td><td class="rate">$1,010</td></tr>
-                <tr><td>Licence — 30-day usage</td><td>1</td><td class="rate">$310</td></tr>
-                <tr><td>VAT — 0%, non-resident business</td><td>—</td><td>$0</td></tr>
-                <tr><td class="in">Total due, net 15</td><td></td><td class="rate">$1,320</td></tr>
-              </tbody>
-            </table>
-            <p class="kit-cap">The invoice finance can process, the W-8BEN that stops the 30% default
-              withholding, and the three emails that start the day it is late.</p>
-          </article>
-        </div>
-
-        <div class="kit-buy">
-          <div class="kit-buy-main">
-            <p class="kit-price">$12 <span>one-off · instant download</span></p>
-            <p class="kit-what">18 files · 76 pages of PDF · 10-tab workbook · contract in Word · four editable
-              templates · 30-day refund if it does not get a pitch out of you.</p>
-          </div>
-          <div class="kit-buy-act">
-            <a class="btn large accent" href="https://gumroad.com/l/sponsorship-kit-2027" target="_blank" rel="sponsored noopener">Get the kit — $12 →</a>
-            <a class="btn ghost large" href="/free-templates">Free templates</a>
+            <div class="kit-info">
+              <span class="pill">Instant download · 18 files</span>
+              <h2>The creator deal kit</h2>
+              <p class="kit-lede">Everything after the number: the contract you can send, the invoice finance accepts,
+                the tax form and the chase — plus the 10-tab workbook the calculators came from.</p>
+              <ul class="kit-list">
+                <li><b>10-tab workbook</b> — rate calculator, package ladder, pipeline, payout net, tax reserve, expenses, invoice log, benchmarks.</li>
+                <li><b>Media kit &amp; rate cards</b> — one-page A4 and three editable rate-card designs.</li>
+                <li><b>Contract &amp; invoice</b> — 15-clause red-flag guide, a sponsorship agreement in Word, an invoice that clears finance.</li>
+                <li><b>Pitch &amp; follow-up</b> — 22-page playbook, 17 pages of ready-to-send emails, late-payment chase.</li>
+              </ul>
+              <div class="kit-buy-row">
+                <p class="kit-price">$12<span>one-off · 76 pages of PDF</span></p>
+                <div class="kit-buy-act">
+                  <a class="btn large accent" href="https://gumroad.com/l/sponsorship-kit-2027" target="_blank" rel="sponsored noopener">Get the kit — $12</a>
+                  <a class="btn ghost large" href="/free-templates">Free templates</a>
+                </div>
+              </div>
+              <p class="kit-fine">30-day refund if it does not get a pitch out of you. No account, no subscription.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ============================ TOOLS ============================ -->
-      <section class="wrap block" id="tools">
-        <div class="block-head">
-          <div>
-            <p class="kicker">03 — The desk</p>
-            <h2>Ten calculators, none of them ask for an email</h2>
+      <section class="band" id="tools">
+        <div class="wrap block">
+          <div class="block-head">
+            <div>
+              <p class="kicker">The desk</p>
+              <h2>Ten calculators, none of them ask for an email</h2>
+            </div>
+            <a class="small" href="/guides">Guides →</a>
           </div>
-          <a class="small" href="/guides">Guides →</a>
-        </div>
-        <div class="tool-list">
-          <a class="tool-row" href="/engagement-rate">
-            <span class="num">Audience</span>
-            <h3>Engagement rate &amp; price</h3>
-            <p>Followers, likes and comments into a rate band.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/sponsorship-rate">
-            <span class="num">Rate</span>
-            <h3>Sponsored video rate</h3>
-            <p>Floor, target and stretch, with the quote attached.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/newsletter-rate">
-            <span class="num">Rate</span>
-            <h3>Newsletter slot rate</h3>
-            <p>Priced on opens, not subscribers.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/youtube-rpm">
-            <span class="num">Revenue</span>
-            <h3>YouTube &amp; Shorts RPM</h3>
-            <p>Ad revenue split between long-form and Shorts.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/freelance-rate">
-            <span class="num">Rate</span>
-            <h3>Freelance rate &amp; take-home</h3>
-            <p>The income you want to keep, priced back into a day rate.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/campaign-roi">
-            <span class="num">Buyer</span>
-            <h3>Campaign ROI &amp; ROAS</h3>
-            <p>ROI, ROAS and the break-even cost per acquisition.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/ai-api-cost">
-            <span class="num">Cost</span>
-            <h3>AI token &amp; API cost</h3>
-            <p>Sixteen models on your own token mix.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/break-even">
-            <span class="num">Product</span>
-            <h3>Digital product break-even</h3>
-            <p>Copies before a product pays for itself.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/payout-fees">
-            <span class="num">Fees</span>
-            <h3>Fees &amp; net payout</h3>
-            <p>What reaches your bank from a $12 sale.</p>
-            <span class="go">→</span>
-          </a>
-          <a class="tool-row" href="/utm-builder">
-            <span class="num">Build</span>
-            <h3>UTM campaign link builder</h3>
-            <p>One clean URL, before the link that splits your report.</p>
-            <span class="go">→</span>
-          </a>
+          <div class="tool-list">
+            <a class="tool-row" href="/engagement-rate">
+              <span class="num">Audience</span>
+              <h3>Engagement rate &amp; price</h3>
+              <p>Followers, likes and comments into a rate band.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/sponsorship-rate">
+              <span class="num">Rate</span>
+              <h3>Sponsored video rate</h3>
+              <p>Floor, target and stretch, with the quote attached.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/newsletter-rate">
+              <span class="num">Rate</span>
+              <h3>Newsletter slot rate</h3>
+              <p>Priced on opens, not subscribers.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/youtube-rpm">
+              <span class="num">Revenue</span>
+              <h3>YouTube &amp; Shorts RPM</h3>
+              <p>Ad revenue split between long-form and Shorts.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/freelance-rate">
+              <span class="num">Rate</span>
+              <h3>Freelance rate &amp; take-home</h3>
+              <p>The income you want to keep, priced back into a day rate.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/campaign-roi">
+              <span class="num">Buyer</span>
+              <h3>Campaign ROI &amp; ROAS</h3>
+              <p>ROI, ROAS and the break-even cost per acquisition.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/ai-api-cost">
+              <span class="num">Cost</span>
+              <h3>AI token &amp; API cost</h3>
+              <p>Sixteen models on your own token mix.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/break-even">
+              <span class="num">Product</span>
+              <h3>Digital product break-even</h3>
+              <p>Copies before a product pays for itself.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/payout-fees">
+              <span class="num">Fees</span>
+              <h3>Fees &amp; net payout</h3>
+              <p>What reaches your bank from a $12 sale.</p>
+              <span class="go">→</span>
+            </a>
+            <a class="tool-row" href="/utm-builder">
+              <span class="num">Build</span>
+              <h3>UTM campaign link builder</h3>
+              <p>One clean URL, before the link that splits your report.</p>
+              <span class="go">→</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -469,7 +436,7 @@
       <section class="wrap block" id="faq">
         <div class="block-head">
           <div>
-            <p class="kicker">04 — Answers</p>
+            <p class="kicker">Answers</p>
             <h2>Questions worth answering</h2>
           </div>
         </div>
@@ -502,6 +469,15 @@
         </div>
       </section>
     </main>
+
+    <!-- mobile result bar -->
+    <div class="m-bar" aria-hidden="true">
+      <div>
+        <span class="m-k">Target rate · USD</span>
+        <span class="m-num" id="m-out-num">$1,320</span>
+      </div>
+      <button class="btn" type="button" id="m-kit-btn">Build kit</button>
+    </div>
 
     <!-- ======================= media kit modal ======================= -->
     <div class="modal" id="kitcard-modal" role="dialog" aria-modal="true" aria-labelledby="kitcard-title" data-open="false">
@@ -563,12 +539,23 @@
             <div class="field"><label for="mk-in-email">Email</label><input id="mk-in-email" type="email" placeholder="you@yourdomain.com" /></div>
             <div class="field"><label for="mk-in-eng">Engagement <span class="hint">%</span></label><input id="mk-in-eng" type="number" step="0.1" min="0" max="30" value="4.1" /></div>
             <div class="actions" style="margin-top:8px">
-              <button class="btn accent block" type="button" id="mk-png">Download PNG</button>
+              <button class="btn block" type="button" id="mk-png">Download PNG</button>
               <button class="btn ghost block" type="button" id="mk-pdf">Print / save as PDF</button>
             </div>
             <p class="small" style="margin-top:10px">PNG is 1240 × 1754 — A4 at 150 dpi. Print gives a clean A4 PDF.</p>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- ======================= kit preview lightbox ======================= -->
+    <div class="modal" id="shot-modal" role="dialog" aria-modal="true" aria-label="Kit page preview" data-open="false">
+      <div class="modal-box shot-box">
+        <div class="modal-head">
+          <div><h3>Inside the kit</h3><p>A real page from the files you download.</p></div>
+          <button class="btn ghost small modal-close" type="button" id="shot-close">Close</button>
+        </div>
+        <div class="shot-body"><img id="shot-img" src="/kit/kit-media-kit.webp" alt="Kit page preview" /></div>
       </div>
     </div>
 
@@ -580,12 +567,12 @@
             <div>Small tools for people who make things.</div>
           </div>
           <div class="foot-links">
-            <a href="/sponsorship-rate">Sponsor rate</a>
-            <a href="/newsletter-rate">Newsletter rate</a>
+            <a href="/sponsorship-rate">Sponsor Rate</a>
+            <a href="/newsletter-rate">Newsletter</a>
             <a href="/campaign-roi">Campaign ROI</a>
             <a href="/payout-fees">Fees</a>
             <a href="/youtube-rpm">YouTube RPM</a>
-            <a href="/freelance-rate">Freelance rate</a>
+            <a href="/freelance-rate">Freelance</a>
             <a href="/guides">Guides</a>
             <a href="/about">About</a>
             <a href="/privacy">Privacy</a>

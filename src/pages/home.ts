@@ -105,19 +105,24 @@ function render(): void {
     .map(([k, v, cls]) => `<div class="kv-row"><span class="k">${k}</span><span class="v ${cls}">${v}</span></div>`)
     .join('');
 
-  // gauge: 0 → stretch × 1.12
   // The band, not a 0-based axis: floor at the left edge, stretch at the right,
-  // so the three numbers stay readable at every width.
-  rgFill.style.width = '50%';
-  rgFloor.innerHTML = `${fmtMoney(r.floor, 'USD', 0)}<small>floor</small>`;
-  rgOpen.innerHTML = fmtMoney(r.target, 'USD', 0);
-  rgStretch.innerHTML = `${fmtMoney(r.stretch, 'USD', 0)}<small>stretch</small>`;
-  rgTarget.style.left = '50%';
+  // and the target sits where it truly falls between them, so the bar reads as
+  // a range rather than three unrelated numbers.
+  const span = Math.max(r.stretch - r.floor, 1);
+  const targetPos = 4 + ((r.target - r.floor) / span) * 92;
+  rgFill.style.left = '4%';
+  rgFill.style.width = '92%';
+  rgFloor.textContent = fmtMoney(r.floor, 'USD', 0);
+  rgOpen.textContent = fmtMoney(r.target, 'USD', 0);
+  rgStretch.textContent = fmtMoney(r.stretch, 'USD', 0);
+  rgTarget.style.left = `${targetPos}%`;
   rgFloor.style.left = '4%';
-  rgOpen.style.left = '50%';
+  rgOpen.style.left = `${targetPos}%`;
   rgStretch.style.left = '96%';
   ($('#rg-mfloor') as HTMLElement).style.left = '4%';
   ($('#rg-mstretch') as HTMLElement).style.left = '96%';
+  const mNum = $('#m-out-num');
+  if (mNum) mNum.textContent = fmtMoney(r.target, 'USD', 0);
 
   const nicheText = ($('#niche') as HTMLSelectElement).selectedOptions[0]?.textContent ?? '';
   deskSub.textContent = `${label} · ${nicheText.toLowerCase()} · ${state.us}% US/UK/CA`;
@@ -237,17 +242,17 @@ async function downloadPng(): Promise<void> {
     /* fall back to the system face */
   }
   const sans = (size: number, weight = 400) => `${weight} ${size}px Inter, Helvetica, Arial, sans-serif`;
-  const ink = '#141413';
-  const ink2 = '#3b3833';
-  const accent = '#e8451e';
-  const muted = '#6d675c';
-  const line = '#e2dccd';
+  const ink = '#0f172a';
+  const ink2 = '#334155';
+  const accent = '#1d4ed8';
+  const muted = '#64748b';
+  const line = '#e2e8f0';
 
-  ctx.fillStyle = '#fffdf8';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
-  // warm paper band, one vermilion rule — a document, not a dark card
-  ctx.fillStyle = '#f1ece0';
+  // a cool grey band, one navy rule — the same surface as the site
+  ctx.fillStyle = '#f8fafc';
   ctx.fillRect(0, 0, W, 500);
   ctx.fillStyle = accent;
   ctx.fillRect(0, 0, W, 8);
@@ -276,7 +281,7 @@ async function downloadPng(): Promise<void> {
     ctx.fillStyle = ink;
     ctx.font = sans(58, 600);
     ctx.fillText(value, x, 610);
-    ctx.fillStyle = '#918a7d';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = sans(19, 600);
     ctx.fillText(label, x, 650);
     if (i < 2) {
@@ -289,10 +294,10 @@ async function downloadPng(): Promise<void> {
 
   // rate card
   let y = 790;
-  ctx.fillStyle = '#918a7d';
+  ctx.fillStyle = '#94a3b8';
   ctx.font = sans(19, 600);
   ctx.fillText('RATE CARD · 2027', 84, y);
-  ctx.fillStyle = '#918a7d';
+  ctx.fillStyle = '#94a3b8';
   ctx.fillText(d.niche.toUpperCase().slice(0, 28), 700, y);
 
   y += 54;
@@ -320,7 +325,7 @@ async function downloadPng(): Promise<void> {
 
   // what every placement includes
   y += 26;
-  ctx.fillStyle = '#918a7d';
+  ctx.fillStyle = '#94a3b8';
   ctx.font = sans(19, 600);
   ctx.fillText('EVERY PLACEMENT INCLUDES', 84, y);
   y += 46;
@@ -330,7 +335,7 @@ async function downloadPng(): Promise<void> {
     'Report at day 7 and day 30, paid disclosure',
   ];
   includes.forEach((item) => {
-    ctx.fillStyle = '#3b3833';
+    ctx.fillStyle = '#334155';
     ctx.font = sans(23, 400);
     ctx.fillText(item, 84, y);
     ctx.textAlign = 'right';
@@ -346,7 +351,7 @@ async function downloadPng(): Promise<void> {
 
   // audience + terms
   y += 34;
-  ctx.fillStyle = '#918a7d';
+  ctx.fillStyle = '#94a3b8';
   ctx.font = sans(19, 600);
   ctx.fillText('AUDIENCE', 84, y);
   ctx.fillText('TERMS', 700, y);
@@ -358,7 +363,7 @@ async function downloadPng(): Promise<void> {
     ['Other', `${100 - state.us}%`],
   ];
   geo.forEach(([k, v], i) => {
-    ctx.fillStyle = '#3b3833';
+    ctx.fillStyle = '#334155';
     ctx.font = sans(23, 400);
     ctx.fillText(k, 84, y + i * 36);
     ctx.textAlign = 'right';
@@ -504,6 +509,7 @@ function initKitCard(): void {
   };
 
   $('#open-kitcard')?.addEventListener('click', open);
+  $('#m-kit-btn')?.addEventListener('click', open);
   $('#kitcard-close')?.addEventListener('click', close);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) close();
@@ -538,9 +544,32 @@ function initKitCard(): void {
   $('#mk-pdf')?.addEventListener('click', printCard);
 }
 
+function initShots(): void {
+  const modal = $('#shot-modal') as HTMLElement | null;
+  const img = $('#shot-img') as HTMLImageElement | null;
+  if (!modal || !img) return;
+  const close = () => {
+    modal.dataset.open = 'false';
+  };
+  $$<HTMLButtonElement>('[data-kit-shot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      img.src = btn.dataset.kitShot ?? '/kit/kit-media-kit.webp';
+      modal.dataset.open = 'true';
+    });
+  });
+  $('#shot-close')?.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.dataset.open === 'true') close();
+  });
+}
+
 initChrome();
 initDesk();
 initKitCard();
+initShots();
 
 // The breakdown is part of the fold on a desktop and a tap away on a phone.
 const breakdown = $('#breakdown') as HTMLDetailsElement | null;
