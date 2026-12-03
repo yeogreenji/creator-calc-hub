@@ -9,9 +9,11 @@
     <title>Creator rate desk — price a sponsorship, build the media kit, get paid</title>
     <meta name="description" content="Work out what a sponsored placement is worth from your own median views, then generate a one-page media kit, the quote and the pitch email. Free, no sign-up. The $12 kit adds the contract, invoices, W-8BEN guide and a 10-tab workbook." />
     <link rel="canonical" href="https://creator-calc-hub.vercel.app/" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
 
     <meta property="og:type" content="website" />
@@ -37,7 +39,7 @@
   <body class="home">
     <a class="skip" href="#main">Skip to content</a>
 
-            <header class="topbar">
+    <header class="topbar">
       <div class="wrap topbar-in">
         <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Studio Yeodan <small>Rate desk</small></a>
         <nav class="nav" aria-label="Tools"><a href="/sponsorship-rate">Sponsor rate</a><a href="/youtube-rpm">YouTube RPM</a><a href="/newsletter-rate">Newsletter</a><a href="/freelance-rate">Freelance</a><a href="/guides">Guides</a><a href="/about">About</a></nav>
@@ -51,13 +53,10 @@
       <section class="wrap hero">
         <div class="hero-head">
           <div>
-            <p class="eyebrow">2027 benchmarks · sources checked 3 December 2026</p>
-            <h1 class="display">Price the deal. <em>Send the media kit.</em></h1>
+            <p class="eyebrow">Rate desk · 2027 benchmarks</p>
+            <h1 class="display">Price the deal.<br /><em>Send the media kit.</em></h1>
           </div>
-          <p class="lede">
-            Your median views in; a floor, target and stretch rate out; and a designed one-page
-            media kit you can attach to the first email. No account, nothing uploaded.
-          </p>
+          <p class="lede">Median views in; floor, target and stretch out. One page to attach.</p>
         </div>
 
         <div class="desk" id="desk">
@@ -121,16 +120,16 @@
                   <input id="exclusive" name="exclusive" type="number" inputmode="numeric" min="0" max="180" step="30" value="0" />
                 </div>
               </div>
-              <div class="actions">
-                <button class="btn ghost small" type="button" id="reset">Reset to the example</button>
-                <span class="small" id="rate-run">rate = reach ÷ 1,000 × CPM × niche × country × rights</span>
-              </div>
 
               <div class="form-note">
                 <span class="fn-k" id="band-k">Tech &amp; gadgets band</span>
                 <span class="fn-v" id="band-v">$18 – $36</span>
-                <span class="small" id="band-note">typical $27</span>
+                <span class="small" id="band-note">typical $27 · yours $16</span>
                 <span class="verdict mid" id="band-verdict">Your $16 is below the band</span>
+              </div>
+              <div class="actions">
+                <button class="btn ghost small" type="button" id="reset">Reset to the example</button>
+                <span class="small" id="rate-run">Reach ÷ 1,000 × CPM × niche × country × rights</span>
               </div>
             </form>
 
@@ -143,122 +142,122 @@
 
               <div class="range" aria-hidden="true">
                 <div class="range-track">
-                  <div class="range-fill" id="rg-fill" style="width:55%"></div>
-                  <div class="range-mark floor" id="rg-mfloor" style="left:20%"></div>
-                  <div class="range-mark" id="rg-target" style="left:55%"></div>
-                  <div class="range-mark stretch" id="rg-mstretch" style="left:90%"></div>
+                  <div class="range-fill" id="rg-fill" style="width:50%"></div>
+                  <div class="range-mark floor" id="rg-mfloor" style="left:4%"></div>
+                  <div class="range-mark" id="rg-target" style="left:50%"></div>
+                  <div class="range-mark stretch" id="rg-mstretch" style="left:96%"></div>
                 </div>
                 <div class="range-ticks">
-                  <span class="tick" id="rg-floor" style="left:20%">$1,050<small>floor</small></span>
-                  <span class="tick open" id="rg-open" style="left:55%">$1,320</span>
-                  <span class="tick" id="rg-stretch" style="left:90%">$1,650<small>stretch</small></span>
+                  <span class="tick" id="rg-floor" style="left:4%">$1,050<small>floor</small></span>
+                  <span class="tick open" id="rg-open" style="left:50%">$1,320</span>
+                  <span class="tick" id="rg-stretch" style="left:96%">$1,650<small>stretch</small></span>
                 </div>
               </div>
 
-              <div class="kv" id="out-kv">
-                <div class="kv-row"><span class="k">Organic placement</span><span class="v">$1,010</span></div>
-                <div class="kv-row"><span class="k">Paid usage, as selected</span><span class="v">$310</span></div>
-                <div class="kv-row"><span class="k">Niche factor</span><span class="v sub">×1.10</span></div>
-                <div class="kv-row"><span class="k">Country factor</span><span class="v sub">×1.37</span></div>
-              </div>
+              <details class="breakdown" id="breakdown" open>
+                <summary>How the number is built</summary>
+                <div class="kv" id="out-kv">
+                  <div class="kv-row"><span class="k">Organic placement</span><span class="v">$1,010</span></div>
+                  <div class="kv-row"><span class="k">Paid usage, as selected</span><span class="v">$310</span></div>
+                  <div class="kv-row"><span class="k">Niche factor</span><span class="v sub">×1.10</span></div>
+                  <div class="kv-row"><span class="k">Country factor</span><span class="v sub">×1.37</span></div>
+                </div>
+              </details>
 
               <div class="actions" style="margin-top:0">
-                <button class="btn accent" type="button" id="open-kitcard">Build the media kit card</button>
-                <a class="btn ghost" href="/sponsorship-rate">Full quote + pitch email →</a>
+                <button class="btn accent" type="button" id="open-kitcard">Build the media kit</button>
+                <a class="btn ghost" href="/sponsorship-rate">Quote + pitch email →</a>
               </div>
-              <p class="small" id="out-foot" style="margin:0">
-                The card is a one-page A4 sheet with your numbers, three packages and the audience split.
-              </p>
             </section>
           </div>
         </div>
 
         <div class="factstrip">
-          <div><b>9</b>placements priced on this screen</div>
-          <div><b>1 page</b>media kit, PNG or print-to-PDF</div>
-          <div><b>0</b>sign-ups, uploads or email lists</div>
+          <div><b>10</b>free calculators, no account</div>
+          <div><b>1 page</b>media kit, PNG or PDF</div>
+          <div><b>5</b>published sources, checked 3 Dec</div>
           <div><b>76 pages</b>in the $12 kit</div>
         </div>
       </section>
 
       <!-- ============================ BENCHMARKS ============================ -->
-      <section class="wrap block" id="benchmarks">
-        <div class="block-head">
-          <div>
-            <h2>What brands are paying per 1,000 views</h2>
-            <p>Planning ranges from published rate cards and benchmark reports — not a measurement of your
-              account. Replace any of them with your own closed deals; your data beats the table.</p>
-          </div>
-          <a class="small" href="/guides/how-much-do-youtubers-make">How the ranges are built →</a>
-        </div>
-
-        <div class="bench-grid">
-          <div class="chart-card">
-            <h3>CPM by niche — 60-second integration</h3>
-            <p class="chart-note">Our planning estimate per 1,000 views, organic placement, set at the low end of the published ranges listed below — not a published midpoint.</p>
-            <div class="nbars" id="nbars">
-              <div class="nbar"><span class="k">B2B / SaaS</span><span class="track"><span class="fill" style="width:79%"></span></span><span class="v">$38</span></div>
-              <div class="nbar"><span class="k">Personal finance</span><span class="track"><span class="fill" style="width:71%"></span></span><span class="v">$34</span></div>
-              <div class="nbar hi"><span class="k">Tech &amp; software</span><span class="track"><span class="fill" style="width:56%"></span></span><span class="v">$27</span></div>
-              <div class="nbar"><span class="k">Education &amp; careers</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="v">$21</span></div>
-              <div class="nbar"><span class="k">Fitness &amp; health</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="v">$19</span></div>
-              <div class="nbar"><span class="k">Travel</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="v">$17</span></div>
-              <div class="nbar"><span class="k">Beauty &amp; skincare</span><span class="track"><span class="fill" style="width:33%"></span></span><span class="v">$16</span></div>
-              <div class="nbar"><span class="k">Fashion · food</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="v">$15</span></div>
-              <div class="nbar"><span class="k">Lifestyle &amp; home</span><span class="track"><span class="fill" style="width:29%"></span></span><span class="v">$14</span></div>
-              <div class="nbar"><span class="k">Gaming</span><span class="track"><span class="fill" style="width:23%"></span></span><span class="v">$11</span></div>
+      <section class="band" id="benchmarks">
+        <div class="wrap block">
+          <div class="block-head">
+            <div>
+              <p class="kicker">01 — Benchmarks</p>
+              <h2>What brands pay per 1,000 views</h2>
             </div>
-            <div class="chart-legend">
-              <span><i style="background:#2c58ff"></i>Tech — your selection above</span>
-              <span><i style="background:#a9bbff"></i>Other niches</span>
-            </div>
+            <p>Planning ranges from published rate cards — not a measurement of your account.
+              Your own closed deals beat the table.</p>
           </div>
 
-          <div class="chart-card">
-            <h3>Deal value by reach</h3>
-            <p class="chart-note">One 60-second integration, organic. CPM $12–$22, niche ×1.00, rights ×1.00, no exclusivity. Global = 20% US/UK/CA (country ×0.92); US/UK-heavy = 70% (country ×1.47).</p>
-            <table class="rtab">
-              <thead>
-                <tr><th>Median views</th><th>Global audience</th><th class="us">US / UK-heavy</th></tr>
-              </thead>
-              <tbody>
-                <!--rate-table-rows-->
-              </tbody>
-            </table>
-            <div class="chart-legend">
-              <span>Every cell is the figure the calculator above opens at for those inputs (nearest $5 under $200, nearest $10 above).</span>
+          <div class="bench-grid">
+            <div class="chart-card">
+              <h3>CPM by niche · 60-second integration</h3>
+              <p class="chart-note">Our planning estimate, set at the low end of the published ranges.</p>
+              <div class="nbars" id="nbars">
+                <div class="nbar"><span class="k">B2B / SaaS</span><span class="track"><span class="fill" style="width:79%"></span></span><span class="v">$38</span></div>
+                <div class="nbar"><span class="k">Personal finance</span><span class="track"><span class="fill" style="width:71%"></span></span><span class="v">$34</span></div>
+                <div class="nbar hi"><span class="k">Tech &amp; software</span><span class="track"><span class="fill" style="width:56%"></span></span><span class="v">$27</span></div>
+                <div class="nbar"><span class="k">Education &amp; careers</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="v">$21</span></div>
+                <div class="nbar"><span class="k">Fitness &amp; health</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="v">$19</span></div>
+                <div class="nbar"><span class="k">Travel</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="v">$17</span></div>
+                <div class="nbar"><span class="k">Beauty &amp; skincare</span><span class="track"><span class="fill" style="width:33%"></span></span><span class="v">$16</span></div>
+                <div class="nbar"><span class="k">Fashion · food</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="v">$15</span></div>
+                <div class="nbar"><span class="k">Lifestyle &amp; home</span><span class="track"><span class="fill" style="width:29%"></span></span><span class="v">$14</span></div>
+                <div class="nbar"><span class="k">Gaming</span><span class="track"><span class="fill" style="width:23%"></span></span><span class="v">$11</span></div>
+              </div>
+              <div class="chart-legend">
+                <span><i style="background:#e8451e"></i>Your niche</span>
+                <span><i style="background:#e9e3d6"></i>Other niches</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3>Deal value by reach</h3>
+              <p class="chart-note">One 60-second integration, organic, CPM $12–$22. Global = 20% US/UK/CA; US/UK-heavy = 70%.</p>
+              <table class="rtab">
+                <thead>
+                  <tr><th>Median views</th><th>Global audience</th><th class="us">US / UK-heavy</th></tr>
+                </thead>
+                <tbody>
+                  <!--rate-table-rows-->
+                </tbody>
+              </table>
+              <div class="chart-legend">
+                <span>Every cell is what the calculator above returns for those inputs.</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="sources" id="sources">
-          <h3 class="src-head">Where these numbers come from</h3>
-          <p class="src-note">Every link below was opened on 3 December 2026. If a link stops working,
-            the range it supports is an estimate until it is replaced.</p>
-          <ol class="src-list">
-            <li><a href="https://sponsorradar.com/state-of-youtube-sponsorships" rel="nofollow noopener" target="_blank">SponsorRadar, “The State of YouTube Sponsorships 2026”</a>
-              (6 Aug 2026) — niche sponsorship CPM ranges on YouTube: Finance &amp; Business $40–$80,
-              Technology $30–$60, Beauty &amp; Fashion $20–$40, Education $20–$40, Travel $20–$40,
-              Lifestyle $15–$30, Gaming $10–$25 per 1,000 views.</li>
-            <li><a href="https://getcreatorcomps.com/tools/sponsorship-rates/youtube" rel="nofollow noopener" target="_blank">ThoughtLeaders data via GetCreatorComps, “YouTube sponsorship rates (2026)”</a>
-              — 9,002 booked integrations priced on projected day-30 views; median $36 per 1,000 views
-              for channels under 100K subscribers, $17 for channels over 5M.</li>
-            <li><a href="https://pitchkinetic.com/blog/youtuber-sponsorship-rates" rel="nofollow noopener" target="_blank">Pitchkinetic, “YouTuber Sponsorship Rates 2026”</a>
-              (21 Nov 2026) — a 30–90 second integration is commonly quoted at $15–$40 CPM; a dedicated
-              video typically costs two to three times an integration.</li>
-            <li><a href="https://www.podderapp.com/post/podcast-advertising-cpm" rel="nofollow noopener" target="_blank">Podder, “Podcast advertising CPM: the 2026 benchmarks”</a>
-              (10 Aug 2026) — Libsyn Ads baked-in host reads $24–$26 CPM; Acast host-read sponsorships
-              $25–$40, pre-recorded $15–$30.</li>
-            <li><a href="https://gaugius.com/newsletter-sponsorship-industry-statistics/" rel="nofollow noopener" target="_blank">Gaugius, “Newsletter Sponsorship Industry Statistics”</a>
-              (last updated 2 Dec 2026) — median listed newsletter sponsorship CPM $22.58 across 166
-              newsletters with a published slot price and list size.</li>
-          </ol>
-          <p class="src-note"><b>Estimated by this tool, not taken from a published source:</b> the six placement
-            CPM presets ($25 dedicated, $16 integration, $7 Shorts, $10 TikTok, $35 newsletter, $28 podcast),
-            the niche factors (×0.80–×1.40), the audience-country factor (×0.70 at 0% US/UK/CA/AU to ×1.80 at
-            100%), the usage-rights multipliers (×1.30 / ×1.60 / ×1.75), the 35% exclusivity premium, and the
-            floor and stretch margins (80% / 125%). They are planning assumptions: replace them with your own
-            closed deals after three campaigns.</p>
+          <details class="sources" id="sources">
+            <summary>Sources &amp; assumptions</summary>
+            <p class="src-note">Every link was opened on 3 December 2026. If a link stops working,
+              the range it supports is an estimate until it is replaced.</p>
+            <ol class="src-list">
+              <li><a href="https://sponsorradar.com/state-of-youtube-sponsorships" rel="nofollow noopener" target="_blank">SponsorRadar, “The State of YouTube Sponsorships 2026”</a>
+                (6 Aug 2026) — niche CPM ranges: Finance &amp; Business $40–$80, Technology $30–$60,
+                Beauty &amp; Fashion $20–$40, Education $20–$40, Travel $20–$40, Lifestyle $15–$30,
+                Gaming $10–$25 per 1,000 views.</li>
+              <li><a href="https://getcreatorcomps.com/tools/sponsorship-rates/youtube" rel="nofollow noopener" target="_blank">ThoughtLeaders data via GetCreatorComps, “YouTube sponsorship rates (2026)”</a>
+                — 9,002 booked integrations priced on projected day-30 views; median $36 per 1,000 views
+                under 100K subscribers, $17 over 5M.</li>
+              <li><a href="https://pitchkinetic.com/blog/youtuber-sponsorship-rates" rel="nofollow noopener" target="_blank">Pitchkinetic, “YouTuber Sponsorship Rates 2026”</a>
+                (21 Nov 2026) — a 30–90 second integration commonly quoted at $15–$40 CPM; a dedicated
+                video at two to three times an integration.</li>
+              <li><a href="https://www.podderapp.com/post/podcast-advertising-cpm" rel="nofollow noopener" target="_blank">Podder, “Podcast advertising CPM: the 2026 benchmarks”</a>
+                (10 Aug 2026) — Libsyn Ads baked-in host reads $24–$26 CPM; Acast host-reads $25–$40,
+                pre-recorded $15–$30.</li>
+              <li><a href="https://gaugius.com/newsletter-sponsorship-industry-statistics/" rel="nofollow noopener" target="_blank">Gaugius, “Newsletter Sponsorship Industry Statistics”</a>
+                (2 Dec 2026) — median listed newsletter CPM $22.58 across 166 newsletters.</li>
+            </ol>
+            <p class="src-note"><b>Estimated by this tool, not taken from a source:</b> the six placement
+              CPM presets ($25 dedicated, $16 integration, $7 Shorts, $10 TikTok, $35 newsletter, $28 podcast),
+              the niche factors (×0.80–×1.40), the country factor (×0.70–×1.80), the rights multipliers
+              (×1.30 / ×1.60 / ×1.75), the 35% exclusivity premium, and the 80% / 125% floor and stretch.
+              Replace them with your own closed deals after three campaigns.</p>
+          </details>
         </div>
       </section>
 
@@ -266,38 +265,38 @@
       <section class="wrap block" id="next">
         <div class="block-head">
           <div>
-            <h2>A rate is not the end of the job</h2>
-            <p>Three things happen between the number and the money. Each one has a document in the kit —
-              and a free tool or guide here.</p>
+            <p class="kicker">02 — After the number</p>
+            <h2>Three things happen before the money</h2>
           </div>
+          <a class="small" href="/guides">All guides →</a>
         </div>
         <div class="steps">
           <div class="step">
             <div class="step-top"><span class="step-n">1</span><h3>Send the proposal</h3></div>
-            <p>The quote and the email, written in the order a media buyer reads them.</p>
+            <p>A quote and an email written in the order a media buyer reads them.</p>
             <ul>
-              <li>One-page quote: placement, price, what is included</li>
-              <li>Pitch email with the number in the first four lines</li>
+              <li>Placement, price, what is included — one page</li>
+              <li>The number in the first four lines</li>
               <li>Media kit attached, not offered</li>
             </ul>
             <a href="/sponsorship-rate">Open the quote generator →</a>
           </div>
           <div class="step">
             <div class="step-top"><span class="step-n">2</span><h3>Filter the contract</h3></div>
-            <p>Fifteen clauses decide whether the fee survives. Four of them decide most of it.</p>
+            <p>Fifteen clauses decide whether the fee survives.</p>
             <ul>
               <li>Usage in days, not “perpetual”</li>
-              <li>Exclusivity with a competitor list</li>
-              <li>Kill fee, and net 15 with a deposit</li>
+              <li>Exclusivity with a named competitor list</li>
+              <li>Kill fee, net 15, a deposit</li>
             </ul>
             <a href="/guides/brand-deal-contract-terms">The clauses that cost you →</a>
           </div>
           <div class="step">
             <div class="step-top"><span class="step-n">3</span><h3>Invoice and collect</h3></div>
-            <p>50% on signature, the balance on publication, and a chase that starts on day one.</p>
+            <p>50% on signature, the balance on publication, a chase from day one.</p>
             <ul>
-              <li>Invoice with the eight fields finance checks</li>
-              <li>W-8BEN before the first payment, not after</li>
+              <li>The eight fields finance checks</li>
+              <li>W-8BEN before the first payment</li>
               <li>Day 1, 14 and 30 emails — written</li>
             </ul>
             <a href="/payout-fees">What actually arrives →</a>
@@ -310,12 +309,8 @@
         <div class="kit-head">
           <p class="eyebrow">The paid part, opened up</p>
           <h2 class="kit-title">Everything after the number.</h2>
-          <p class="kit-lede">
-            The calculators here are free and stay free. The kit is the paperwork around them: a ten-tab
-            workbook that carries every deal from pitch to tax reserve, a contract you can send, the
-            fifteen clauses to strike, the invoice, the tax form, and the chase. Eighteen files,
-            76 pages of PDF.
-          </p>
+          <p class="kit-lede">A ten-tab workbook, a contract you can send, the invoice, the tax form and the chase.
+            Eighteen files, 76 pages.</p>
         </div>
 
         <div class="kit-grid">
@@ -330,8 +325,8 @@
                 <tr><td>Orbit</td><td>Pitched</td><td>1,010</td><td>—</td><td>—</td></tr>
               </tbody>
             </table>
-            <p class="kit-cap">Ten tabs: rate calculator, packages, pipeline, payout net, quarterly tax reserve,
-              expenses, invoice log, benchmarks, dashboard. Formulas live, floor breaches turn red.</p>
+            <p class="kit-cap">Rate calculator, packages, pipeline, payout net, tax reserve, expenses,
+              invoice log, benchmarks, dashboard. Formulas live; floor breaches turn red.</p>
           </article>
 
           <article class="kit-card">
@@ -353,8 +348,8 @@
                 <dd><span>You send back</span>“50% after script, 100% after filming”</dd>
               </div>
             </dl>
-            <p class="kit-cap">Fifteen clauses, what each one costs in dollars, and a counter-sentence
-              you can paste into a tracked change.</p>
+            <p class="kit-cap">Fifteen clauses, what each costs in dollars, and the counter-sentence
+              you paste into a tracked change.</p>
           </article>
 
           <article class="kit-card">
@@ -364,7 +359,7 @@
               <div class="ladder-col mid"><p class="ladder-name">Standard</p><p class="ladder-price">$1,580</p><p class="ladder-what">Dedicated, story set, 30-day usage</p></div>
               <div class="ladder-col"><p class="ladder-name">Flagship</p><p class="ladder-price">$3,830</p><p class="ladder-what">Cutdowns, 90-day usage, whitelisting</p></div>
             </div>
-            <p class="kit-cap">Edit it in the browser, print to PDF. The file you attach to a pitch instead of a
+            <p class="kit-cap">Edit in the browser, print to PDF. The file you attach instead of a
               Canva link nobody opens.</p>
           </article>
 
@@ -380,19 +375,19 @@
               </tbody>
             </table>
             <p class="kit-cap">The invoice finance can process, the W-8BEN that stops the 30% default
-              withholding, and the three emails that start on the day it is late.</p>
+              withholding, and the three emails that start the day it is late.</p>
           </article>
         </div>
 
         <div class="kit-buy">
           <div class="kit-buy-main">
             <p class="kit-price">$12 <span>one-off · instant download</span></p>
-            <p class="kit-what">18 files · 76 pages of PDF · a 10-tab workbook · contract in Word · four
-              editable templates · 30-day refund if it does not get a pitch out of you.</p>
+            <p class="kit-what">18 files · 76 pages of PDF · 10-tab workbook · contract in Word · four editable
+              templates · 30-day refund if it does not get a pitch out of you.</p>
           </div>
           <div class="kit-buy-act">
-            <a class="btn large" href="https://gumroad.com/l/sponsorship-kit-2027" target="_blank" rel="sponsored noopener">Get the kit — $12 →</a>
-            <a class="btn ghost large" href="/free-templates">Free templates first</a>
+            <a class="btn large accent" href="https://gumroad.com/l/sponsorship-kit-2027" target="_blank" rel="sponsored noopener">Get the kit — $12 →</a>
+            <a class="btn ghost large" href="/free-templates">Free templates</a>
           </div>
         </div>
       </section>
@@ -401,8 +396,8 @@
       <section class="wrap block" id="tools">
         <div class="block-head">
           <div>
-            <h2>The rest of the desk</h2>
-            <p>Ten calculators. All free, all in the browser, none of them asks for an email.</p>
+            <p class="kicker">03 — The desk</p>
+            <h2>Ten calculators, none of them ask for an email</h2>
           </div>
           <a class="small" href="/guides">Guides →</a>
         </div>
@@ -410,95 +405,99 @@
           <a class="tool-row" href="/engagement-rate">
             <span class="num">Audience</span>
             <h3>Engagement rate &amp; price</h3>
-            <p>Followers, likes and comments into an engagement rate with a tier benchmark, then into a defensible rate band.</p>
-            <span class="go">Open →</span>
+            <p>Followers, likes and comments into a rate band.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/sponsorship-rate">
             <span class="num">Rate</span>
             <h3>Sponsored video rate</h3>
-            <p>Median views, niche, country and rights in; floor, target and stretch out, with the quote attached.</p>
-            <span class="go">Open →</span>
+            <p>Floor, target and stretch, with the quote attached.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/newsletter-rate">
             <span class="num">Rate</span>
             <h3>Newsletter slot rate</h3>
-            <p>Priced on opens rather than subscribers, with primary, secondary and classified placements priced apart.</p>
-            <span class="go">Open →</span>
+            <p>Priced on opens, not subscribers.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/youtube-rpm">
             <span class="num">Revenue</span>
             <h3>YouTube &amp; Shorts RPM</h3>
-            <p>Monthly ad revenue from views and RPM, split between long-form and Shorts, with niche defaults.</p>
-            <span class="go">Open →</span>
+            <p>Ad revenue split between long-form and Shorts.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/freelance-rate">
             <span class="num">Rate</span>
             <h3>Freelance rate &amp; take-home</h3>
-            <p>Start from the income you want to keep; get an hourly, day and project rate that survives tax and time off.</p>
-            <span class="go">Open →</span>
+            <p>The income you want to keep, priced back into a day rate.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/campaign-roi">
             <span class="num">Buyer</span>
             <h3>Campaign ROI &amp; ROAS</h3>
-            <p>ROI, ROAS, profit and break-even cost per acquisition from spend, revenue, margin and orders.</p>
-            <span class="go">Open →</span>
+            <p>ROI, ROAS and the break-even cost per acquisition.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/ai-api-cost">
             <span class="num">Cost</span>
             <h3>AI token &amp; API cost</h3>
-            <p>Sixteen current models on your own token mix and volume, with list prices checked against vendor pages.</p>
-            <span class="go">Open →</span>
+            <p>Sixteen models on your own token mix.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/break-even">
             <span class="num">Product</span>
             <h3>Digital product break-even</h3>
-            <p>How many copies before a product pays for itself, plus the effective hourly rate the sales earn.</p>
-            <span class="go">Open →</span>
+            <p>Copies before a product pays for itself.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/payout-fees">
             <span class="num">Fees</span>
             <h3>Fees &amp; net payout</h3>
-            <p>What reaches your bank from a $12 sale across Gumroad, Stripe, PayPal and Lemon Squeezy.</p>
-            <span class="go">Open →</span>
+            <p>What reaches your bank from a $12 sale.</p>
+            <span class="go">→</span>
           </a>
           <a class="tool-row" href="/utm-builder">
             <span class="num">Build</span>
             <h3>UTM campaign link builder</h3>
-            <p>Five fields, one clean URL, correct parameter order, and a warning before the link that splits your report.</p>
-            <span class="go">Open →</span>
+            <p>One clean URL, before the link that splits your report.</p>
+            <span class="go">→</span>
           </a>
         </div>
       </section>
 
       <!-- ============================ FAQ ============================ -->
       <section class="wrap block" id="faq">
-        <div class="block-head"><div><h2>Questions worth answering</h2></div></div>
+        <div class="block-head">
+          <div>
+            <p class="kicker">04 — Answers</p>
+            <h2>Questions worth answering</h2>
+          </div>
+        </div>
         <div class="faq">
           <details>
             <summary>How is the rate calculated?</summary>
-            <p>Reach ÷ 1,000 × CPM × niche factor × country factor × rights factor, plus 35% if you include
-              category exclusivity. The country factor is 0.70 + the US/UK/CA/AU share × 1.10, which is why the
-              same views are worth roughly twice as much from an English-speaking audience. Every number is
-              editable, and the full quote page shows the arithmetic line by line.</p>
+            <p>Reach ÷ 1,000 × CPM × niche factor × country factor × rights factor, plus 35% for category
+              exclusivity. The country factor is 0.70 + the US/UK/CA/AU share × 1.10, which is why the same
+              views are worth roughly twice as much from an English-speaking audience. Every number is editable
+              and the quote page shows the arithmetic line by line.</p>
           </details>
           <details>
             <summary>Is this the price I will actually get?</summary>
-            <p>It is a defensible starting position, not a market price. The CPM bands behind it are published
-              planning ranges, wide on purpose because two similar channels often differ threefold. After three
-              closed deals, replace the CPM with your own — your data beats any published band, including this one.</p>
+            <p>It is a defensible starting position, not a market price. The CPM bands are published planning
+              ranges, wide on purpose because two similar channels often differ threefold. After three closed
+              deals, replace the CPM with your own.</p>
           </details>
           <details>
-            <summary>What exactly is in the $12 kit?</summary>
-            <p>Eighteen files: a ten-tab Excel workbook (rate calculator, pipeline, payout net, quarterly tax
-              reserve, expenses, invoice log), a 22-page pitch playbook, 17 pages of ready-to-send emails, a
-              15-clause contract checklist, a sponsorship agreement in Word, an editable media kit, an invoice,
-              a W-8BEN and tax guide, late-payment emails, three rate-card designs, a delivery checklist, a
-              negotiation cheat sheet and a campaign report template. 76 pages of PDF in total.</p>
+            <summary>What is in the $12 kit?</summary>
+            <p>Eighteen files: a ten-tab Excel workbook, a 22-page pitch playbook, 17 pages of ready-to-send
+              emails, a 15-clause contract checklist, a sponsorship agreement in Word, an editable media kit, an
+              invoice, a W-8BEN and tax guide, late-payment emails, three rate-card designs and a campaign
+              report template — 76 pages of PDF.</p>
           </details>
           <details>
             <summary>Does anything I type get uploaded?</summary>
-            <p>No. Everything runs in your browser and the numbers you enter are remembered on your own device
-              only. There is no account, no email list, and the media kit card is drawn on your machine.</p>
+            <p>No. Everything runs in your browser and is remembered on your own device only. No account, no
+              email list, and the media kit is drawn on your machine.</p>
           </details>
         </div>
       </section>
@@ -509,8 +508,8 @@
       <div class="modal-box">
         <div class="modal-head">
           <div>
-            <h3 id="kitcard-title">Media kit card</h3>
-            <p>Fill in four fields — the numbers come from the calculator. Nothing leaves your browser.</p>
+            <h3 id="kitcard-title">Media kit</h3>
+            <p>Four fields. The numbers come from the calculator. Nothing leaves your browser.</p>
           </div>
           <button class="btn ghost small modal-close" type="button" id="kitcard-close">Close</button>
         </div>
@@ -539,8 +538,8 @@
                   </div>
                   <div>
                     <h4>Every placement includes</h4>
-                    <div class="mk-rate"><span>Script approval before filming · one revision round</span><b>✓</b></div>
-                    <div class="mk-rate"><span>Pinned comment with your link for 30 days</span><b>✓</b></div>
+                    <div class="mk-rate"><span>Script approval · one revision round</span><b>✓</b></div>
+                    <div class="mk-rate"><span>Pinned comment for 30 days</span><b>✓</b></div>
                     <div class="mk-rate"><span>Report at day 7 and day 30 · paid disclosure</span><b>✓</b></div>
                   </div>
                   <div>
@@ -563,12 +562,11 @@
             <div class="field"><label for="mk-in-handle">Handle</label><input id="mk-in-handle" type="text" placeholder="@yourchannel" /></div>
             <div class="field"><label for="mk-in-email">Email</label><input id="mk-in-email" type="email" placeholder="you@yourdomain.com" /></div>
             <div class="field"><label for="mk-in-eng">Engagement <span class="hint">%</span></label><input id="mk-in-eng" type="number" step="0.1" min="0" max="30" value="4.1" /></div>
-            <div class="actions" style="margin-top:6px">
+            <div class="actions" style="margin-top:8px">
               <button class="btn accent block" type="button" id="mk-png">Download PNG</button>
               <button class="btn ghost block" type="button" id="mk-pdf">Print / save as PDF</button>
             </div>
-            <p class="small">PNG is 1240×1754 (A4 at 150dpi) — fine for email and social. Print gives a
-              clean A4 PDF for the attachment.</p>
+            <p class="small" style="margin-top:10px">PNG is 1240 × 1754 — A4 at 150 dpi. Print gives a clean A4 PDF.</p>
           </div>
         </div>
       </div>

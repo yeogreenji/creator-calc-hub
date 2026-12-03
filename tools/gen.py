@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://creator-calc-hub.vercel.app"
-TODAY = "2026-12-02"
+TODAY = "2026-12-03"
 
 # --------------------------------------------------------------------------- tools
 # Each tool: slug, nav label, title, description, h1, kicker, intro, form html,

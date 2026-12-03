@@ -34,6 +34,8 @@ type State = {
   placement: string;
   reach: number;
   cpm: number;
+  /** the select's own value string ('1.10'), which keys the band table */
+  nicheKey: string;
   niche: number;
   us: number;
   rights: number;
@@ -44,6 +46,7 @@ const state: State = {
   placement: 'yt-integration',
   reach: 42000,
   cpm: 16,
+  nicheKey: '1.10',
   niche: 1.1,
   us: 61,
   rights: 1.3,
@@ -120,7 +123,7 @@ function render(): void {
   deskSub.textContent = `${label} · ${nicheText.toLowerCase()} · ${state.us}% US/UK/CA`;
 
   // Is the CPM you typed inside the published band for this niche?
-  const band = BANDS[String(state.niche)] ?? BANDS['1.10'];
+  const band = BANDS[state.nicheKey] ?? BANDS['1.10'];
   const [lo, hi, mid] = band;
   ($('#band-k') as HTMLElement).textContent = `${nicheText} band`;
   ($('#band-v') as HTMLElement).textContent = `$${lo} – $${hi}`;
@@ -144,7 +147,7 @@ function render(): void {
     '1.10': 'Tech & software',
     '1.00': 'Education & careers',
   };
-  const want = map[String(state.niche)] ?? '';
+  const want = map[state.nicheKey] ?? '';
   $$('#nbars .nbar').forEach((bar) => {
     const k = bar.querySelector('.k')?.textContent?.trim() ?? '';
     const hit = want ? k === want : k.startsWith('Fashion');
@@ -234,28 +237,28 @@ async function downloadPng(): Promise<void> {
     /* fall back to the system face */
   }
   const sans = (size: number, weight = 400) => `${weight} ${size}px Inter, Helvetica, Arial, sans-serif`;
-  const ink = '#080b12';
-  const blue = '#2c58ff';
-  const muted = '#5d6878';
-  const line = '#e3e8f0';
+  const ink = '#141413';
+  const blue = '#e8451e';
+  const muted = '#6d675c';
+  const line = '#e2dccd';
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, W, H);
 
   // dark top band
   ctx.fillStyle = ink;
   ctx.fillRect(0, 0, W, 500);
-  ctx.fillStyle = '#93a3bf';
+  ctx.fillStyle = '#a8a194';
   ctx.font = sans(22, 600);
   ctx.fillText('MEDIA KIT · 2027', 84, 96);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = sans(74, 700);
   ctx.fillText(d.name.slice(0, 26), 84, 214);
-  ctx.fillStyle = '#b7c4d8';
+  ctx.fillStyle = '#cfc7b3';
   ctx.font = sans(28, 400);
   ctx.fillText(d.handle.slice(0, 46), 84, 265);
-  ctx.fillStyle = '#dbe3ef';
+  ctx.fillStyle = '#e2dccd';
   ctx.font = sans(27, 400);
   wrap(ctx, d.niche ? `${d.niche} · ${d.views} median views · ${d.us} US/UK/CA` : '', 84, 330, 1000, 42);
 
@@ -270,7 +273,7 @@ async function downloadPng(): Promise<void> {
     ctx.fillStyle = ink;
     ctx.font = sans(58, 600);
     ctx.fillText(value, x, 610);
-    ctx.fillStyle = '#8b95a4';
+    ctx.fillStyle = '#918a7d';
     ctx.font = sans(19, 600);
     ctx.fillText(label, x, 650);
     if (i < 2) {
@@ -283,10 +286,10 @@ async function downloadPng(): Promise<void> {
 
   // rate card
   let y = 790;
-  ctx.fillStyle = '#8b95a4';
+  ctx.fillStyle = '#918a7d';
   ctx.font = sans(19, 600);
   ctx.fillText('RATE CARD · 2027', 84, y);
-  ctx.fillStyle = '#8b95a4';
+  ctx.fillStyle = '#918a7d';
   ctx.fillText(d.niche.toUpperCase().slice(0, 28), 700, y);
 
   y += 54;
@@ -314,7 +317,7 @@ async function downloadPng(): Promise<void> {
 
   // what every placement includes
   y += 26;
-  ctx.fillStyle = '#8b95a4';
+  ctx.fillStyle = '#918a7d';
   ctx.font = sans(19, 600);
   ctx.fillText('EVERY PLACEMENT INCLUDES', 84, y);
   y += 46;
@@ -324,7 +327,7 @@ async function downloadPng(): Promise<void> {
     'Report at day 7 and day 30, paid disclosure',
   ];
   includes.forEach((item) => {
-    ctx.fillStyle = '#283140';
+    ctx.fillStyle = '#3b3833';
     ctx.font = sans(23, 400);
     ctx.fillText(item, 84, y);
     ctx.textAlign = 'right';
@@ -340,7 +343,7 @@ async function downloadPng(): Promise<void> {
 
   // audience + terms
   y += 34;
-  ctx.fillStyle = '#8b95a4';
+  ctx.fillStyle = '#918a7d';
   ctx.font = sans(19, 600);
   ctx.fillText('AUDIENCE', 84, y);
   ctx.fillText('TERMS', 700, y);
@@ -352,7 +355,7 @@ async function downloadPng(): Promise<void> {
     ['Other', `${100 - state.us}%`],
   ];
   geo.forEach(([k, v], i) => {
-    ctx.fillStyle = '#283140';
+    ctx.fillStyle = '#3b3833';
     ctx.font = sans(23, 400);
     ctx.fillText(k, 84, y + i * 36);
     ctx.textAlign = 'right';
@@ -438,7 +441,8 @@ function initDesk(): void {
   const sync = () => {
     state.reach = Math.max(toNum(($('#reach') as HTMLInputElement).value), 0);
     state.cpm = Math.max(toNum(($('#cpm') as HTMLInputElement).value), 0);
-    state.niche = toNum(($('#niche') as HTMLSelectElement).value, 1);
+    state.nicheKey = ($('#niche') as HTMLSelectElement).value;
+    state.niche = toNum(state.nicheKey, 1);
     state.us = Math.max(toNum(($('#us') as HTMLInputElement).value), 0);
     state.rights = toNum(($('#rights') as HTMLSelectElement).value, 1);
     state.days = Math.max(toNum(($('#exclusive') as HTMLInputElement).value), 0);
@@ -534,3 +538,14 @@ function initKitCard(): void {
 initChrome();
 initDesk();
 initKitCard();
+
+// The breakdown is part of the fold on a desktop and a tap away on a phone.
+const breakdown = $('#breakdown') as HTMLDetailsElement | null;
+if (breakdown) {
+  const narrow = window.matchMedia('(max-width: 720px)');
+  const apply = () => {
+    breakdown.open = !narrow.matches;
+  };
+  apply();
+  narrow.addEventListener('change', apply);
+}
