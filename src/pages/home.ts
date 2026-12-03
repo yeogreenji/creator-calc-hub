@@ -238,27 +238,30 @@ async function downloadPng(): Promise<void> {
   }
   const sans = (size: number, weight = 400) => `${weight} ${size}px Inter, Helvetica, Arial, sans-serif`;
   const ink = '#141413';
-  const blue = '#e8451e';
+  const ink2 = '#3b3833';
+  const accent = '#e8451e';
   const muted = '#6d675c';
   const line = '#e2dccd';
 
   ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, W, H);
 
-  // dark top band
-  ctx.fillStyle = ink;
+  // warm paper band, one vermilion rule — a document, not a dark card
+  ctx.fillStyle = '#f1ece0';
   ctx.fillRect(0, 0, W, 500);
-  ctx.fillStyle = '#a8a194';
-  ctx.font = sans(22, 600);
-  ctx.fillText('MEDIA KIT · 2027', 84, 96);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, W, 8);
+  ctx.fillStyle = accent;
+  ctx.font = sans(22, 700);
+  ctx.fillText('MEDIA KIT · 2027', 84, 104);
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = ink;
   ctx.font = sans(74, 700);
-  ctx.fillText(d.name.slice(0, 26), 84, 214);
-  ctx.fillStyle = '#cfc7b3';
+  ctx.fillText(d.name.slice(0, 26), 84, 222);
+  ctx.fillStyle = muted;
   ctx.font = sans(28, 400);
-  ctx.fillText(d.handle.slice(0, 46), 84, 265);
-  ctx.fillStyle = '#e2dccd';
+  ctx.fillText(d.handle.slice(0, 46), 84, 273);
+  ctx.fillStyle = ink2;
   ctx.font = sans(27, 400);
   wrap(ctx, d.niche ? `${d.niche} · ${d.views} median views · ${d.us} US/UK/CA` : '', 84, 330, 1000, 42);
 
@@ -331,7 +334,7 @@ async function downloadPng(): Promise<void> {
     ctx.font = sans(23, 400);
     ctx.fillText(item, 84, y);
     ctx.textAlign = 'right';
-    ctx.fillStyle = blue;
+    ctx.fillStyle = accent;
     ctx.font = sans(23, 700);
     ctx.fillText('✓', W - 84, y);
     ctx.textAlign = 'left';
@@ -378,7 +381,7 @@ async function downloadPng(): Promise<void> {
   ctx.textAlign = 'right';
   ctx.fillText('Replies within one business day', W - 84, H - 96);
   ctx.textAlign = 'left';
-  ctx.fillStyle = blue;
+  ctx.fillStyle = accent;
   ctx.fillRect(84, H - 136, 60, 4);
 
   const link = document.createElement('a');
