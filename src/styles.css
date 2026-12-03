@@ -771,7 +771,7 @@ footer.site {
 .kit-cta .small { font-size: 11px; color: var(--faint); }
 .kit-cta .small a { color: inherit; text-decoration: underline; }
 
-.kit-sec { padding-block: clamp(40px, 5vw, 64px); }
+.kit-sec { padding-block: clamp(8px, 1.2vw, 12px) clamp(40px, 5vw, 64px); }
 .kit-panel {
   border: 1px solid var(--line); border-radius: 20px;
   background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
@@ -1265,7 +1265,7 @@ footer.site {
   .prose-wrap { padding-block: 28px 6px; }
   .prose p, .prose li { font-size: 14px; }
   footer.site { margin-top: 40px; padding: 28px 0 36px; }
-  .kit-sec { padding-block: 34px; }
+  .kit-sec { padding-block: 8px 34px; }
   .kit-product { gap: 22px; }
   .kit-gallery { max-width: none; }
   .kit-info h2 { font-size: 25px; }
