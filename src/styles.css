@@ -669,6 +669,10 @@ footer.site {
   margin-top: 16px; padding-top: 0; border-top: 0;
   font-size: 11px; line-height: 1.65; max-width: 90ch; color: var(--faint);
 }
+.fazier-note { margin: 18px 0 0; }
+.fazier-badge { display: inline-block; opacity: 0.55; transition: opacity 0.15s ease; }
+.fazier-badge:hover, .fazier-badge:focus-visible { opacity: 1; }
+.fazier-badge img { display: block; width: 103px; height: 44px; }
 
 /* ---------- sources ---------- */
 .sources { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 0; }
