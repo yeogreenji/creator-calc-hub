@@ -82,3 +82,13 @@ Check <https://platform.openai.com/docs/pricing>,
 - Method, corrections: `/about`
 - Privacy: `/privacy`
 - Plan: [MONETIZATION_ROADMAP.md](./MONETIZATION_ROADMAP.md)
+
+## Paid companion: Creator Sponsorship Kit ($12)
+
+The calculators give you the number. The kit carries the deal past it: a 10-tab rate workbook
+(Excel + Google Sheets), a 14-section sponsorship agreement (Word + PDF) with the 15 red-flag
+clauses and the sentence to send back, an invoice template, the W-8BEN and tax guide, 30 pitch
+and follow-up emails, and the late-payment sequence. 18 files, 76 pages, one ZIP.
+
+- Kit: <https://jihyunan.gumroad.com/l/sponsorship-kit-2027>
+- Free samples first (media kit, rate card, 5 prompts): <https://creator-calc-hub.vercel.app/free-templates>
