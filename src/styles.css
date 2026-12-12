@@ -836,6 +836,7 @@ footer.site {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 16px 0; border-top: 1px solid var(--line);
 }
+#kit-buy { scroll-margin-top: 78px; }
 .kit-price { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0; }
 .kit-price span { font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-left: 8px; }
 .kit-price-row { display: flex; align-items: baseline; gap: 2px; }
@@ -1243,6 +1244,7 @@ footer.site {
   .kit-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
   .kit-product { align-items: start; }
   .kit-buy-row { gap: 10px; }
+  #kit-buy { scroll-margin-top: 112px; }
   .kit-price { font-size: 30px; }
   .btn.large { width: 100%; }
   .kit-buy-act { width: 100%; }
