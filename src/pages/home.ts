@@ -441,10 +441,86 @@ function printCard(): void {
   window.setTimeout(done, 4000);
 }
 
+
+/* ------------------------------------------------------- a shareable result */
+
+const PARAM = {
+  place: 'p',
+  reach: 'v',
+  cpm: 'c',
+  niche: 'n',
+  us: 'u',
+  rights: 'r',
+  excl: 'x',
+} as const;
+
+/** Read a calculation out of the URL, so a link can carry someone else's numbers. */
+function readUrlState(): void {
+  const q = new URLSearchParams(window.location.search);
+  const num = (k: string) => {
+    const raw = q.get(k);
+    if (raw === null) return null;
+    const n = toNum(raw, NaN);
+    return Number.isFinite(n) ? n : null;
+  };
+  const place = q.get(PARAM.place);
+  if (place && place in PRICE_CPM) state.placement = place;
+  const reach = num(PARAM.reach);
+  if (reach !== null && reach > 0) state.reach = reach;
+  const cpm = num(PARAM.cpm);
+  if (cpm !== null && cpm > 0) state.cpm = cpm;
+  const niche = num(PARAM.niche);
+  if (niche !== null) {
+    const key = niche.toFixed(2);
+    if (key in BANDS) {
+      state.nicheKey = key;
+      state.niche = niche;
+    }
+  }
+  const us = num(PARAM.us);
+  if (us !== null && us >= 0 && us <= 100) state.us = us;
+  const rights = num(PARAM.rights);
+  if (rights !== null && rights > 0) state.rights = rights;
+  const excl = num(PARAM.excl);
+  if (excl !== null && excl >= 0) state.days = excl;
+}
+
+/** Push the current numbers into the address bar without adding history entries. */
+function writeUrlState(): void {
+  const q = new URLSearchParams();
+  q.set(PARAM.place, state.placement);
+  q.set(PARAM.reach, String(state.reach));
+  q.set(PARAM.cpm, String(state.cpm));
+  q.set(PARAM.niche, state.niche.toFixed(2));
+  q.set(PARAM.us, String(state.us));
+  q.set(PARAM.rights, String(state.rights));
+  q.set(PARAM.excl, String(state.days));
+  const url = `${window.location.pathname}?${q.toString()}${window.location.hash}`;
+  history.replaceState(null, '', url);
+}
+
+/** Put the state back into the form controls after a link has been opened. */
+function hydrateForm(): void {
+  const set = (sel: string, value: string) => {
+    const el = document.querySelector(sel) as HTMLInputElement | HTMLSelectElement | null;
+    if (el) el.value = value;
+  };
+  set('#reach', state.reach ? fmtNum(state.reach) : '');
+  set('#cpm', String(state.cpm));
+  set('#niche', state.nicheKey);
+  set('#us', String(state.us));
+  set('#rights', String(state.rights));
+  set('#exclusive', String(state.days));
+  $$('[data-placement]').forEach((b) =>
+    b.setAttribute('aria-selected', String((b as HTMLElement).dataset.placement === state.placement)),
+  );
+}
+
 /* ------------------------------------------------------------------- wiring */
 
 function initDesk(): void {
   const form = $<HTMLFormElement>('#rate-form');
+  readUrlState();
 
   const sync = () => {
     state.reach = Math.max(toNum(($('#reach') as HTMLInputElement).value), 0);
@@ -455,6 +531,7 @@ function initDesk(): void {
     state.rights = toNum(($('#rights') as HTMLSelectElement).value, 1);
     state.days = Math.max(toNum(($('#exclusive') as HTMLInputElement).value), 0);
     render();
+    writeUrlState();
   };
 
   form.addEventListener('input', sync);
@@ -469,6 +546,7 @@ function initDesk(): void {
       cpm.value = String(PRICE_CPM[p] ?? 16);
       state.cpm = PRICE_CPM[p] ?? 16;
       render();
+      writeUrlState();
     });
   });
 
@@ -493,6 +571,32 @@ function initDesk(): void {
     reach.value = n ? fmtNum(n) : '';
     sync();
   });
+
+  hydrateForm();
+
+  const share = $('#share-calc') as HTMLButtonElement | null;
+  const note = $('#share-note') as HTMLElement | null;
+  if (share) {
+    const label = share.textContent ?? 'Copy link to this calculation';
+    share.addEventListener('click', async () => {
+      const link = window.location.href;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+      share.textContent = copied ? 'Link copied' : 'Press Ctrl+C to copy';
+      if (!copied) {
+        window.prompt('Copy this link', link);
+      }
+      if (note) note.textContent = 'The numbers in this result are in the link — send it to the brand, or keep it to reopen later.';
+      window.setTimeout(() => {
+        share.textContent = label;
+      }, 2400);
+    });
+  }
 
   sync();
 }
