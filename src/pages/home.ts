@@ -159,6 +159,21 @@ function render(): void {
     bar.classList.toggle('hi', hit);
   });
 
+  // The quote generator opens with these numbers rather than its own defaults.
+  const toQuote = document.querySelector('#to-quote') as HTMLAnchorElement | null;
+  if (toQuote) {
+    const q = new URLSearchParams({
+      [PARAM.place]: state.placement,
+      [PARAM.reach]: String(state.reach),
+      [PARAM.cpm]: String(state.cpm),
+      [PARAM.niche]: state.niche.toFixed(2),
+      [PARAM.us]: String(state.us),
+      [PARAM.rights]: String(state.rights),
+      [PARAM.excl]: String(state.days),
+    });
+    toQuote.href = `/sponsorship-rate?${q.toString()}`;
+  }
+
   renderCard();
 }
 

@@ -177,15 +177,57 @@ function syncCpm(): void {
   $<HTMLInputElement>('#cpm').value = String(PRICE_CPM[placement] ?? 16);
 }
 
+/** A quote can arrive as a link: the desk and the sponsor rate page share p/v/c/n/u/r/x. */
+function applyUrlState(): void {
+  const q = new URLSearchParams(window.location.search);
+  const set = (name: string, value: string | null) => {
+    if (value === null) return;
+    const el = form.querySelector(`[name="${name}"]`) as HTMLInputElement | HTMLSelectElement | null;
+    if (!el) return;
+    const n = toNum(value, NaN);
+    if (el.tagName === 'SELECT') {
+      const option = [...(el as HTMLSelectElement).options].find((o) => o.value === value || o.value === n.toFixed(2));
+      if (option) el.value = option.value;
+      return;
+    }
+    if (Number.isFinite(n) && n > 0) el.value = el.dataset.format === 'comma' ? fmtNum(n) : String(n);
+  };
+  set('platform', q.get('p'));
+  set('reach', q.get('v'));
+  set('cpm', q.get('c'));
+  set('niche', q.get('n'));
+  set('us', q.get('u'));
+  set('rights', q.get('r'));
+  set('exclusive', q.get('x'));
+}
+
+function writeUrlState(): void {
+  const f = readForm(form);
+  const q = new URLSearchParams();
+  if (f.platform) q.set('p', f.platform);
+  if (f.reach) q.set('v', String(toNum(f.reach)));
+  if (f.cpm) q.set('c', String(toNum(f.cpm)));
+  if (f.niche) q.set('n', toNum(f.niche, 1).toFixed(2));
+  if (f.us) q.set('u', String(toNum(f.us)));
+  if (f.rights) q.set('r', String(toNum(f.rights, 1)));
+  if (f.exclusive) q.set('x', String(toNum(f.exclusive)));
+  history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
+}
+
 function init(): void {
   initChrome();
   restoreForm(form, 'sponsorship-rate');
+  applyUrlState();
   bindNumberFormat(form);
-  form.addEventListener('input', render);
+  form.addEventListener('input', () => {
+    render();
+    writeUrlState();
+  });
   form.addEventListener('change', (e) => {
     const target = e.target as HTMLElement;
     if (target.id === 'platform') syncCpm();
     render();
+    writeUrlState();
   });
   $('#sr-reset').addEventListener('click', () => {
     form.reset();
@@ -196,6 +238,7 @@ function init(): void {
     $<HTMLInputElement>('#exclusive').value = '0';
     $<HTMLSelectElement>('#rights').value = '1.3';
     render();
+    history.replaceState(null, '', window.location.pathname);
   });
   persistForm(form, 'sponsorship-rate');
   render();
