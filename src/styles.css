@@ -842,6 +842,11 @@ footer.site {
 .kit-price-row { display: flex; align-items: baseline; gap: 2px; }
 .kit-buy-act { display: flex; flex-wrap: wrap; gap: 9px; }
 .kit-fine { font-size: 11.5px; color: var(--faint); margin: 10px 0 0; line-height: 1.5; }
+.kit-compare {
+  font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0 0 4px;
+  padding: 11px 13px; border-left: 2px solid var(--blue-line); background: var(--blue-soft-2, #f6f8fc);
+}
+.kit-compare b { color: var(--ink); font-weight: 700; }
 
 /* the old kit grid, kept for pages that still use it */
 .kit-head { max-width: 66ch; margin-bottom: 26px; }
