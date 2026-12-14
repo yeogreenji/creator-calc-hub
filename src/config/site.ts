@@ -10,7 +10,7 @@ export const SITE = {
   /** Absolute origin, used for canonical URLs, sitemap and Open Graph. */
   origin: 'https://creator-calc-hub.vercel.app',
   tagline: 'Free calculators for creators, marketers and freelancers.',
-  email: 'hello@studioyeodan.com',
+  email: 'studioyeodan@gmail.com',
   twitter: '',
 } as const;
 
