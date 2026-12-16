@@ -131,7 +131,7 @@ The media kit, a rate card and five starter prompts are free at
 — one ZIP, no email needed:
 <https://creator-calc-hub.vercel.app/downloads/free-media-kit-templates.zip>
 
-## Paid companion: the Creator Sponsorship Kit
+## Paid companion: the Creator Sponsorship Kit ($12)
 
 The calculators give you the number. The kit carries the deal past it: a 10-tab rate workbook
 (Excel + Google Sheets), a 14-section sponsorship agreement (Word + PDF) with the 15 red-flag
@@ -139,7 +139,7 @@ clauses and the sentence to send back, an invoice template, the W-8BEN and tax g
 follow-up emails, and the late-payment sequence. 18 files, 76 pages, one ZIP, instant download,
 30-day refund.
 
-- Kit on Gumroad (current price is shown on the page): <https://jihyunan.gumroad.com/l/sponsorship-kit-2027>
+- Kit on Gumroad, $12 one-time: <https://jihyunan.gumroad.com/l/sponsorship-kit-2027>
 - The kit's arithmetic is the same as the free calculators' — try it before buying anything.
 
 ## FAQ
