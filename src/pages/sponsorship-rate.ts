@@ -190,7 +190,8 @@ function applyUrlState(): void {
       if (option) el.value = option.value;
       return;
     }
-    if (Number.isFinite(n) && n > 0) el.value = el.dataset.format === 'comma' ? fmtNum(n) : String(n);
+    // 0 is a real value for us (0% US/UK/CA/AU) and exclusive (0 days), so it must win over a saved form.
+    if (Number.isFinite(n) && n >= 0) el.value = el.dataset.format === 'comma' ? fmtNum(n) : String(n);
   };
   set('platform', q.get('p'));
   set('reach', q.get('v'));
