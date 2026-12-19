@@ -577,7 +577,7 @@ summary:focus-visible, a:focus-visible {
 .prose ul, .prose ol { margin: 0 0 18px; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
 .prose li { margin-bottom: 8px; line-height: 1.65; }
 .prose strong { font-weight: 700; color: var(--ink); }
-.prose a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.prose a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .prose .src-list { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
 .prose .src-list li { margin-bottom: 8px; }
 .prose .src-list a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
