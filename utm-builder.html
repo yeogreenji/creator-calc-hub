@@ -11,7 +11,7 @@
     <title>UTM Campaign Link Builder — clean, lowercase, copy-paste ready</title>
     <meta
       name="description"
-      content="Build a UTM link with correct parameter order, lower-case values and no silent typos. Includes presets for Meta, Google Ads, TikTok, email and LinkedIn, and warnings that stop a campaign report splitting in two."
+      content="UTM parameter validation rules built in: lowercase values, spaces to hyphens, source and medium required, duplicate utm_ tags replaced. Build a clean link."
     />
     <link rel="canonical" href="https://creator-calc-hub.vercel.app/utm-builder" />
     <meta name="theme-color" content="#ffffff" />
@@ -54,7 +54,7 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Which UTM parameters are required?",
+                "name": "Which parameters are required?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Only three matter: utm_source, utm_medium and utm_campaign. Source identifies the platform (instagram, google, newsletter), medium the type of traffic (paid_social, cpc, email), and campaign the specific push (spring_launch_2026). utm_term is for paid keyword and utm_content for distinguishing two creative variants of the same campaign."
@@ -70,7 +70,7 @@
               },
               {
                 "@type": "Question",
-                "name": "Should I use hyphens or underscores in campaign names?",
+                "name": "Hyphens or underscores?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Either, as long as you pick one and never mix them. Hyphens are safer because some analytics tools and ad platforms treat the underscore as a word separator, but the real rule is consistency: spring_launch and spring-launch are two campaigns to every reporting tool."
@@ -78,7 +78,7 @@
               },
               {
                 "@type": "Question",
-                "name": "Can I add UTM parameters to internal links?",
+                "name": "Can I put UTMs on internal links?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "No. A UTM on an internal link starts a new session and overwrites the original source, so the campaign that actually brought the visitor loses credit. Tag the inbound link only; use events or path analysis for what happens inside the site."
@@ -90,6 +90,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Three things: an unencoded ampersand in a value, a missing utm_medium (so the visit lands in the unassigned bucket), and a redirect that strips the query string. Test the final link in a private window and check that the landing page keeps the full URL."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What validation rules does a UTM link have to pass?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The builder checks what analytics tools enforce: source, medium and campaign are filled in (a missing source or medium is an error), values are lower-cased with spaces turned into hyphens, anything outside a–z, 0–9, dot, underscore, tilde and hyphen is stripped, an ampersand inside a value is encoded so it cannot split the query string, and UTM parameters already on the landing page are replaced rather than duplicated. Other query parameters on the page are kept."
                 }
               }
             ]
@@ -283,6 +291,16 @@
               <p>
                 An unencoded ampersand in a value, a missing medium, and a redirect that strips the query string.
                 Always test the final link in a private window.
+              </p>
+            </details>
+            <details>
+              <summary>What validation rules does a UTM link have to pass?</summary>
+              <p>
+                The builder checks what analytics tools enforce: source, medium and campaign are filled in (a
+                missing source or medium is an error), values are lower-cased with spaces turned into hyphens,
+                anything outside a–z, 0–9, dot, underscore, tilde and hyphen is stripped, an ampersand inside a
+                value is encoded so it cannot split the query string, and UTM parameters already on the landing
+                page are replaced rather than duplicated. Other query parameters on the page are kept.
               </p>
             </details>
           </div>
