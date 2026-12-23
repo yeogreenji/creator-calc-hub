@@ -139,7 +139,7 @@ clauses and the sentence to send back, an invoice template, the W-8BEN and tax g
 follow-up emails, and the late-payment sequence. 18 files, 76 pages, one ZIP, instant download,
 30-day refund.
 
-- Kit on Gumroad, $12 one-time: <https://jihyunan.gumroad.com/l/sponsorship-kit-2027>
+- Kit on Gumroad, $12 one-time: <https://studioyeodan.gumroad.com/l/sponsorship-kit-2027>
 - The kit's arithmetic is the same as the free calculators' — try it before buying anything.
 
 ## FAQ
