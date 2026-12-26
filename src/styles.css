@@ -195,6 +195,9 @@ h1.display em { font-style: normal; color: var(--blue); }
   max-width: 58ch; margin: 0; line-height: 1.55;
 }
 .small { font-size: 12.5px; color: var(--muted); }
+/* The "$12 kit" link sitting in muted helper text: without this it takes the body colour and reads as plain text. */
+.small a.inline-kit { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.small a.inline-kit:hover { color: var(--blue-deep); }
 .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
