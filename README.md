@@ -40,7 +40,14 @@ podcasters, freelancers selling a day rate, and the marketers who buy from them.
 | AI token & API cost | Sixteen models priced on your own token mix | [`/ai-api-cost`](https://creator-calc-hub.vercel.app/ai-api-cost?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=ai-api-cost) |
 | UTM campaign link builder | One clean URL before the link splits your report | [`/utm-builder`](https://creator-calc-hub.vercel.app/utm-builder?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=utm-builder) |
 
-Six written guides sit at [`/guides`](https://creator-calc-hub.vercel.app/guides?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guides).
+Six written guides sit at [`/guides`](https://creator-calc-hub.vercel.app/guides?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guides):
+
+- [How much do YouTubers actually make? The RPM maths, not the rumours](https://creator-calc-hub.vercel.app/guides/how-much-do-youtubers-make?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-rpm)
+- [What is a good engagement rate in 2027? Benchmarks by platform and tier](https://creator-calc-hub.vercel.app/guides/good-engagement-rate?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-engagement)
+- [How to price a newsletter sponsorship (and what to do when a brand asks for CPM)](https://creator-calc-hub.vercel.app/guides/newsletter-sponsorship-pricing?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-newsletter)
+- [Six clauses in a brand deal that quietly cost creators money](https://creator-calc-hub.vercel.app/guides/brand-deal-contract-terms?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-contract)
+- [How to estimate an AI API bill before you build](https://creator-calc-hub.vercel.app/guides/ai-api-cost-guide?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-ai-cost)
+- [UTM parameters that don't lie: a naming system for creator campaigns](https://creator-calc-hub.vercel.app/guides/utm-parameters-guide?utm_source=github&utm_medium=readme&utm_campaign=calc_hub&utm_content=guide-utm)
 
 ## A worked example you can open
 
@@ -243,6 +250,10 @@ Written from the same data, for anyone who wants the reasoning before the calcul
   3×](https://dev.to/studioyeodan/a-sponsorship-quote-is-three-numbers-not-one-and-the-published-rate-cards-disagree-by-3x-2k3p)
 - [Five sponsorship contract clauses that quietly cut your fee — and the sentence that fixes
   each](https://dev.to/studioyeodan/five-sponsorship-contract-clauses-that-quietly-cut-your-fee-and-the-sentence-that-fixes-each-bbm)
+- [Every input in the URL: making a rate calculator shareable without a backend](https://dev.to/studioyeodan/every-input-in-the-url-making-a-rate-calculator-shareable-without-a-backend-3g2d)
+- [120,000 views, three prices: $1,270, $2,900, $4,520](https://dev.to/studioyeodan/120000-views-three-prices-1270-2900-4520-2p6k)
+- [What a newsletter sponsorship slot actually pays in 2026: CPM benchmarks and a worked
+  example](https://dev.to/studioyeodan/what-a-newsletter-sponsorship-slot-actually-pays-in-2026-cpm-benchmarks-and-a-worked-example-5ga5)
 
 ## Feedback and corrections
 
